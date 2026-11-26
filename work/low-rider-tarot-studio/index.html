@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Rider Tarot Studio</title>
+<link rel="icon" type="image/png" href="../../images/work/fun-art/low-rider-tarot/poop-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f4f6;
+    --panel: #ffffff;
+    --line: #e6e6ea;
+    --text: #1d1d22;
+    --muted: #6b6b77;
+    --accent: #7c5cf0;
+    --accent-soft: #efeafe;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 13px/1.4 Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); display: grid; grid-template-rows: 52px 1fr; overflow: hidden; }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header .logo { height: 28px; width: auto; }
+  header h1 { font-size: 14px; font-weight: 600; margin: 0; }
+  header .spacer { flex: 1; }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 8px; padding: 7px 12px; }
+  button:hover { border-color: #cfcfd6; }
+  /* buttons matched to the portfolio's .btn / .btn-fill / .btn-ghost */
+  :root { --site-bg: #eef0f7; --ink: #3d3a52; --shadow-d: rgba(61,58,82,.10); --shadow-l: rgba(255,255,255,.6);
+          --btn-fill: linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); }
+  header button { font-family: Manrope, sans-serif; font-weight: 600; font-size: 13px; padding: 10px 18px; border: 0; border-radius: 12px;
+    background: var(--site-bg); color: var(--ink); box-shadow: 3px 3px 8px var(--shadow-d), -3px -3px 8px var(--shadow-l); transition: transform .15s, box-shadow .15s; }
+  header button:hover { transform: translateY(-2px); }
+  header button.primary { background: var(--btn-fill); color: #fff; box-shadow: 4px 4px 10px var(--shadow-d), -2px -2px 7px var(--shadow-l); }
+
+  .app { display: grid; grid-template-columns: 240px 1fr 280px; min-height: 0; }
+  aside { background: var(--panel); overflow-y: auto; }
+  aside.left { border-right: 1px solid var(--line); }
+  aside.right { border-left: 1px solid var(--line); }
+  .section { padding: 14px 14px 6px; }
+  .section h2 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+  .list { display: flex; flex-direction: column; gap: 2px; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; border: 0; background: none; text-align: left; width: 100%; }
+  .item:hover { background: #f5f5f8; }
+  .item.on { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .item .sw { width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--line); background: #ddd center/cover; flex: none; }
+  .item.hidden-el { display: none; }
+
+  main { position: relative; min-width: 0; }
+  canvas#view { display: block; width: 100%; height: 100%; }
+  .hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(20,20,30,.55); color: #fff; padding: 6px 12px; border-radius: 99px; font-size: 12px; pointer-events: none; }
+
+  .field { padding: 0 14px 14px; }
+  .field label.t { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  input[type=range] { flex: 1; accent-color: var(--accent); }
+  input[type=color] { width: 36px; height: 28px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; background: #fff; }
+  .val { width: 34px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .thumbs button { padding: 0; border-radius: 6px; overflow: hidden; aspect-ratio: 0.6; border: 2px solid transparent; }
+  .thumbs button.on { border-color: var(--accent); }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumbs .up { display: grid; place-items: center; color: var(--muted); border: 1px dashed #cfcfd6; font-size: 20px; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; }
+  .empty { padding: 14px; color: var(--muted); }
+
+  /* embed mode (?embed=1): just the 3D view, a scene toggle, and a button to open the full studio */
+  .embed-ui { display: none; }
+  body.embed { grid-template-rows: 1fr; background: transparent; }
+  body.embed header, body.embed aside, body.embed .hint { display: none; }
+  body.embed .app { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  body.embed main { grid-column: 1; grid-row: 1; }
+  body.embed .embed-ui { display: block; }
+  .seg { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 16px; background: var(--site-bg); box-shadow: 4px 4px 10px var(--shadow-d), -4px -4px 10px var(--shadow-l); }
+  .seg button { font-family: Manrope, sans-serif; font-weight: 600; font-size: 14px; border: 0; border-radius: 12px; padding: 10px 18px; background: transparent; color: var(--ink); white-space: nowrap; transition: background .15s, color .15s; }
+  .seg button:hover:not(.on) { background: rgba(255,255,255,.7); }
+  .seg button.on { background: var(--btn-fill); color: #fff; box-shadow: 3px 3px 8px var(--shadow-d); }
+  .open-full { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 12px; background: var(--btn-fill); color: #fff; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 4px 4px 10px var(--shadow-d), -2px -2px 7px var(--shadow-l); white-space: nowrap; transition: transform .15s, box-shadow .15s; }
+  .open-full:hover { transform: translateX(-50%) translateY(-3px); }
+  .open-full:focus-visible, .seg button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  @media (max-width: 480px) { .open-full { font-size: 14px; padding: 12px 20px; } .seg button { padding: 8px 12px; font-size: 13px; } }
+
+  /* medium widths (e.g. embedded in a page): 3D view on top, the two panels side by side below */
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) 340px; }
+    main { grid-column: 1 / -1; grid-row: 1; }
+    aside { border-top: 1px solid var(--line); }
+    aside.left { grid-row: 2; grid-column: 1; }
+    aside.right { grid-row: 2; grid-column: 2; }
+    header h1 { font-size: 13px; }
+  }
+  @media (max-width: 560px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: 380px auto auto; }
+    body { overflow: auto; grid-template-rows: 52px auto; }
+    aside.left, aside.right { grid-column: 1; max-height: none; }
+    aside.left { grid-row: 2; } aside.right { grid-row: 3; }
+    #btnFloat { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="../../images/work/fun-art/low-rider-tarot/poop-mark.png" alt="" aria-hidden="true">
+  <h1>Low Rider Tarot Studio</h1>
+  <div class="spacer"></div>
+  <button id="btnReset">Reset view</button>
+  <button id="btnFloat">Float: on</button>
+  <button class="primary" id="btnShot">Download PNG</button>
+</header>
+
+<div class="app">
+  <aside class="left">
+    <div class="section">
+      <h2>Scenes</h2>
+      <div class="list" id="scenes">
+        <button class="item on" data-scene="float">Floating pair</button>
+        <button class="item" data-scene="deck">Deck sample</button>
+      </div>
+    </div>
+    <div class="section">
+      <h2>Scene elements</h2>
+      <div class="list" id="elements">
+        <button class="item on" data-el="front"><span class="sw"></span>Front card</button>
+        <button class="item" data-el="second"><span class="sw"></span>Second card</button>
+        <button class="item" data-el="back"><span class="sw"></span>Card back</button>
+        <button class="item" data-el="deckFace"><span class="sw"></span>Deck top</button>
+        <button class="item" data-el="edges"><span class="sw"></span>Edges</button>
+        <button class="item" data-el="shadow"><span class="sw"></span>Drop shadow</button>
+        <button class="item" data-el="bg"><span class="sw"></span>Background</button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <canvas id="view"></canvas>
+    <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
+    <div class="embed-ui">
+      <div class="seg" role="group" aria-label="Scene">
+        <button type="button" class="on" data-scene="float" aria-pressed="true">Floating pair</button>
+        <button type="button" data-scene="deck" aria-pressed="false">Deck sample</button>
+      </div>
+      <a class="open-full" href="index.html" target="_blank" rel="noopener">Open the studio full screen <span aria-hidden="true">↗</span></a>
+    </div>
+  </main>
+
+  <aside class="right" id="settings"></aside>
+</div>
+
+<input type="file" id="file" accept="image/*" hidden>
+
+<script>
+  // Card artwork lives with the rest of the site images.
+  window.CARDS = [
+      {
+          "id": "fool",
+          "name": "The Fool",
+          "kind": "face",
+          "src": "../../images/work/fun-art/low-rider-tarot/the-fool.webp"
+      },
+      {
+          "id": "magician",
+          "name": "The Magician",
+          "kind": "face",
+          "src": "../../images/work/fun-art/low-rider-tarot/the-magician.webp"
+      },
+      {
+          "id": "priestess",
+          "name": "The High Priestess",
+          "kind": "face",
+          "src": "../../images/work/fun-art/low-rider-tarot/the-high-priestess.webp"
+      },
+      {
+          "id": "empress",
+          "name": "The Empress",
+          "kind": "face",
+          "src": "../../images/work/fun-art/low-rider-tarot/the-empress.webp"
+      },
+      {
+          "id": "emperor",
+          "name": "The Emperor",
+          "kind": "face",
+          "src": "../../images/work/fun-art/low-rider-tarot/the-emperor.webp"
+      },
+      {
+          "id": "hierophant",
+          "name": "The Hierophant",
+          "kind": "face",
+          "src": "../../images/work/fun-art/low-rider-tarot/the-hierophant.webp"
+      },
+      {
+          "id": "lovers",
+          "name": "The Lovers",
+          "kind": "face",
+          "src": "../../images/work/fun-art/low-rider-tarot/the-lovers.webp"
+      },
+      {
+          "id": "backblack",
+          "name": "Card back, black edge",
+          "kind": "back",
+          "src": "../../images/work/fun-art/low-rider-tarot/card-back-black.webp"
+      },
+      {
+          "id": "backwhite",
+          "name": "Card back, white edge",
+          "kind": "back",
+          "src": "../../images/work/fun-art/low-rider-tarot/card-back-white.webp"
+      }
+  ];
+  if (location.protocol === 'file:') document.write('<script src="cards.js?v=3"><\/script>');
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const CARDS = window.CARDS;
+const byId = id => CARDS.find(c => c.id === id);
+const faces = CARDS.filter(c => c.kind === 'face');
+const backs = CARDS.filter(c => c.kind === 'back');
+
+// ---------- state ----------
+const state = {
+  scene: 'float',
+  selected: 'front',
+  float: true,
+  front:    { img: byId('empress').src,  tint: '#ffffff', finish: 0.72, angle: -18 },
+  second:   { img: byId('magician').src, tint: '#ffffff', finish: 0.72 },
+  back:     { img: byId('backblack').src,     tint: '#ffffff', finish: 0.72 },
+  deckFace: { img: byId('backblack').src,     tint: '#ffffff', finish: 0.72 },
+  edges:    { color: '#141414' },
+  shadow:   { on: true, strength: 0.35, feather: 22 },
+  bg: { float: ['#7c5cf0', '#f6c6e0'], deck: ['#eef0f7', '#c9bbf5'] },   // portfolio palette: violet → rose, cloud → lavender
+};
+
+// ---------- renderer ----------
+const canvas = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.VSMShadowMap;   // variance shadows blur smoothly, so the edge can be feathered
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.minDistance = 4; controls.maxDistance = 30;
+const EMBED = new URLSearchParams(location.search).has('embed');
+const CAM = EMBED ? 0.8 : 1;                    // embedded preview sits closer to the cards
+if (EMBED) { document.body.classList.add('embed'); controls.enableZoom = false; controls.enablePan = false; }
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b3c9, 1.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.7);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);          // lower-res map + blur = softer, more feathered edge
+key.shadow.radius = state.shadow.feather;
+key.shadow.blurSamples = 32;
+key.shadow.bias = -0.0004;
+key.shadow.camera.left = -6; key.shadow.camera.right = 6;
+key.shadow.camera.top = 6; key.shadow.camera.bottom = -6;
+scene.add(key, key.target);
+const fill = new THREE.DirectionalLight(0xfff1e8, 0.5);
+fill.position.set(5, -2, 4);
+scene.add(fill);
+
+// ---------- helpers ----------
+const W = 2.4, H = W / 0.599, R = W * 0.046, T = 0.012;
+function roundedShape(w, h, r) {
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y);
+  s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+const SHAPE = roundedShape(W, H, R);
+function faceGeometry() {
+  const g = new THREE.ShapeGeometry(SHAPE, 12);
+  const p = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + W / 2) / W, (p.getY(i) + H / 2) / H);
+  return g;
+}
+const FACE_GEO = faceGeometry();
+
+const loader = new THREE.TextureLoader();
+const texCache = new Map();
+function tex(src) {
+  if (!texCache.has(src)) {
+    const t = loader.load(src);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    texCache.set(src, t);
+  }
+  return texCache.get(src);
+}
+// subtle paper grain used as a roughness map so light breaks up like card stock
+const grain = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), d = g.createImageData(256, 256);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 200 + Math.random() * 55; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 6);
+  return t;
+})();
+// stacked-paper texture for the deck sides
+const stripes = (() => {
+  const c = document.createElement('canvas'); c.width = 8; c.height = 16;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 8, 16);
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, 14, 8, 2);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+})();
+
+// tint is applied at low strength so it only nudges the artwork's colour
+const TINT_STRENGTH = 0.15;
+const softTint = hex => new THREE.Color(0xffffff).lerp(new THREE.Color(hex), TINT_STRENGTH);
+function paperMat(slot) {
+  return new THREE.MeshStandardMaterial({ map: tex(state[slot].img), color: softTint(state[slot].tint), roughness: state[slot].finish, roughnessMap: grain, metalness: 0 });
+}
+const mats = {
+  front: paperMat('front'), second: paperMat('second'), back: paperMat('back'), deckFace: paperMat('deckFace'),
+  edge: new THREE.MeshStandardMaterial({ color: state.edges.color, roughness: 0.8 }),
+  deckEdge: new THREE.MeshStandardMaterial({ color: state.edges.color, roughness: 0.85, map: stripes }),
+};
+const hidden = new THREE.MeshBasicMaterial({ visible: false });
+
+function makeCard(faceMat, backMat, thickness = T, edgeMat = mats.edge) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(SHAPE, { depth: thickness, bevelEnabled: false, curveSegments: 12 }), [hidden, edgeMat]);
+  body.position.z = -thickness / 2;
+  const f = new THREE.Mesh(FACE_GEO, faceMat); f.position.z = thickness / 2 + 0.0005;
+  const b = new THREE.Mesh(FACE_GEO, backMat); b.rotation.y = Math.PI; b.position.z = -thickness / 2 - 0.0005;
+  for (const m of [body, f, b]) { m.castShadow = true; m.receiveShadow = true; }
+  g.add(body, f, b);
+  return g;
+}
+
+// ---------- scenes ----------
+const shadowCatcher = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: state.shadow.strength }));
+shadowCatcher.receiveShadow = true;
+scene.add(shadowCatcher);
+
+let root = new THREE.Group(); scene.add(root);
+let frontCard, secondCard;
+
+// Floating pair: two slots; the cards trade slots when hovered
+const SLOTS = {
+  front: { x: 0.25, y: -0.05, z: 0.35, rz: () => THREE.MathUtils.degToRad(state.front.angle) },
+  back:  { x: -0.15, y: 0.05, z: -0.15, rz: () => THREE.MathUtils.degToRad(-1.5) },
+};
+const SWAP_TIME = 1.1;
+let pair = [], frontIdx = 0, swapStart = null;
+function buildFloat() {
+  frontCard = makeCard(mats.front, mats.back);
+  secondCard = makeCard(mats.second, mats.back);
+  pair = [frontCard, secondCard]; frontIdx = 0; swapStart = null;
+  root.add(secondCard, frontCard);
+  shadowCatcher.position.set(0, 0, -1.4); shadowCatcher.rotation.set(0, 0, 0);
+  key.position.set(-4, 5, 7); key.target.position.set(0, 0, 0);
+  const lift = EMBED ? -0.35 : 0;                 // embedded: aim a little low so the cards sit above the button
+  camera.position.set(0, lift, 15 * CAM); controls.target.set(0, lift, 0);
+}
+const ease = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+function animatePair(t) {
+  const k = state.float ? 1 : 0;
+  let p = 0;
+  if (swapStart !== null) {
+    p = Math.min((t - swapStart) / SWAP_TIME, 1);
+    if (p >= 1) { frontIdx = 1 - frontIdx; swapStart = null; p = 0; }
+  }
+  const e = ease(p), arc = Math.sin(Math.PI * e);
+  pair.forEach((card, i) => {
+    const isFront = i === frontIdx;
+    const from = isFront ? SLOTS.front : SLOTS.back;
+    const to = swapStart === null ? from : (isFront ? SLOTS.back : SLOTS.front);
+    const side = isFront ? 1 : -1;               // the two cards sweep out to opposite sides, then pass each other
+    const lerp = (a, b) => a + (b - a) * e;
+    card.position.set(
+      lerp(from.x, to.x) + side * arc * 1.7,
+      lerp(from.y, to.y) + Math.sin(t * 0.9 + i * 1.4) * 0.07 * k,
+      lerp(from.z, to.z));
+    card.rotation.set(
+      Math.sin(t * 0.6 + i) * 0.05 * k,
+      Math.sin(t * 0.45 + i) * 0.08 * k - side * arc * 0.35,
+      lerp(from.rz(), to.rz()) + side * arc * 0.12);
+  });
+}
+function buildDeck() {
+  const deckH = 0.75;
+  const deck = makeCard(mats.deckFace, mats.back, deckH, mats.deckEdge);
+  mats.deckEdge.map.repeat.set(1, 1 / 0.016);   // one paper line per card
+  deck.rotation.x = -Math.PI / 2;
+  deck.rotation.z = THREE.MathUtils.degToRad(-30);
+  deck.position.set(-0.4, deckH / 2, 0.3);
+  frontCard = makeCard(mats.front, mats.back);
+  // slight tilt; lift it so even its lowest corner stays above the deck top
+  const tilt = THREE.MathUtils.degToRad(3);
+  frontCard.rotation.x = -Math.PI / 2 + tilt;
+  frontCard.position.set(0.35, deckH + T / 2 + Math.sin(tilt) * Math.hypot(W, H) / 2 + 0.02, -0.25);
+  secondCard = null;
+  root.add(deck, frontCard);
+  applyAngle();
+  shadowCatcher.position.set(0, 0, 0); shadowCatcher.rotation.set(-Math.PI / 2, 0, 0);
+  key.position.set(-5, 10, 4); key.target.position.set(0, 0, 0);
+  const lift = EMBED ? 0.7 : 0;
+  camera.position.set(4.5 * CAM, 11 * CAM, 9 * CAM + lift); controls.target.set(0, 0.4, lift);
+}
+function applyAngle() {
+  if (!frontCard || state.scene === 'float') return;   // floating pair reads the angle every frame
+  frontCard.rotation.z = THREE.MathUtils.degToRad(state.front.angle + 40);
+}
+function setScene(name) {
+  state.scene = name;
+  scene.remove(root); root = new THREE.Group(); scene.add(root);
+  name === 'float' ? buildFloat() : buildDeck();
+  controls.update();
+  saveView();
+  updateBackground();
+  document.querySelectorAll('#scenes .item').forEach(b => b.classList.toggle('on', b.dataset.scene === name));
+  document.querySelector('[data-el=second]').classList.toggle('hidden-el', name !== 'float');
+  document.querySelector('[data-el=deckFace]').classList.toggle('hidden-el', name !== 'deck');
+  if ((name === 'float' && state.selected === 'deckFace') || (name === 'deck' && state.selected === 'second')) select('front');
+}
+
+// ---------- background ----------
+function updateBackground() {
+  const [a, b] = state.bg[state.scene];
+  const c = document.createElement('canvas'); c.width = 16; c.height = 512;
+  const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, a); gr.addColorStop(1, b);
+  g.fillStyle = gr; g.fillRect(0, 0, 16, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  scene.background = t;
+}
+
+// ---------- view ----------
+let saved;
+function saveView() { saved = { p: camera.position.clone(), t: controls.target.clone() }; }
+document.getElementById('btnReset').onclick = () => { camera.position.copy(saved.p); controls.target.copy(saved.t); controls.update(); };
+const btnFloat = document.getElementById('btnFloat');
+btnFloat.onclick = () => { state.float = !state.float; btnFloat.textContent = 'Float: ' + (state.float ? 'on' : 'off'); };
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas.parentElement);
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime();
+  if (state.scene === 'float' && pair.length) animatePair(t);
+  controls.update();
+  renderer.render(scene, camera);
+});
+
+// hover over either floating card to make them trade places (once per hover, not while dragging)
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let hovering = false;
+canvas.addEventListener('pointermove', e => {
+  if (state.scene !== 'float' || e.buttons) return;
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(pair, true).length > 0;
+  canvas.style.cursor = hit ? 'pointer' : '';
+  if (hit && !hovering && swapStart === null) swapStart = clock.getElapsedTime();
+  hovering = hit;
+});
+canvas.addEventListener('pointerleave', () => { hovering = false; canvas.style.cursor = ''; });
+
+document.getElementById('btnShot').onclick = () => {
+  const pr = renderer.getPixelRatio();
+  renderer.setPixelRatio(3); resize(); renderer.render(scene, camera);
+  const a = document.createElement('a');
+  a.download = `dachshund-mockup-${state.scene}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  renderer.setPixelRatio(pr); resize();
+};
+
+// ---------- settings panel ----------
+const settings = document.getElementById('settings');
+const fileInput = document.getElementById('file');
+let uploadTarget = null;
+fileInput.onchange = () => {
+  const f = fileInput.files[0]; if (!f || !uploadTarget) return;
+  const rd = new FileReader();
+  rd.onload = () => { setImg(uploadTarget, rd.result); renderSettings(); };
+  rd.readAsDataURL(f); fileInput.value = '';
+};
+function setImg(slot, src) {
+  state[slot].img = src;
+  mats[slot].map = tex(src); mats[slot].needsUpdate = true;
+  swatches();
+}
+
+const LABELS = { front: 'Front card', second: 'Second card', back: 'Card back', deckFace: 'Deck top', edges: 'Edges', shadow: 'Drop shadow', bg: 'Background' };
+function slider(label, min, max, step, value, fmt, on) {
+  const id = 'r' + Math.random().toString(36).slice(2);
+  return { html: `<div class="field"><label class="t" for="${id}">${label}</label><div class="row"><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"><span class="val">${fmt(value)}</span></div></div>`,
+    bind() { const el = document.getElementById(id); el.oninput = () => { el.nextElementSibling.textContent = fmt(+el.value); on(+el.value); }; } };
+}
+function color(label, value, on) {
+  const id = 'c' + Math.random().toString(36).slice(2);
+  return { html: `<div class="field"><label class="t" for="${id}">${label}</label><div class="row"><input id="${id}" type="color" value="${value}"><span style="color:var(--muted)">${value}</span></div></div>`,
+    bind() { const el = document.getElementById(id); el.oninput = () => { el.nextElementSibling.textContent = el.value; on(el.value); }; } };
+}
+function picker(slot, list) {
+  return { html: `<div class="field"><label class="t">Artwork</label><div class="thumbs">${list.map(c =>
+      `<button data-src="${c.id}" class="${state[slot].img === c.src ? 'on' : ''}" title="${c.name}"><img src="${c.src}" alt="${c.name}"></button>`).join('')}
+      <button class="up" data-up title="Upload your own image">+</button></div></div>`,
+    bind() {
+      settings.querySelectorAll('.thumbs [data-src]').forEach(b => b.onclick = () => { setImg(slot, byId(b.dataset.src).src); renderSettings(); });
+      settings.querySelector('.thumbs [data-up]').onclick = () => { uploadTarget = slot; fileInput.click(); };
+    } };
+}
+function paperControls(slot, list) {
+  const out = [picker(slot, list),
+    color('Tint', state[slot].tint, v => { state[slot].tint = v; mats[slot].color.copy(softTint(v)); }),
+    slider('Finish (gloss ← → matte)', 0.15, 1, 0.01, state[slot].finish, v => v.toFixed(2), v => { state[slot].finish = v; mats[slot].roughness = v; })];
+  if (slot === 'front') out.push(slider('Rotation', -45, 45, 1, state.front.angle, v => v + '°', v => { state.front.angle = v; applyAngle(); }));
+  return out;
+}
+function renderSettings() {
+  const s = state.selected; let ctrls = [];
+  if (s === 'front' || s === 'second' || s === 'deckFace') ctrls = paperControls(s, s === 'deckFace' ? [...backs, ...faces] : faces);
+  else if (s === 'back') ctrls = paperControls('back', backs);
+  else if (s === 'edges') ctrls = [color('Edge color', state.edges.color, v => { state.edges.color = v; mats.edge.color.set(v); mats.deckEdge.color.set(v); swatches(); })];
+  else if (s === 'shadow') ctrls = [
+    { html: `<div class="field toggle"><label for="shOn">Show drop shadow</label><input id="shOn" type="checkbox" ${state.shadow.on ? 'checked' : ''}></div>`,
+      bind() { document.getElementById('shOn').onchange = e => { state.shadow.on = e.target.checked; shadowCatcher.visible = state.shadow.on; }; } },
+    slider('Strength', 0, 0.8, 0.01, state.shadow.strength, v => v.toFixed(2), v => { state.shadow.strength = v; shadowCatcher.material.opacity = v; }),
+    slider('Feather (sharp ← → soft)', 1, 40, 1, state.shadow.feather, v => String(v), v => { state.shadow.feather = v; key.shadow.radius = v; })];
+  else if (s === 'bg') ctrls = [
+    color('Top color', state.bg[state.scene][0], v => { state.bg[state.scene][0] = v; updateBackground(); swatches(); }),
+    color('Bottom color', state.bg[state.scene][1], v => { state.bg[state.scene][1] = v; updateBackground(); swatches(); })];
+  settings.innerHTML = `<div class="section"><h2>${LABELS[s]}</h2></div>` + ctrls.map(c => c.html).join('');
+  ctrls.forEach(c => c.bind());
+}
+function swatches() {
+  const set = (el, css) => { const sw = document.querySelector(`[data-el=${el}] .sw`); sw.style.cssText = css; };
+  for (const k of ['front', 'second', 'back', 'deckFace']) set(k, `background-image:url(${state[k].img})`);
+  set('edges', `background:${state.edges.color}`);
+  set('shadow', 'background:radial-gradient(circle,#888,#fff 70%)');
+  set('bg', `background:linear-gradient(${state.bg[state.scene][0]},${state.bg[state.scene][1]})`);
+}
+function select(el) {
+  state.selected = el;
+  document.querySelectorAll('#elements .item').forEach(b => b.classList.toggle('on', b.dataset.el === el));
+  renderSettings();
+}
+document.querySelectorAll('#elements .item').forEach(b => b.onclick = () => select(b.dataset.el));
+document.querySelectorAll('#scenes .item').forEach(b => b.onclick = () => { setScene(b.dataset.scene); swatches(); renderSettings(); });
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  setScene(b.dataset.scene); swatches(); renderSettings();
+  document.querySelectorAll('.seg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+});
+
+resize();
+setScene('float');
+swatches();
+select('front');
+</script>
+</body>
+</html>

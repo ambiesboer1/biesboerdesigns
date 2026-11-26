@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking — Allison Biesboer</title>
+<meta name="description" content="Talks and workshops by Allison Biesboer at Button Conference, IBM Spark Design Festival, and the Design &amp; Content Conference.">
+<link rel="canonical" href="https://biesboerdesigns.com/speaking.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Allison Biesboer">
+<meta property="og:title" content="Speaking — Allison Biesboer">
+<meta property="og:description" content="Talks and workshops by Allison Biesboer at Button Conference, IBM Spark Design Festival, and the Design &amp; Content Conference.">
+<meta property="og:url" content="https://biesboerdesigns.com/speaking.html">
+<meta property="og:image" content="https://biesboerdesigns.com/images/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Allison Biesboer, Content Design and AI Leader">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef0f7;
+    --card:#eef0f7;
+    --ink:#3d3a52;
+    --sub:#5f5b75;
+    --peach:#ffc9a8;
+    --mint:#aef1d6;
+    --lav:#c9bbf5;
+    --sky:#aedcf9;
+    --rose:#f6c6e0;
+    --shadow-d: rgba(61,58,82,0.08);
+    --shadow-l: rgba(255,255,255,0.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html, body{overflow-x:clip; width:100%;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+  img{max-width:100%;}
+
+  .clay{
+    background:var(--card);
+    border-radius:18px;
+    box-shadow: 6px 6px 16px var(--shadow-d), -6px -6px 16px var(--shadow-l);
+  }
+
+  header{padding:0; margin:0; position:sticky; top:0; z-index:50; background:var(--bg); box-shadow: 0 4px 14px var(--shadow-d);}
+  .header-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    width:100%; max-width:1160px; margin:0 auto;
+    padding:18px 32px;
+  }
+  .back-link{display:flex; align-items:center; gap:8px; color:var(--ink); text-decoration:none; font-weight:600; font-size:0.95rem;}
+  .back-link:hover{color:#435dd5;}
+  .logo{font-family:'Raleway', sans-serif; font-weight:700; font-size:1.1rem; color:var(--ink);}
+
+  main{padding-top:20px;}
+  section{padding:60px 0;}
+  .kicker{
+    display:inline-block; background:var(--mint); padding:6px 16px; border-radius:10px;
+    font-size:0.78rem; font-weight:700; color:var(--ink); margin-bottom:18px;
+  }
+  .page-title{font-family:'Raleway', sans-serif; font-weight:700; font-size:clamp(2.2rem,5vw,3.2rem); line-height:1.15; margin-bottom:24px;}
+  .intro p{color:var(--sub); font-size:1.05rem; max-width:700px; margin-bottom:18px;}
+  .intro p:last-child{margin-bottom:0;}
+
+  .gallery-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:20px;}
+  .gallery-frame{border-radius:18px; overflow:hidden; aspect-ratio:4/3; box-shadow: 6px 6px 16px var(--shadow-d), -6px -6px 16px var(--shadow-l);}
+  .gallery-frame img{width:100%; height:100%; object-fit:cover; display:block;}
+  .zoom{display:block; cursor:zoom-in;}
+  .gallery-frame img{transition:transform .3s ease;}
+  .gallery-frame:hover img{transform:scale(1.03);}
+  @media (prefers-reduced-motion:reduce){ .gallery-frame img{transition:none;} .gallery-frame:hover img{transform:none;} }
+  /* Full-size image viewer (opened by work/work.js) */
+  .lightbox{border:none; padding:0; background:transparent; max-width:100vw; max-height:100vh; width:100vw; height:100vh;}
+  .lightbox::backdrop{background:rgba(29,27,43,0.86);}
+  .lightbox .lb-scroll{width:100%; height:100%; overflow:auto; display:flex; justify-content:center; align-items:flex-start; padding:56px 24px 24px;}
+  .lightbox img{max-width:min(1400px, 100%); height:auto; border-radius:10px; margin:auto;}
+  .lightbox .lb-close{
+    position:fixed; top:14px; right:18px; width:42px; height:42px; border-radius:50%; border:none; cursor:pointer;
+    background:rgba(255,255,255,0.16); color:#fff; font-size:26px; line-height:1;
+  }
+  .lightbox .lb-close:hover{background:rgba(255,255,255,0.3);}
+  .lightbox .lb-count{position:fixed; top:22px; left:24px; margin:0; color:rgba(255,255,255,0.85); font-size:0.85rem; font-weight:600;}
+  .lightbox .lb-nav{
+    position:fixed; top:50%; transform:translateY(-50%); width:52px; height:52px; border-radius:50%; border:none; cursor:pointer;
+    background:rgba(255,255,255,0.16); color:#fff; font-size:34px; line-height:1; padding-bottom:4px; z-index:1;
+  }
+  .lightbox .lb-nav:hover{background:rgba(255,255,255,0.3);}
+  .lightbox .lb-close:focus-visible, .lightbox .lb-nav:focus-visible{outline:2px solid #c9bbf5; outline-offset:2px;}
+  .lightbox .lb-prev{left:18px;}
+  .lightbox .lb-next{right:18px;}
+  .lightbox.single .lb-nav, .lightbox.single .lb-count{display:none;}
+  .lightbox:not(.single) .lb-scroll{padding-left:86px; padding-right:86px;}
+  @media (max-width:700px){
+    .lightbox .lb-nav{top:auto; bottom:18px; transform:none; width:46px; height:46px;}
+    .lightbox .lb-prev{left:calc(50% - 56px);}
+    .lightbox .lb-next{right:calc(50% - 56px);}
+    .lightbox:not(.single) .lb-scroll{padding:56px 12px 84px;}
+  }
+
+  .featured-grid{display:grid; grid-template-columns:1fr; gap:20px; padding:44px; text-align:left;}
+  .featured-grid h2{font-family:'Raleway', sans-serif; font-weight:700; font-size:1.6rem; margin-bottom:6px;}
+  .featured-location{color:var(--sub); font-weight:600; font-size:0.9rem; margin-bottom:18px; display:block;}
+  .featured-grid p{color:var(--sub); margin-bottom:14px;}
+  .talk-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;}
+  .talk-tag{background:var(--rose); color:var(--ink); font-weight:600; font-size:0.82rem; padding:6px 14px; border-radius:10px;}
+
+  .upcoming-card{padding:44px; text-align:left;}
+  .upcoming-card h2{font-family:'Raleway', sans-serif; font-weight:700; font-size:1.6rem; margin-bottom:10px;}
+  .upcoming-card p{color:var(--sub); margin-bottom:0;}
+  .upcoming-badge{
+    display:inline-block; background:var(--peach); color:var(--ink); font-weight:700; font-size:0.78rem;
+    padding:6px 16px; border-radius:10px; margin-bottom:18px;
+  }
+
+  .talk-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:start;}
+  .deck-thumb-frame{border-radius:14px; overflow:hidden; box-shadow: 6px 6px 16px var(--shadow-d), -6px -6px 16px var(--shadow-l);}
+  .deck-thumb-frame img{width:100%; display:block; aspect-ratio:16/9; object-fit:cover;}
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap; margin-top:24px;}
+  .btn{
+    font-family:'Manrope', sans-serif; font-weight:600; font-size:0.95rem;
+    padding:15px 28px; border-radius:12px; text-decoration:none; display:inline-block;
+    transition:transform .15s, box-shadow .15s; border:none; cursor:pointer;
+  }
+  .btn-fill{background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff; box-shadow:4px 4px 10px var(--shadow-d), -2px -2px 7px var(--shadow-l);}
+  .btn-ghost{background:var(--bg); color:var(--ink); box-shadow:4px 4px 10px var(--shadow-d), -4px -4px 10px var(--shadow-l);}
+  .btn:hover{transform:translateY(-3px);}
+  .deck-col .btn-row{gap:12px;}
+  .deck-col .btn{padding:15px 18px; white-space:nowrap;}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+
+  footer{text-align:center; padding:30px; color:var(--sub); font-size:0.85rem;}
+
+  @media (max-width:700px){
+    .gallery-grid{grid-template-columns:1fr;}
+    .featured-grid, .upcoming-card{padding:28px 22px;}
+    .talk-grid{grid-template-columns:1fr; gap:24px;}
+    .btn-row{flex-direction:column; align-items:stretch;}
+    .btn{text-align:center;}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 20px;}
+    .header-inner{padding:16px 20px;}
+    section{padding:44px 0;}
+  }
+
+  /* Skills applied: same chips as the work pages, colored to match the skill groups on the About page */
+  .skills{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:14px 0 0; padding:0; list-style:none;}
+  .skills li{margin:0; padding:3px 10px; border-radius:8px; font-size:0.78rem; font-weight:600; line-height:1.5;}
+  .skills li.skills-label{padding:3px 4px 3px 0; background:none; color:var(--sub); font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.6px;}
+  .skills li[data-p="content"]{background:#e3e7fb; color:#2c3a99;}
+  .skills li[data-p="leadership"]{background:#eeeafd; color:#53459f;}
+</style>
+<link rel="stylesheet" href="site-nav.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="index.html"><img class="logo-badge" src="images/favicon.svg" alt=""> Allison Biesboer</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+    <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+    <nav>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="speaking.html" aria-current="page">Speaking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="cs-hero-split">
+        <div class="cs-hero-text">
+          <div class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span class="cs-tag">Speaking</span></div>
+          <h1>Speaking engagements</h1>
+          <p class="cs-lede">Speaking engagements are a great way to share expertise and connect with the design and technology community. I got my start presenting to large groups while teaching at The Ohio State University. I bring my own experience into every talk to craft a unique point of view.</p>
+        </div>
+        <aside class="cs-toc" aria-label="On this page">
+        <p>On this page</p>
+        <nav aria-label="Sections">
+          <ol>
+            <li><a href="#button">Button Conference</a></li>
+            <li><a href="#ibm-spark">IBM Spark Design Festival</a></li>
+            <li><a href="#design-content-conference">Design &amp; Content Conference</a></li>
+            <li><a href="#photos">Photos</a></li>
+          </ol>
+        </nav>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="button-conf toc-target" id="button">
+    <div class="wrap">
+      <div class="clay upcoming-card talk-grid">
+        <div>
+          <span class="upcoming-badge">2024</span>
+          <h2>Button Conference</h2>
+          <span class="featured-location">Virtual</span>
+          <p>I spoke at Button — the leading content design and UX writing conference — in 2024. Talk details, recap, and photos are on their way. Check back soon.</p>
+          <div class="talk-tags">
+            <span class="talk-tag">Content Design Systems</span>
+          </div>
+          <ul class="skills" aria-label="Skills applied"><li class="skills-label" aria-hidden="true">Skills applied</li><li data-p="leadership">public speaking</li><li data-p="content">storytelling</li></ul>
+        </div>
+        <div class="deck-col">
+          <div class="deck-thumb-frame">
+            <img src="images/speaking-button-deck-thumb.jpg" alt="Title slide of the Button talk “Content at the core: How to create an integrated content design system across your org”">
+          </div>
+          <div class="btn-row">
+            <a href="Speaking-decks/button/index.html" target="_blank" rel="noopener" class="btn btn-fill">Read presentation</a>
+            <a href="Speaking-decks/Button_Allison_Biesboer.pdf" download class="btn btn-ghost">Download</a>
+            <a href="https://vimeo.com/1246720460" target="_blank" rel="noopener" class="btn btn-ghost">Watch video<span class="sr-only"> (opens Vimeo in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured toc-target" id="ibm-spark">
+    <div class="wrap">
+      <div class="clay featured-grid talk-grid">
+        <div>
+          <span class="upcoming-badge">2021</span>
+          <h2>IBM Spark Design Festival</h2>
+          <span class="featured-location">Virtual</span>
+          <p>I had the opportunity to speak at IBM's very first design festival, Spark, on the topic of design measurement.</p>
+          <div class="talk-tags">
+            <span class="talk-tag">Design Measurement</span>
+          </div>
+          <ul class="skills" aria-label="Skills applied"><li class="skills-label" aria-hidden="true">Skills applied</li><li data-p="leadership">public speaking</li><li data-p="content">storytelling</li></ul>
+        </div>
+        <div class="deck-col">
+          <div class="deck-thumb-frame">
+            <img src="images/speaking-spark-deck-thumb.jpg" alt="Title slide of the IBM Spark talk “The business value of content design”">
+          </div>
+          <div class="btn-row">
+            <a href="Speaking-decks/business-value/index.html" target="_blank" rel="noopener" class="btn btn-fill">Read presentation</a>
+            <a href="Speaking-decks/Business-Value-Content.pdf" download class="btn btn-ghost">Download</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured toc-target" id="design-content-conference">
+    <div class="wrap">
+      <div class="clay featured-grid talk-grid">
+        <div>
+          <span class="upcoming-badge">2019</span>
+          <h2>Design &amp; Content Conference</h2>
+          <span class="featured-location">Vancouver, BC</span>
+          <p>I've had the chance to take the stage at the Design &amp; Content Conference, talking shop on enterprise design thinking and the realities of doing content design work inside large organizations at bulldog scale.</p>
+          <div class="talk-tags">
+            <span class="talk-tag">Enterprise Design Thinking</span>
+          </div>
+          <ul class="skills" aria-label="Skills applied"><li class="skills-label" aria-hidden="true">Skills applied</li><li data-p="leadership">public speaking</li><li data-p="content">storytelling</li></ul>
+        </div>
+        <div class="deck-col">
+          <div class="deck-thumb-frame">
+            <img src="images/speaking-dcc-deck-thumb.jpg" alt="Title slide of the Design &amp; Content Conference talk “Design Thinking for Content Strategy”">
+          </div>
+          <div class="btn-row">
+            <a href="Speaking-decks/design-thinking/index.html" target="_blank" rel="noopener" class="btn btn-fill">Read presentation</a>
+            <a href="Speaking-decks/DesignThinkingforContentStrategy.pdf" download class="btn btn-ghost">Download</a>
+            <a href="https://vimeo.com/353131206" target="_blank" rel="noopener" class="btn btn-ghost">Watch video<span class="sr-only"> (opens Vimeo in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery toc-target" id="photos">
+    <div class="wrap">
+      <div class="gallery-grid">
+        <a class="zoom gallery-frame frame" href="images/speaking-dcc-bless-your-heart.jpg">
+          <img src="images/speaking-dcc-bless-your-heart.jpg" alt="Allison Biesboer presenting a slide that reads &quot;Bless your heart&quot; at the Design &amp; Content Conference">
+        </a>
+        <a class="zoom gallery-frame frame" href="images/speaking-dcc-enterprise-design-thinking.jpg">
+          <img src="images/speaking-dcc-enterprise-design-thinking.jpg" alt="Allison Biesboer presenting on Enterprise Design Thinking at the Design &amp; Content Conference">
+        </a>
+        <a class="zoom gallery-frame frame" href="images/speaking-ibm-w3-design.jpg">
+          <img src="images/speaking-ibm-w3-design.jpg" alt="Allison Biesboer presenting on IBM's w3.ibm.com/design to a seated audience">
+        </a>
+        <a class="zoom gallery-frame frame" href="images/speaking-dcc-group.jpg">
+          <img src="images/speaking-dcc-group.jpg" alt="Allison Biesboer with fellow speakers on stage at the Design &amp; Content Conference in Vancouver, BC">
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Allison Biesboer</footer>
+
+<script src="work/work.js"></script>
+<script src="site-nav.js"></script>
+<script src="doxie.js"></script>
+</body>
+</html>

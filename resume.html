@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Résumé — Allison Biesboer</title>
+<meta name="description" content="View or download the résumé of Allison Biesboer, a Content Design and AI Leader with 13+ years across payments, AI platforms, and design systems.">
+<link rel="canonical" href="https://biesboerdesigns.com/resume.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Allison Biesboer">
+<meta property="og:title" content="Résumé — Allison Biesboer">
+<meta property="og:description" content="View or download the résumé of Allison Biesboer, a Content Design and AI Leader with 13+ years across payments, AI platforms, and design systems.">
+<meta property="og:url" content="https://biesboerdesigns.com/resume.html">
+<meta property="og:image" content="https://biesboerdesigns.com/images/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Allison Biesboer, Content Design and AI Leader">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef0f7;
+    --ink:#3d3a52;
+    --sub:#5f5b75;
+    --shadow-d: rgba(61,58,82,0.08);
+    --shadow-l: rgba(255,255,255,0.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    box-shadow: 0 4px 14px var(--shadow-d);
+    position:sticky; top:0; z-index:50; background:var(--bg);
+  }
+  .back-link{
+    display:flex; align-items:center; gap:8px;
+    color:var(--ink); text-decoration:none; font-weight:600; font-size:0.95rem;
+  }
+  .back-link:hover{color:#435dd5;}
+  .logo{font-family:'Raleway', sans-serif; font-weight:700; font-size:1.1rem; color:var(--ink);}
+  .download-btn{
+    font-family:'Manrope', sans-serif; font-weight:600; font-size:0.9rem;
+    padding:12px 22px; border-radius:12px; text-decoration:none; display:inline-block;
+    background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff;
+    box-shadow:4px 4px 10px var(--shadow-d), -2px -2px 7px var(--shadow-l);
+    transition:transform .15s;
+  }
+  .download-btn:hover{transform:translateY(-2px);}
+  main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    padding:28px 32px 40px;
+  }
+  .pdf-frame{
+    width:100%;
+    max-width:900px;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow: 8px 8px 20px var(--shadow-d), -8px -8px 20px var(--shadow-l);
+    background:#fff;
+  }
+  .pdf-frame embed{
+    width:100%;
+    height:100%;
+    display:block;
+    border:none;
+  }
+  @media (max-width:700px){
+    header{padding:16px 20px; flex-wrap:wrap; gap:12px;}
+    main{padding:20px 16px 32px;}
+  }
+  /* Skip link: appears on keyboard focus */
+.skip-link{position:absolute; left:16px; top:-80px; z-index:1000; padding:12px 20px; border-radius:12px; background:#fff; color:#3d3a52; font-weight:700; text-decoration:none; box-shadow:0 4px 14px rgba(61,58,82,0.25);}
+.skip-link:focus{position:fixed; top:12px; outline:3px solid #5b3fc4; outline-offset:2px;}
+main:focus{outline:none;}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <a href="index.html" class="back-link">&larr; <span class="logo">Allison Biesboer</span></a>
+  <a href="images/abiesboer_resume-2027-cdd.pdf" download class="download-btn">Download PDF</a>
+</header>
+
+<main id="main" tabindex="-1">
+  <h1 class="sr-only">Allison Biesboer’s résumé</h1>
+  <div class="pdf-frame" style="aspect-ratio:8.5/11;">
+    <embed src="images/abiesboer_resume-2027-cdd.pdf" type="application/pdf">
+  </div>
+</main>
+
+<script src="doxie.js"></script>
+</body>
+</html>

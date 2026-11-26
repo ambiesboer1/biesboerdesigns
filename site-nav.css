@@ -1,0 +1,75 @@
+/* Shared page chrome for About, Speaking, and Contact: the same header, breadcrumb,
+   and "On this page" list as the work pages (see work/work.css). Load it after the page's own styles. */
+:root{
+  --mint:#aef1d6;
+  --accent:#435dd5;
+}
+
+/* Header */
+header{display:block; padding:0; margin:0; position:sticky; top:0; z-index:50; background:var(--bg); box-shadow:0 4px 14px var(--shadow-d); line-height:1.6;}
+.header-inner{
+  display:flex; justify-content:space-between; align-items:center;
+  max-width:1160px; margin:0 auto; padding:18px 32px; position:relative;
+}
+.logo{font-family:'Raleway', sans-serif; font-weight:700; font-size:1.25rem; color:var(--ink); display:flex; align-items:center; gap:18px; text-decoration:none;}
+.logo:hover{color:var(--ink);}
+.logo-badge{width:40px; height:40px; display:block; border-radius:22%; box-shadow:2px 2px 6px var(--shadow-d), -2px -2px 6px var(--shadow-l);}
+header nav ul{display:flex; gap:10px; list-style:none; margin:0; padding:0;}
+header nav a{
+  color:var(--ink); text-decoration:none; font-weight:600; font-size:0.9rem;
+  padding:10px 18px; border-radius:10px; display:inline-block; transition:box-shadow .2s;
+}
+header nav a:hover, header nav a[aria-current="page"]{color:var(--ink); box-shadow:inset 3px 3px 7px var(--shadow-d), inset -3px -3px 7px var(--shadow-l);}
+.nav-toggle{display:none;}
+.hamburger{display:none; flex-direction:column; justify-content:center; gap:5px; width:40px; height:40px; cursor:pointer;}
+.hamburger span{width:22px; height:2px; background:var(--ink); border-radius:2px; transition:transform .2s, opacity .2s;}
+.nav-toggle:checked ~ .hamburger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-toggle:checked ~ .hamburger span:nth-child(2){opacity:0;}
+.nav-toggle:checked ~ .hamburger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* Page title area: breadcrumb, title, and summary on the left; "On this page" on the right */
+.cs-hero{padding:64px 0 24px;}
+.breadcrumb{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:0.85rem; font-weight:600; color:var(--sub); margin-bottom:22px;}
+.breadcrumb a{color:var(--sub); text-decoration:none;}
+.breadcrumb a:hover{color:var(--accent);}
+.cs-tag{display:inline-block; background:var(--mint); color:var(--ink); padding:5px 14px; border-radius:10px; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;}
+.cs-hero h1{
+  font-family:'Raleway', sans-serif; font-weight:700;
+  font-size:clamp(2.2rem, 4.6vw, 3.4rem); line-height:1.12; max-width:900px; margin:0 0 20px;
+}
+.cs-lede{font-size:clamp(1.08rem, 1.6vw, 1.3rem); color:var(--sub); max-width:760px; line-height:1.6; margin:0;}
+.cs-hero-split{display:grid; grid-template-columns:minmax(0, 1fr) 240px; gap:56px; align-items:start;}
+.cs-toc{padding-top:6px;}
+.cs-toc p{font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:var(--sub); margin:0 0 12px;}
+.cs-toc ol{list-style:none; margin:0; padding:0; border-left:2px solid rgba(61,58,82,0.1);}
+.cs-toc a{display:block; padding:6px 0 6px 16px; margin-left:-2px; border-left:2px solid transparent; color:var(--sub); text-decoration:none; font-size:0.9rem; font-weight:600; line-height:1.4;}
+.cs-toc a:hover{color:var(--ink);}
+.cs-toc a.active{color:var(--accent); border-left-color:var(--accent);}
+.toc-target{scroll-margin-top:96px;}
+
+@media (max-width:1000px){
+  .cs-hero-split{grid-template-columns:minmax(0, 1fr); gap:28px;}
+}
+@media (max-width:900px){
+  .hamburger{display:flex;}
+  /* The checkbox stays in the keyboard order (Space opens the menu); only its box is hidden */
+  .nav-toggle{display:block; position:absolute; right:32px; width:1px; height:1px; padding:0; margin:0; opacity:0;}
+  .nav-toggle:focus-visible ~ .hamburger{outline:3px solid #5b3fc4; outline-offset:3px; border-radius:8px;}
+  .nav-toggle:not(:checked) ~ nav{visibility:hidden;}
+  header nav{position:absolute; top:100%; left:0; right:0; background:var(--bg); box-shadow:0 10px 20px var(--shadow-d); max-height:0; overflow:hidden; transition:max-height .3s ease, visibility .3s;}
+  header nav ul{flex-direction:column; gap:4px; padding:10px 32px 24px;}
+  header nav a{display:block; padding:14px 20px; font-size:1rem;}
+  .nav-toggle:checked ~ nav{max-height:320px;}
+}
+@media (max-width:480px){
+  .header-inner{padding:16px 20px;}
+  .cs-hero{padding:40px 0 16px;}
+}
+@media (prefers-reduced-motion:reduce){
+  header nav, header nav a, .hamburger span{transition:none;}
+}
+
+/* Skip link: appears on keyboard focus */
+.skip-link{position:absolute; left:16px; top:-80px; z-index:1000; padding:12px 20px; border-radius:12px; background:#fff; color:#3d3a52; font-weight:700; text-decoration:none; box-shadow:0 4px 14px rgba(61,58,82,0.25);}
+.skip-link:focus{position:fixed; top:12px; outline:3px solid #5b3fc4; outline-offset:2px;}
+main:focus{outline:none;}

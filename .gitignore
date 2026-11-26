@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+._*
+
+# Unused layout drafts (kept out of the site)
+Variants/
+
+# Design source files
+*.ai
+*.psd

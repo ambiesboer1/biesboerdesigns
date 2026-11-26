@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allison Biesboer — Content Design and AI Leader</title>
+<meta name="description" content="Allison Biesboer is a Content Design and AI Leader with 13+ years of enterprise experience across payments, data solutions, AI platforms, and design systems.">
+<link rel="canonical" href="https://biesboerdesigns.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Allison Biesboer">
+<meta property="og:title" content="Allison Biesboer — Content Design and AI Leader">
+<meta property="og:description" content="Allison Biesboer is a Content Design and AI Leader with 13+ years of enterprise experience across payments, data solutions, AI platforms, and design systems.">
+<meta property="og:url" content="https://biesboerdesigns.com/">
+<meta property="og:image" content="https://biesboerdesigns.com/images/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Allison Biesboer, Content Design and AI Leader">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef0f7;
+    --card:#eef0f7;
+    --ink:#3d3a52;
+    --sub:#5f5b75;
+    --peach:#ffc9a8;
+    --mint:#aef1d6;
+    --lav:#c9bbf5;
+    --sky:#aedcf9;
+    --rose:#f6c6e0;
+    --shadow-d: rgba(61,58,82,0.08);
+    --shadow-l: rgba(255,255,255,0.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html, body{overflow-x:clip; width:100%;}
+  .aurora-overlay{
+    position:fixed; top:0; left:0; width:100%; height:46vh; min-height:320px;
+    pointer-events:none; z-index:40; mix-blend-mode:multiply;
+    background:linear-gradient(100deg, var(--sky), var(--lav), var(--rose), var(--peach), var(--mint));
+    filter:blur(70px);
+    opacity:0.4;
+    animation:auroraFade 4.8s ease-out forwards;
+  }
+  @keyframes auroraFade{
+    0%{opacity:0.4;}
+    60%{opacity:0.28;}
+    100%{opacity:0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .aurora-overlay{animation:none; opacity:0;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+  img, svg{max-width:100%;}
+
+  .clay{
+    background:var(--card);
+    border-radius:18px;
+    box-shadow: 6px 6px 16px var(--shadow-d), -6px -6px 16px var(--shadow-l);
+  }
+  .clay-in{
+    background:var(--card);
+    border-radius:14px;
+    box-shadow: inset 4px 4px 10px var(--shadow-d), inset -4px -4px 10px var(--shadow-l);
+  }
+
+  .tone-switcher{
+    padding:12px 0; background:var(--bg); border-bottom:1px solid rgba(61,58,82,0.08);
+  }
+  .tone-switcher-inner{
+    display:flex; align-items:center; justify-content:flex-start; gap:10px; flex-wrap:wrap;
+  }
+  .tone-toggle{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'Manrope', sans-serif; font-weight:700; font-size:0.82rem;
+    color:var(--sub); background:none; border:none; cursor:pointer; padding:7px 4px;
+  }
+  .tone-toggle:hover{color:var(--ink);}
+  .tone-toggle-chevron{display:inline-block; font-size:0.7rem; transition:transform .2s ease;}
+  .tone-toggle[aria-expanded="true"] .tone-toggle-chevron{transform:rotate(180deg);}
+  .tone-options{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    max-height:0; opacity:0; overflow:hidden;
+    transition:max-height .25s ease, opacity .2s ease;
+  }
+  .tone-options.open{max-height:200px; opacity:1;}
+  .tone-btn{
+    font-family:'Manrope', sans-serif; font-weight:600; font-size:0.82rem;
+    padding:7px 16px; border-radius:999px; border:none; cursor:pointer;
+    background:var(--bg); color:var(--ink);
+    box-shadow:3px 3px 8px var(--shadow-d), -3px -3px 8px var(--shadow-l);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .tone-btn:hover{transform:translateY(-1px);}
+  .tone-btn.active{
+    background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff;
+    box-shadow:3px 3px 8px var(--shadow-d);
+  }
+  .tone-fade{transition:opacity .2s ease;}
+
+  header{padding:0; margin:0; position:sticky; top:0; z-index:50; background:var(--bg); box-shadow: 0 4px 14px var(--shadow-d); line-height:1.6;}
+  .header-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    width:100%; max-width:1160px; margin:0 auto;
+    padding:18px 32px;
+    position:relative;
+  }
+  .logo{font-family:'Raleway', sans-serif; font-weight:700; font-size:1.25rem; color:var(--ink); display:flex; align-items:center; gap:18px; text-decoration:none;}
+  .logo:hover{color:var(--ink);}
+  .logo-badge{width:40px; height:40px; display:block; border-radius:22%; box-shadow: 2px 2px 6px var(--shadow-d), -2px -2px 6px var(--shadow-l);}
+  nav ul{display:flex; gap:10px; list-style:none;}
+  nav a{
+    color:var(--ink); text-decoration:none; font-weight:600; font-size:0.9rem;
+    padding:10px 18px; border-radius:10px; display:inline-block;
+    transition:box-shadow .2s;
+  }
+  nav a:hover{box-shadow: inset 3px 3px 7px var(--shadow-d), inset -3px -3px 7px var(--shadow-l);}
+
+  .nav-toggle{display:none;}
+  .hamburger{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:40px; height:40px; cursor:pointer; z-index:60;
+  }
+  .hamburger span{width:22px; height:2px; background:var(--ink); border-radius:2px; transition:transform .2s, opacity .2s;}
+  .nav-toggle:checked ~ .hamburger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle:checked ~ .hamburger span:nth-child(2){opacity:0;}
+  .nav-toggle:checked ~ .hamburger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  main{padding-top:20px;}
+
+  .hero{padding-top:70px; padding-bottom:90px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center;}
+  .hero h1{
+    font-family:'Raleway', sans-serif;
+    font-weight:700;
+    font-size:clamp(2.4rem, 5.5vw, 3.6rem);
+    line-height:1.15;
+    margin-bottom:20px;
+  }
+  .hero h1 .hl{color:#435dd5;}
+  .hero p{color:var(--sub); font-size:1.08rem; max-width:460px; margin-bottom:30px;}
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Manrope', sans-serif; font-weight:600; font-size:0.95rem;
+    padding:15px 28px; border-radius:12px; text-decoration:none; display:inline-block;
+    transition:transform .15s, box-shadow .15s; border:none; cursor:pointer;
+  }
+  .btn-fill{background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff; box-shadow:4px 4px 10px var(--shadow-d), -2px -2px 7px var(--shadow-l);}
+  .btn-ghost{background:var(--bg); color:var(--ink); box-shadow:4px 4px 10px var(--shadow-d), -4px -4px 10px var(--shadow-l);}
+  .btn:hover{transform:translateY(-3px);}
+  .hero-art{
+    aspect-ratio:1/1; border-radius:22%;
+    background: radial-gradient(circle at 30% 30%, var(--sky), var(--lav) 60%, var(--mint));
+    box-shadow: 8px 8px 20px var(--shadow-d), -8px -8px 20px var(--shadow-l);
+    display:flex; align-items:center; justify-content:center;
+    /* the box breathes in time with the logo inside it */
+    animation: boxBreathe 4.5s ease-in-out 1; transform-origin:center;
+  }
+  @keyframes boxBreathe{
+    0%,100%{transform:scale(1); box-shadow: 8px 8px 20px var(--shadow-d), -8px -8px 20px var(--shadow-l);}
+    50%{transform:scale(1.025); box-shadow: 12px 12px 30px rgba(67,93,213,0.16), -10px -10px 26px var(--shadow-l), 0 0 34px rgba(169,141,240,0.28);}
+  }
+  .hero-logo{width:80%; display:block; animation: breathe 4.5s ease-in-out 1; transform-origin:center;}
+  @keyframes breathe{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.035);}
+  }
+  /* always visible, never disappears */
+  .hero-logo path:nth-child(3){opacity:1; transform:none;}
+  /* appears 2nd, disappears 2nd */
+  @keyframes layerBreatheMedium{
+    0%, 100%{opacity:0; transform:translateY(5px);}
+    20%, 65%{opacity:1; transform:translateY(0);}
+    80%{opacity:0; transform:translateY(5px);}
+  }
+  /* appears 3rd, disappears 1st */
+  @keyframes layerBreatheLight{
+    0%, 100%{opacity:0; transform:translateY(5px);}
+    30%, 55%{opacity:1; transform:translateY(0);}
+    70%{opacity:0; transform:translateY(5px);}
+  }
+  .hero-logo path{transform-origin:center; animation-timing-function:ease-in-out;}
+  /* On load the layers fade in once and the logo breathes once; hovering makes it breathe continuously (WCAG 2.2.2) */
+  @keyframes layerIn{0%{opacity:0; transform:translateY(5px);} 100%{opacity:1; transform:translateY(0);}}
+  .hero-logo path:nth-child(2){animation:layerIn 1.2s ease-in-out .5s backwards;}
+  .hero-logo path:nth-child(1){animation:layerIn 1.2s ease-in-out 1.4s backwards;}
+  .hero-art:hover, .hero-art:hover .hero-logo{animation-iteration-count:infinite;}
+  .hero-art:hover .hero-logo path:nth-child(2){animation:layerBreatheMedium 7s ease-in-out infinite;}
+  .hero-art:hover .hero-logo path:nth-child(1){animation:layerBreatheLight 7s ease-in-out infinite;}
+  @media (prefers-reduced-motion: reduce){
+    .hero-art, .hero-logo, .hero-logo path, .hero-art:hover .hero-logo path:nth-child(n){animation:none;}
+    .hero-logo path{opacity:1; transform:none;}
+  }
+
+  section{padding:70px 0;}
+  /* Jump links (like Work in the nav) land with the section label a little below the sticky header */
+  section[id]{scroll-margin-top:42px;}
+  .kicker{
+    display:inline-block; background:var(--mint); padding:6px 16px; border-radius:10px;
+    font-size:0.78rem; font-weight:700; color:var(--ink); margin-bottom:18px;
+  }
+  .section-title{font-family:'Raleway', sans-serif; font-weight:700; font-size:clamp(1.7rem,4vw,2.3rem); margin-bottom:40px; max-width:600px;}
+
+  .about-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:start;}
+  .about-card{padding:40px;}
+  .about-card p{color:var(--sub); margin-bottom:16px; font-size:1.02rem;}
+  .about-card strong{color:var(--ink);}
+  .stat-stack{display:flex; flex-direction:column; gap:20px; position:relative;}
+  .stat-stack-title{position:absolute; top:-34px; left:0; margin:0; font-family:'Raleway',sans-serif; font-weight:700; font-size:1rem; color:var(--ink);}
+  .stat-pill{
+    display:flex; align-items:center; gap:18px; padding:20px 26px;
+    border-radius:18px; box-shadow:6px 6px 16px var(--shadow-d), -2px -2px 8px var(--shadow-l);
+  }
+  .stat-pill.stat-mint{background:var(--mint);}
+  .stat-pill.stat-lav{background:var(--lav);}
+  .stat-pill.stat-peach{background:var(--peach);}
+  .stat-pill.stat-sky{background:var(--sky);}
+  .stat-pill.stat-rose{background:var(--rose);}
+  .stat-pill .num{font-family:'Raleway',sans-serif; font-size:2rem; font-weight:700; line-height:1.2; white-space:nowrap;}
+  .stat-pill.stat-mint .num{color:#1f8f66;}
+  .stat-pill.stat-lav .num{color:#5b3fc4;}
+  .stat-pill.stat-peach .num{color:#c2651f;}
+  .stat-pill.stat-sky .num{color:#435dd5;}
+  .stat-pill.stat-rose .num{color:#c23a82;}
+  .stat-pill .label{font-size:0.85rem; color:var(--ink); font-weight:600; opacity:0.75;}
+  /* small pill button on each stat that jumps to the case study behind the number */
+  .stat-link{margin-left:auto; flex-shrink:0; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,0.6); color:var(--ink); font-size:0.75rem; font-weight:700; text-decoration:none; white-space:nowrap; transition:background .15s, transform .15s;}
+  .stat-link:hover, .stat-link:focus-visible{background:#fff; transform:translateX(2px);}
+
+  .speaking-grid{display:grid; grid-template-columns:0.5fr 1.5fr; gap:40px; align-items:center; padding:40px;}
+  .speaking-thumb-frame{
+    border-radius:14px; overflow:hidden; max-width:220px; margin:0 auto; aspect-ratio:4/3;
+    box-shadow: 6px 6px 16px var(--shadow-d), -6px -6px 16px var(--shadow-l);
+  }
+  .speaking-thumb{width:100%; height:100%; object-fit:cover; display:block;}
+  .speaking-title{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.4rem; margin-bottom:12px;}
+  .speaking-copy p{color:var(--sub); margin-bottom:22px;}
+  #philosophy-teaser .speaking-thumb-frame{aspect-ratio:4/5;}
+  #philosophy-teaser .speaking-thumb{object-position:top;}
+
+  .quote-section .clay{padding:56px 48px; text-align:center;}
+  .quote-carousel{display:grid;}
+  .quote-slide{grid-row:1; grid-column:1; opacity:0; transition:opacity .8s ease; pointer-events:none; display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%;}
+  .quote-slide.active{opacity:1; pointer-events:auto;}
+  .quote-section p{font-family:'Raleway', sans-serif; font-weight:600; font-size:clamp(1.3rem,3vw,1.9rem); color:var(--ink); line-height:1.4;}
+  .quote-section span{display:block; margin-top:16px; color:var(--sub); font-weight:500; font-size:0.95rem;}
+  .quote-dots{display:flex; justify-content:center; align-items:center; gap:0; margin-top:18px;}
+  .quote-dot{width:28px; height:28px; border:none; padding:0; background:none; cursor:pointer; border-radius:50%;}
+  .quote-dot::before{content:""; display:block; width:10px; height:10px; margin:auto; border-radius:50%; background:#85819c; transition:background .2s, transform .2s;}
+  .quote-dot:hover::before{background:var(--sub);}
+  .quote-dot.active::before{background:#6340d9; transform:scale(1.3);}
+  .quote-pause{display:inline-flex; align-items:center; gap:6px; margin-left:10px; padding:7px 14px; border:none; border-radius:999px; background:var(--card); color:var(--ink); font:600 0.82rem 'Manrope',sans-serif; cursor:pointer; box-shadow:3px 3px 8px var(--shadow-d), -3px -3px 8px var(--shadow-l);}
+  .quote-dot:focus-visible, .quote-pause:focus-visible{outline:3px solid #5b3fc4; outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    .quote-slide, .quote-dot::before{transition:none;}
+  }
+
+  .work-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .work-card{
+    padding:14px; cursor:pointer; display:flex; flex-direction:column;
+    color:var(--ink); text-decoration:none; transition:transform .2s;
+  }
+  .work-card:hover{transform:translateY(-6px);}
+  .work-thumb{border-radius:12px; overflow:hidden; background:#fff; aspect-ratio:2/1;}
+  .work-thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease;}
+  .work-card:hover .work-thumb img{transform:scale(1.04);}
+  .work-thumb-empty{background:linear-gradient(120deg, var(--sky), var(--lav) 55%, var(--rose));}
+  .work-card-soon{cursor:default;}
+  .work-card-soon:hover{transform:none;}
+  .work-card-soon .work-thumb{display:flex; align-items:center; justify-content:center;}
+  .soon-badge{padding:8px 18px; border-radius:999px; background:rgba(255,255,255,0.85); color:var(--ink); font-size:0.8rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;}
+  .work-card-body{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; padding:16px 10px 8px; flex:1;}
+  .work-card .tag{font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--sub); letter-spacing:0.5px;}
+  .work-card h3{font-family:'Raleway',sans-serif; font-size:1.2rem; margin-top:8px; font-weight:600;}
+  .work-card .arrow{align-self:flex-end; font-size:1.3rem; color:#6340d9;}
+  /* featured work: larger 2x2 cards; more work: smaller 4-up cards */
+  .work-grid.featured{grid-template-columns:repeat(2,1fr); gap:30px; margin-bottom:30px;}
+  .work-grid.featured .work-card{padding:18px;}
+  .work-grid.featured h3{font-size:1.45rem;}
+  .work-grid.compact{grid-template-columns:repeat(4,1fr); gap:22px;}
+  .work-grid.compact h3{font-size:1.05rem;}
+  #more-work{padding-top:0;}
+
+  .contact-section .clay{padding:60px 48px; text-align:center;}
+  .contact-section h2{font-family:'Raleway', sans-serif; font-size:2.1rem; margin-bottom:16px;}
+  .contact-section p{color:var(--sub); margin-bottom:28px;}
+  .social-row{display:flex; justify-content:center; gap:14px; margin-top:28px;}
+  .social-icon{
+    width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:var(--bg); color:var(--ink);
+    box-shadow:4px 4px 10px var(--shadow-d), -4px -4px 10px var(--shadow-l);
+    transition:transform .15s, color .15s;
+  }
+  .social-icon:hover{transform:translateY(-3px); color:#435dd5;}
+  .social-icon svg{width:30px; height:30px; fill:currentColor;}
+  .social-icon svg.linkedin-badge{border-radius:22%; overflow:hidden;}
+  .social-icon svg.medium-badge{fill:#000;}
+
+  footer{text-align:center; padding:30px; color:var(--sub); font-size:0.85rem;}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr; justify-items:center;}
+    .hero > div:first-child{display:flex; flex-direction:column; align-items:flex-start; text-align:left; justify-self:stretch;}
+    .hero p{margin-left:0; margin-right:0;}
+    .hero-art{max-width:320px; width:70vw; margin:0 auto;}
+    .about-grid{grid-template-columns:1fr;}
+    .speaking-grid{grid-template-columns:1fr; gap:24px;}
+    .speaking-thumb-frame{margin-left:0;}
+    .contact-section .clay{text-align:left;}
+    .social-row{justify-content:flex-start;}
+    .work-grid, .work-grid.compact{grid-template-columns:1fr 1fr;}
+
+    .hamburger{display:flex;}
+  /* The checkbox stays in the keyboard order (Space opens the menu); only its box is hidden */
+  .nav-toggle{display:block; position:absolute; right:32px; width:1px; height:1px; padding:0; margin:0; opacity:0;}
+  .nav-toggle:focus-visible ~ .hamburger{outline:3px solid #5b3fc4; outline-offset:3px; border-radius:8px;}
+  .nav-toggle:not(:checked) ~ nav{visibility:hidden;}
+    nav{
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--bg);
+      box-shadow:0 10px 20px var(--shadow-d);
+      max-height:0; overflow:hidden;
+      transition:max-height .3s ease, visibility .3s;
+    }
+    nav ul{flex-direction:column; gap:4px; padding:10px 32px 24px;}
+    nav a{display:block; padding:14px 20px; font-size:1rem;}
+    .nav-toggle:checked ~ nav{max-height:320px;}
+  }
+  @media (max-width:600px){
+    .work-grid, .work-grid.featured, .work-grid.compact{grid-template-columns:1fr;}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 20px;}
+    .header-inner{padding:16px 20px;}
+    .hero{padding-top:48px; padding-bottom:60px;}
+    section{padding:48px 0;}
+    section[id]{scroll-margin-top:58px;}
+    .hero h1{font-size:clamp(2rem, 8vw, 2.6rem);}
+    .hero p{max-width:100%;}
+    .btn-row{flex-direction:column; align-items:stretch;}
+    .btn{text-align:center;}
+    .about-card, .quote-section .clay, .contact-section .clay{padding:28px 22px;}
+    .stat-pill{flex-direction:column; align-items:flex-start; gap:6px;}
+    .stat-link{margin-left:0; margin-top:4px;}
+  }
+  /* Skip link: appears on keyboard focus */
+.skip-link{position:absolute; left:16px; top:-80px; z-index:1000; padding:12px 20px; border-radius:12px; background:#fff; color:#3d3a52; font-weight:700; text-decoration:none; box-shadow:0 4px 14px rgba(61,58,82,0.25);}
+.skip-link:focus{position:fixed; top:12px; outline:3px solid #5b3fc4; outline-offset:2px;}
+main:focus{outline:none;}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="aurora-overlay" aria-hidden="true"></div>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="index.html"><img class="logo-badge" src="images/favicon.svg" alt=""> Allison Biesboer</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+    <label for="nav-toggle" class="hamburger">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="speaking.html">Speaking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="tone-switcher" role="group" aria-label="Choose a tone of voice for this site">
+  <div class="wrap tone-switcher-inner">
+    <button type="button" class="tone-toggle" id="tone-toggle" aria-expanded="false" aria-controls="tone-options">
+      <span>✦ Pick the vibe</span>
+      <span class="tone-toggle-chevron">▾</span>
+    </button>
+    <div class="tone-options" id="tone-options">
+      <button class="tone-btn active" aria-pressed="true" data-tone="pro">Professional</button>
+      <button class="tone-btn" aria-pressed="false" data-tone="texan">Texan</button>
+      <button class="tone-btn" aria-pressed="false" data-tone="corporate">Corporate jargon</button>
+      <button class="tone-btn" aria-pressed="false" data-tone="olde">Old English</button>
+      <button class="tone-btn" aria-pressed="false" data-tone="millennial">Millennialcore</button>
+      <button class="tone-btn" aria-pressed="false" data-tone="dachshund">Dachshund</button>
+    </div>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <section class="hero wrap">
+    <div>
+      <h1 id="hero-headline"><span class="hl">Context</span> is the new content.</h1>
+      <p id="hero-bio">Allison Biesboer is a Content Design and AI Leader with 13+ years of enterprise experience across payments, data solutions, AI platforms, and design systems, leading teams to success along the way.</p>
+      <div class="btn-row">
+        <a href="#work" class="btn btn-fill">Explore work</a>
+        <a href="#contact" class="btn btn-ghost">Contact me</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg class="hero-logo" viewBox="0 0 400 400" role="img" aria-label="AB monogram logo">
+        <path d="M 176.781 179.233 L 104.943 179.233 L 104.943 143.317 C 104.943 123.514 121.056 107.401 140.862 107.401 C 160.668 107.401 176.781 123.514 176.781 143.317 Z M 271.948 182.901 C 282.961 173.231 289.960 159.091 289.960 143.317 C 289.960 114.245 266.307 90.593 237.238 90.593 L 197.539 90.593 C 192.899 90.593 189.135 94.354 189.135 98.997 C 189.135 103.639 192.899 107.401 197.539 107.401 L 237.238 107.401 C 257.039 107.401 273.152 123.514 273.152 143.317 C 273.152 163.120 257.039 179.233 237.238 179.233 L 193.589 179.233 L 193.589 143.317 C 193.589 114.245 169.936 90.593 140.862 90.593 C 111.788 90.593 88.135 114.245 88.135 143.317 L 88.135 278.153 C 88.135 282.796 91.900 286.557 96.539 286.557 C 101.179 286.557 104.943 282.796 104.943 278.153 L 104.943 196.041 L 176.781 196.041 L 176.781 278.153 C 176.781 282.796 180.545 286.557 185.185 286.557 C 189.824 286.557 193.589 282.796 193.589 278.153 L 193.589 196.041 L 237.238 196.041 L 252.760 196.041 C 272.561 196.041 288.674 212.154 288.674 231.957 C 288.674 251.763 272.561 267.876 252.760 267.876 L 214.412 267.876 C 209.773 267.876 206.008 271.637 206.008 276.280 C 206.008 280.922 209.773 284.684 214.412 284.684 L 252.760 284.684 C 281.829 284.684 305.482 261.031 305.482 231.957 C 305.482 209.660 291.547 190.596 271.948 182.901" fill="#8e9ee6" fill-rule="nonzero"/>
+        <path d="M 98.908 143.317 C 98.908 123.514 115.021 107.401 134.827 107.401 C 154.633 107.401 170.746 123.514 170.746 143.317 L 170.746 179.233 L 98.908 179.233 Z M 265.912 182.901 C 276.926 173.231 283.924 159.091 283.924 143.317 C 283.924 114.245 260.272 90.593 231.203 90.593 L 191.504 90.593 C 186.864 90.593 183.100 94.355 183.100 98.997 C 183.100 103.639 186.864 107.401 191.504 107.401 L 231.203 107.401 C 251.004 107.401 267.117 123.514 267.117 143.317 C 267.117 163.120 251.004 179.233 231.203 179.233 L 187.553 179.233 L 187.553 143.317 C 187.553 114.245 163.901 90.593 134.827 90.593 C 105.753 90.593 82.100 114.245 82.100 143.317 L 82.100 278.154 C 82.100 282.796 85.864 286.558 90.504 286.558 C 95.144 286.558 98.908 282.796 98.908 278.154 L 98.908 196.041 L 170.746 196.041 L 170.746 278.154 C 170.746 282.796 174.510 286.558 179.150 286.558 C 183.789 286.558 187.553 282.796 187.553 278.154 L 187.553 196.041 L 231.203 196.041 L 246.725 196.041 C 266.526 196.041 282.639 212.154 282.639 231.957 C 282.639 251.763 266.526 267.876 246.725 267.876 L 208.377 267.876 C 203.737 267.876 199.973 271.637 199.973 276.280 C 199.973 280.922 203.737 284.684 208.377 284.684 L 246.725 284.684 C 275.794 284.684 299.446 261.031 299.446 231.957 C 299.446 209.660 285.511 190.597 265.912 182.901" fill="#697ddd" fill-rule="nonzero"/>
+        <path d="M 92.186 144.644 C 92.186 124.841 108.299 108.728 128.106 108.728 C 147.911 108.728 164.024 124.841 164.024 144.644 L 164.024 180.560 L 92.186 180.560 Z M 259.190 184.228 C 270.204 174.558 277.202 160.418 277.202 144.644 C 277.202 115.572 253.550 91.920 224.481 91.920 L 184.782 91.920 C 180.142 91.920 176.378 95.682 176.378 100.324 C 176.378 104.966 180.142 108.728 184.782 108.728 L 224.481 108.728 C 244.282 108.728 260.395 124.841 260.395 144.644 C 260.395 164.447 244.282 180.560 224.481 180.560 L 180.832 180.560 L 180.832 144.644 C 180.832 115.572 157.179 91.920 128.106 91.920 C 99.031 91.920 75.379 115.572 75.379 144.644 L 75.379 279.481 C 75.379 284.123 79.142 287.885 83.782 287.885 C 88.422 287.885 92.186 284.123 92.186 279.481 L 92.186 197.368 L 164.024 197.368 L 164.024 279.481 C 164.024 284.123 167.788 287.885 172.428 287.885 C 177.067 287.885 180.832 284.123 180.832 279.481 L 180.832 197.368 L 224.481 197.368 L 240.004 197.368 C 259.804 197.368 275.918 213.481 275.918 233.284 C 275.918 253.090 259.804 269.203 240.004 269.203 L 201.655 269.203 C 197.015 269.203 193.251 272.964 193.251 277.607 C 193.251 282.249 197.015 286.011 201.655 286.011 L 240.004 286.011 C 269.072 286.011 292.725 262.358 292.725 233.284 C 292.725 210.987 278.789 191.924 259.190 184.228" fill="#435dd5" fill-rule="nonzero"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <span class="kicker">Bio</span>
+      <h2 class="section-title" id="bio-title">A tech-savvy designer, with humans at the heart.</h2>
+      <div class="about-grid">
+        <div class="clay about-card">
+          <p id="about-p1">I’m a Content Design and AI Leader who builds teams, systems, and capabilities that help organizations make complex products clearer and more human.</p>
+          <p id="about-p2">At Visa, I founded and built the content design practice from the ground up, growing it into a team supporting product portfolios across the company. Today, I’m focused on building design intelligence and capabilities into Visa’s Agentic Toolchain. At IBM, I’ve run enterprise design programs with projects that drove community growth in collaboration with the Carbon Design System team, and worked on core analytics and Watson-infused products.</p>
+          <p id="about-p3">I moonlight as a speaker, facilitator, writer, and artist. I believe the best work comes from people who are obsessed with the vision, care deeply about the people around them, and aren’t satisfied with simply checking the box.</p>
+        </div>
+        <div class="stat-stack">
+          <h3 class="stat-stack-title">Player stats</h3>
+          <div class="stat-pill stat-mint"><span class="num">40%</span><span class="label">Greater development efficiency</span><a class="stat-link" href="work/visa-product-design-system.html#stat-efficiency" aria-label="Find the citation: Visa Product Design System impact">Citation <span aria-hidden="true">→</span></a></div>
+          <div class="stat-pill stat-lav"><span class="num">13X</span><span class="label">Thought leadership program growth</span><a class="stat-link" href="work/leading-design-programs.html#stat-13x" aria-label="Find the citation: Experience Matters, in Leading design programs">Citation <span aria-hidden="true">→</span></a></div>
+          <div class="stat-pill stat-peach"><span class="num">2017</span><span class="label">Year I started working with AI</span><a class="stat-link" href="work/content-marketing.html#stat-ai" aria-label="Find the citation: Content Marketing">Citation <span aria-hidden="true">→</span></a></div>
+          <div class="stat-pill stat-sky"><span class="num">$1–2M</span><span class="label">Estimated ROI saved annually</span><a class="stat-link" href="work/content-marketing.html#stat-savings" aria-label="Find the citation: Content Marketing">Citation <span aria-hidden="true">→</span></a></div>
+          <div class="stat-pill stat-rose"><span class="num">4K</span><span class="label">Designers in programs I’ve run</span><a class="stat-link" href="work/leading-design-programs.html#stat-4k" aria-label="Find the citation: Leading design programs">Citation <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="philosophy-teaser">
+    <div class="wrap">
+      <span class="kicker">About</span>
+      <div class="clay speaking-grid">
+        <div class="speaking-thumb-frame">
+          <img src="images/allison-headshot.jpeg" alt="Allison Biesboer" class="speaking-thumb">
+        </div>
+        <div class="speaking-copy">
+          <h3 class="speaking-title" id="aboutmini-title">Content design is about more than words.</h3>
+          <p id="aboutmini-p">Language is both a human interface and one of the primary building blocks of generative AI — and that's reshaping what content design means. Here's my philosophy plus my résumé.</p>
+          <div class="btn-row">
+            <a href="about.html" class="btn btn-fill" id="aboutmini-btn">Learn about me</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <span class="kicker">Featured work</span>
+      <h2 class="section-title">Design systems, enterprise platforms, and design programs</h2>
+      <div class="work-grid featured">
+        <a class="clay work-card" href="work/the-design-engine.html"><div class="work-thumb"><img src="images/work/the-design-engine/thumb.svg" alt="Animated illustration of a cheerful robot writing content in a content design agent window" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Agentic toolchain</span><h3>The Design Engine</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+        <a class="clay work-card" href="work/leading-design-programs.html"><div class="work-thumb"><img src="images/work/leading-design-programs/thumb.webp" alt="A collage of program work from IBM and Visa: the Experience Matters title card, the IBM Design Career Playbook, the Visa Product Design System home page, and the Design Engine site" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Leadership</span><h3>Leading design programs</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+        <a class="clay work-card" href="work/visa-commercial-solutions-hub.html"><div class="work-thumb"><img src="images/work/visa-commercial-solutions-hub/thumb.webp" alt="Visa Commercial Solutions Hub shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">B2B Payments</span><h3>Visa Commercial Solutions Hub</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+        <a class="clay work-card" href="work/visa-product-design-system.html"><div class="work-thumb"><img src="images/work/visa-product-design-system/thumb.webp" alt="Visa Product Design System site shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Design system</span><h3>Visa Product Design System</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+      </div>
+      <div class="work-grid">
+        <a class="clay work-card" href="work/builderbinder.html"><div class="work-thumb"><img src="images/work/builderbinder/thumb.webp" alt="BuilderBinder website shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Analytics startup</span><h3>BuilderBinder</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+        <a class="clay work-card" href="work/universal-experiences.html"><div class="work-thumb"><img src="images/work/universal-experiences/thumb.webp" alt="IBM Universal Experiences site shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Service design framework</span><h3>IBM Universal Experiences</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+        <a class="clay work-card" href="work/racial-equity-in-design.html"><div class="work-thumb"><img src="images/work/racial-equity-in-design/thumb.webp" alt="Racial Equity in Design site shown on a laptop and phone" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Activism</span><h3>IBM Racial Equity in Design</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+        <a class="clay work-card" href="work/design-community-platform.html"><div class="work-thumb"><img src="images/work/design-community-platform/thumb.webp" alt="IBM Design Community Platform shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Design Program</span><h3>IBM Design Community Platform</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+        <a class="clay work-card" href="work/design-career-playbook.html"><div class="work-thumb"><img src="images/work/design-career-playbook/thumb.webp" alt="IBM Design Career Playbook shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Career framework</span><h3>IBM Design Career Playbook</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="more-work">
+    <div class="wrap">
+      <span class="kicker">Creative work</span>
+      <h2 class="section-title">Brand, marketing, art, and film</h2>
+      <div class="work-grid compact">
+        <a class="clay work-card" href="work/brand.html"><div class="work-thumb"><img src="images/work/brand/thumb.webp" alt="Mar Engineering Consulting business cards on a dark stone block" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Identity</span><h3>Brand</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+        <a class="clay work-card" href="work/content-marketing.html"><div class="work-thumb"><img src="images/work/content-marketing/thumb.webp" alt="Big data infographic" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Multimedia</span><h3>Content Marketing</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+        <a class="clay work-card" href="work/fun-projects.html"><div class="work-thumb"><img src="images/work/fun-art/thumb.webp" alt="Painting of a curling blue ocean wave" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Art</span><h3>Fun projects</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+        <a class="clay work-card" href="work/film-photography.html"><div class="work-thumb"><img src="images/work/film-photography/thumb.webp" alt="Still from the animated film Diversa" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Visual</span><h3>Film &amp; Photography</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="speaking">
+    <div class="wrap">
+      <span class="kicker">Speaking</span>
+      <div class="clay speaking-grid">
+        <div class="speaking-thumb-frame">
+          <img src="images/speaking-dcc-bless-your-heart.jpg" alt="Allison Biesboer presenting a slide that reads &quot;Bless your heart&quot; at the Design &amp; Content Conference" class="speaking-thumb">
+        </div>
+        <div class="speaking-copy">
+          <h3 class="speaking-title" id="speakmini-title">I share content with the world.</h3>
+          <p id="speakmini-p">From Button to the Design &amp; Content Conference, I share what I know with designers, writers, engineers, product managers, and more.</p>
+          <div class="btn-row">
+            <a href="speaking.html" class="btn btn-fill" id="speakmini-btn">Explore speaking engagements</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <div class="wrap">
+      <div class="clay quote-carousel">
+        <div class="quote-slide active">
+          <p>“Design in the absence of content is not design, it’s decoration.”</p>
+          <span>— Jeffrey Zeldman</span>
+        </div>
+        <div class="quote-slide">
+          <p>“Computers are magnificent tools for the realization of our dreams, but no machine can replace the human spark of spirit, compassion, love, and understanding.”</p>
+          <span>— Louis V. Gerstner, Jr.</span>
+        </div>
+        <div class="quote-slide">
+          <p>“Machines might give us more time to think, but will never do our thinking for us.”</p>
+          <span>— Thomas J. Watson Jr.</span>
+        </div>
+        <div class="quote-slide">
+          <p>“Words make experiences work.”</p>
+          <span>— Torrey Podmajersky</span>
+        </div>
+      </div>
+      <div class="quote-dots">
+        <button class="quote-dot active" data-index="0" aria-label="Show quote 1"></button>
+        <button class="quote-dot" data-index="1" aria-label="Show quote 2"></button>
+        <button class="quote-dot" data-index="2" aria-label="Show quote 3"></button>
+        <button class="quote-dot" data-index="3" aria-label="Show quote 4"></button>
+        <button type="button" class="quote-pause" id="quote-pause" hidden>Pause quotes</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="wrap">
+      <div class="clay">
+        <h2>Let’s talk.</h2>
+        <p id="contact-blurb">Speaking engagements, collaborations, or just saying hi — I’d love to hear from you.</p>
+        <a href="contact.html" class="btn btn-fill">Contact me</a>
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/allisonbiesboer/" target="_blank" rel="noopener" class="social-icon" aria-label="Allison Biesboer on LinkedIn">
+            <svg viewBox="0 0 24 24" class="linkedin-badge"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://medium.com/@ambiesboer" target="_blank" rel="noopener" class="social-icon" aria-label="Allison Biesboer on Medium">
+            <svg viewBox="0 0 512 512" class="medium-badge"><path d="M89.825 0h332.35C471.776 0 512 40.224 512 89.825v332.35c0 49.6-40.224 89.825-89.825 89.825H89.825C40.225 512 0 471.775 0 422.175V89.825C0 40.224 40.225 0 89.825 0z"/><path fill="#fff" d="M512 352.368v46.5c-2.92.282-5.92.426-9 .426-54.97 0-85.917-45.786-87.252-103.078-.039-2.215-.024-4.416.025-6.602.03-1.363.084-2.722.153-4.076.034-.724.068-1.404.123-2.161.054-.759.108-1.517.173-2.275 1.979-25.296 10.122-47.805 23.562-64.46 8.349-10.339 18.383-18.216 29.761-23.484 9.994-5.031 24.04-7.809 35.49-7.809h.495a97.2 97.2 0 016.47.216v12.793c-2.275-.623-4.71-.958-7.3-1.001-23.157.478-36.957 28.216-38.676 66.647H512v10.831h-47.014l-.015.01c-2.12 37.445 18.375 69.09 47.029 77.523zm-93.943-230.055l.404-.089v-3.126h-82.454l-76.562 179.944-76.561-179.944H94.03v3.126l.398.089c15.05 3.397 22.692 8.463 22.692 26.733v213.89c0 18.27-7.671 23.336-22.721 26.733l-.399.089v3.136h60.285v-3.126l-.399-.089c-15.05-3.397-22.691-8.463-22.691-26.733V161.453l98.351 231.441h5.579l101.216-237.896v213.23c-1.289 14.431-8.861 18.886-22.489 21.963l-.404.094v3.101h105.013v-3.101l-.404-.094c-13.642-3.077-21.396-7.532-22.686-21.963l-.069-219.182h.069c0-18.27 7.641-23.336 22.686-26.733z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Allison Biesboer</footer>
+
+<script>
+(function(){
+  var slides = document.querySelectorAll('.quote-slide');
+  var dots = document.querySelectorAll('.quote-dot');
+  if (slides.length < 2) return;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0;
+  var timer;
+
+  function goTo(index){
+    slides[i].classList.remove('active');
+    dots[i] && dots[i].classList.remove('active');
+    i = index;
+    slides[i].classList.add('active');
+    dots[i] && dots[i].classList.add('active');
+    sync();
+  }
+
+  // Only the visible quote is read by screen readers, and its dot is marked as current.
+  function sync(){
+    slides.forEach(function(s, n){ s.setAttribute('aria-hidden', String(n !== i)); });
+    dots.forEach(function(d, n){ if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+  }
+  var paused = false;
+  var pauseBtn = document.getElementById('quote-pause');
+
+  function start(){
+    if (reduceMotion || paused) return;
+    timer = setInterval(function(){
+      goTo((i + 1) % slides.length);
+    }, 6000);
+  }
+
+  dots.forEach(function(dot, idx){
+    dot.addEventListener('click', function(){
+      if (idx === i) return;
+      goTo(idx);
+      if (timer) { clearInterval(timer); start(); }
+    });
+  });
+
+  if (!reduceMotion) {
+    pauseBtn.hidden = false;
+    pauseBtn.addEventListener('click', function(){
+      paused = !paused;
+      clearInterval(timer);
+      pauseBtn.textContent = paused ? 'Play quotes' : 'Pause quotes';
+      start();
+    });
+  }
+
+  sync();
+  start();
+})();
+</script>
+
+<script>
+(function(){
+  var TONES = {
+    pro: {
+      'bio-title': 'A tech-savvy designer, with humans at the heart.',
+      'hero-headline': '<span class="hl">Context</span> is the new content.',
+      'hero-bio': 'Allison Biesboer is a Content Design and AI Leader with 13+ years of enterprise experience across payments, data solutions, AI platforms, and design systems, leading teams to success along the way.',
+      'about-p1': 'I’m a Content Design and AI Leader who builds teams, systems, and capabilities that help organizations make complex products clearer and more human.',
+      'about-p2': 'At Visa, I founded and built the content design practice from the ground up, growing it into a team supporting product portfolios across the company. Today, I’m focused on building design intelligence and capabilities into Visa’s Agentic Toolchain. At IBM, I’ve run enterprise design programs with projects that drove community growth in collaboration with the Carbon Design System team, and worked on core analytics and Watson-infused products.',
+      'about-p3': 'I moonlight as a speaker, facilitator, writer, and artist. I believe the best work comes from people who are obsessed with the vision, care deeply about the people around them, and aren’t satisfied with simply checking the box.',
+      'contact-blurb': 'Speaking engagements, collaborations, or just saying hi — I’d love to hear from you.',
+      'aboutmini-title': 'Content design is about more than words.',
+      'aboutmini-p': 'Language is both a human interface and one of the primary building blocks of generative AI — and that’s reshaping what content design means. Here’s my philosophy plus my résumé.',
+      'aboutmini-btn': 'Learn about me',
+      'speakmini-title': 'I share content with the world.',
+      'speakmini-p': 'From Button to the Design &amp; Content Conference, I share what I know with designers, writers, engineers, product managers, and more.',
+      'speakmini-btn': 'Explore speaking engagements'
+    },
+    texan: {
+      'hero-headline': '<span class="hl">Context</span> is the new content, y’all.',
+      'hero-bio': 'Howdy, I’m Allison Biesboer, a Content Design and AI Leader with 13+ years ridin’ herd on payments, data solutions, AI platforms, and design systems, and leadin’ some mighty fine teams along the trail.',
+      'about-p1': 'I’m a Content Design and AI Leader who builds teams, systems, and capabilities that wrangle complicated products into somethin’ clear and downright neighborly.',
+      'about-p2': 'At Visa, I staked out the content design practice from bare dirt and raised it into a team servin’ product portfolios clear across the company. These days I’m buildin’ design smarts into Visa’s Agentic Toolchain. Back at IBM, I ran enterprise design programs that grew the community alongside the Carbon Design System team, and worked on analytics and Watson-infused products.',
+      'about-p3': 'I moonlight as a speaker, facilitator, writer, and artist. I reckon the best work comes from folks who are all in on the vision, look after the people around ’em, and don’t just check the box and call it a day.',
+      'contact-blurb': 'Speakin’ engagements, collaborations, or just sayin’ howdy, I’d be tickled to hear from y’all.',
+      'aboutmini-title': 'Content design is a whole lot more than words.',
+      'aboutmini-p': 'Language is how folks talk to their products, and it’s the very bedrock of generative AI, so content design’s changin’ like Texas weather. Here’s my philosophy and my résumé.',
+      'aboutmini-btn': 'Mosey on over',
+      'speakmini-title': 'I share content far and wide.',
+      'speakmini-p': 'From Button to the Design &amp; Content Conference, I swap know-how with designers, writers, engineers, product managers, and anybody else who pulls up a chair.',
+      'speakmini-btn': 'See my talks, partner'
+    },
+    corporate: {
+      'hero-headline': '<span class="hl">Context</span> is the new content paradigm.',
+      'hero-bio': 'Allison Biesboer is a results-oriented Content Design and AI Leader with 13+ years of cross-functional, enterprise-grade experience driving synergies across payments, data solutions, AI platforms, and design systems at scale.',
+      'about-p1': 'I’m a thought leader who operationalizes teams, systems, and capabilities to unlock value and move the needle on clarity and human-centricity across complex product ecosystems.',
+      'about-p2': 'At Visa, I stood up the content design practice from a greenfield state, scaling it into a best-in-class team aligned to product portfolios enterprise-wide. Currently, I’m embedding design intelligence into Visa’s Agentic Toolchain to drive outsized impact. At IBM, I owned enterprise design programs that drove community growth in partnership with Carbon Design System stakeholders, and contributed to core analytics and Watson-infused offerings.',
+      'about-p3': 'I also leverage my bandwidth as a speaker, facilitator, writer, and artist. My north star: best-in-class outcomes come from people who are aligned on the vision, invest in their teams, and refuse to settle for check-the-box deliverables.',
+      'contact-blurb': 'Speaking engagements, strategic collaborations, or a quick sync. Let’s circle back and touch base.',
+      'aboutmini-title': 'Content design is a holistic value driver, not just words.',
+      'aboutmini-p': 'Language is both a human interface and a foundational building block of generative AI, which is fundamentally disrupting the content design landscape. Double-click on my philosophy and résumé below.',
+      'aboutmini-btn': 'Learn more (EOD)',
+      'speakmini-title': 'I socialize content learnings at scale.',
+      'speakmini-p': 'From Button to the Design &amp; Content Conference, I cascade key learnings to designers, writers, engineers, product managers, and other cross-functional stakeholders.',
+      'speakmini-btn': 'Let’s take this offline'
+    },
+    olde: {
+      'hero-headline': '<span class="hl">Context</span>, forsooth, is the new content.',
+      'hero-bio': 'Hark! I am Allison Biesboer, a Content Design and AI Leader of thirteen years and more, versed in the arts of payments, data, and design systems, who doth lead teams unto glory.',
+      'about-p1': 'Verily, I am she who buildeth teams, systems, and capabilities, that organizations of great complexity might speak plainly and with a human heart.',
+      'about-p2': 'At Visa, ’twas I who didst found the content design practice from naught, raising it unto a team that serveth product portfolios across the realm. Even now I labor upon Visa’s Agentic Toolchain, that intelligence might dwell within it. At IBM, I did lead enterprise design programs, joining forces with the Carbon Design System company, and didst labor upon analytics and products infused with Watson.',
+      'about-p3': 'By night I moonlight as speaker, facilitator, writer, and artist. I hold this truth: the finest work springeth from those obsessed with the vision, who care deeply for their fellows, and who art not content to merely check a box.',
+      'contact-blurb': 'Speaking engagements, collaborations, or merely a friendly “hark!” — I should be most delighted to hear from thee.',
+      'aboutmini-title': 'Content design is far more than mere words.',
+      'aboutmini-p': 'Language is at once the face that man turneth toward his machines and the very mortar of generative AI, and thus is the craft of content design made anew. Herein lie my philosophy and mine résumé.',
+      'aboutmini-btn': 'Learn of me',
+      'speakmini-title': 'I bring tidings of content unto the world.',
+      'speakmini-p': 'From Button unto the Design &amp; Content Conference, I share my learning with designers, scribes, engineers, product stewards, and all who would hearken.',
+      'speakmini-btn': 'Behold my orations'
+    },
+    millennial: {
+      'hero-headline': '<span class="hl">Context</span> is the new content, and honestly I’m obsessed.',
+      'hero-bio': 'Okay so real talk: I’m Allison — Content Design and AI Leader, 13+ years of adulting across payments, data, and design systems. I basically YOLO’d my way into enterprise AI and it’s actually lit. #blessed, #stillcaffeinated.',
+      'about-p1': 'I’m the one who swoops in so your product doesn’t read like the Terms &amp; Conditions nobody scrolls through — so basic, so cheugy. Content design + AI leadership, squad-building included. Main character energy, but for enterprise software. Slay.',
+      'about-p2': 'At Visa, I built the content design practice completely from scratch — zero to full team, supporting product portfolios across the whole company. Right now I’m deep in Visa’s Agentic Toolchain, basically trying to make the AI less cringe. Before that, at IBM, I ran enterprise design programs, teamed up with the Carbon Design System squad, and got my hands on analytics and Watson-powered products.',
+      'about-p3': 'I also moonlight as a speaker, facilitator, writer, and artist — because apparently a day job wasn’t enough content. My whole philosophy: the best work comes from people who are obsessed with the vision, actually care about their people, and are not about that bare-minimum, check-the-box life.',
+      'contact-blurb': 'Speaking gigs, collabs, or just a “hey bestie” — slide into my inbox, I promise I’ll actually reply lol.',
+      'aboutmini-title': 'Content design is more than words, and I’m not okay.',
+      'aboutmini-p': 'Language is literally the human interface AND the building blocks of gen AI, which is so wild?? Content design is having a whole glow-up. Here’s my philosophy + résumé, you’re welcome.',
+      'aboutmini-btn': 'Get the tea on me',
+      'speakmini-title': 'I do TED-talk-adjacent things.',
+      'speakmini-p': 'From Button to the Design &amp; Content Conference, I spill the tea with designers, writers, engineers, PMs, and basically anyone who’ll listen. It’s giving keynote.',
+      'speakmini-btn': 'Watch me main-character'
+    },
+    dachshund: {
+      'bio-title': 'Bark bark bark bark, bark bark bark bark.',
+      'hero-headline': '<span class="hl">Bark</span> bark bark bark.',
+      'hero-bio': 'Bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark.',
+      'about-p1': 'Bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark.',
+      'about-p2': 'Bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark.',
+      'about-p3': 'Bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark.',
+      'contact-blurb': 'Bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark.',
+      'aboutmini-title': 'Bark bark bark bark bark bark.',
+      'aboutmini-p': 'Bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark.',
+      'aboutmini-btn': 'Bark bark',
+      'speakmini-title': 'Bark bark bark bark bark.',
+      'speakmini-p': 'Bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark bark.',
+      'speakmini-btn': 'Bark bark bark'
+    }
+  };
+  var TARGET_IDS = Object.keys(TONES.pro);
+  var buttons = document.querySelectorAll('.tone-btn');
+
+  TARGET_IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.classList.add('tone-fade');
+  });
+
+  function applyTone(tone, animate){
+    var data = TONES[tone];
+    if (!data) return;
+    TARGET_IDS.forEach(function(id){
+      var el = document.getElementById(id);
+      var text = data[id] || TONES.pro[id];
+      if (!el || !text) return;
+      if (animate) {
+        el.style.opacity = 0;
+        setTimeout(function(){
+          el.innerHTML = text;
+          el.style.opacity = 1;
+        }, 180);
+      } else {
+        el.innerHTML = text;
+      }
+    });
+    buttons.forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-tone') === tone);
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-tone') === tone));
+    });
+    try { localStorage.setItem('siteTone', tone); } catch(e){}
+  }
+
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      applyTone(btn.getAttribute('data-tone'), true);
+    });
+  });
+
+  var saved;
+  try { saved = localStorage.getItem('siteTone'); } catch(e){}
+  if (saved && saved !== 'pro' && TONES[saved]) applyTone(saved, false);
+
+  var toggleBtn = document.getElementById('tone-toggle');
+  var optionsPanel = document.getElementById('tone-options');
+  if (toggleBtn && optionsPanel) {
+    toggleBtn.addEventListener('click', function(){
+      var isOpen = optionsPanel.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
+})();
+</script>
+
+<script src="doxie.js"></script>
+</body>
+</html>

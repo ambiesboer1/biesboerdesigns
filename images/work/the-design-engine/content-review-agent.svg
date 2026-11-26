@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 150 1200 530" width="1200" height="530" role="img" aria-label="A curious robot sweeping a magnifying glass over a content review agent window that scores the work as must fix 0, should fix 1, and consider fixing 2, then shows review passed">
+<defs>
+<pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.7" fill="#d3d7e6"/></pattern>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#d9effc" stop-opacity="0.9"/><stop offset="1" stop-color="#d9effc" stop-opacity="0"/></radialGradient>
+<radialGradient id="fadeG" cx="0.5" cy="0.5" r="0.6"><stop offset="0.55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+<mask id="fade"><rect width="1200" height="800" fill="url(#fadeG)"/></mask>
+</defs>
+<rect width="1200" height="800" fill="#eef0f7"/>
+<rect width="1200" height="800" fill="url(#dots)" mask="url(#fade)"/>
+<g transform="translate(-45 0)">
+<ellipse cx="560" cy="440" rx="330" ry="250" fill="url(#glow)"/>
+<g opacity="0.4"><path d="M150 232 Q153.64 241.36 163 245 Q153.64 248.64 150 258 Q146.36 248.64 137 245 Q146.36 241.36 150 232Z" fill="#bfc4d6"/><animate attributeName="opacity" values="0.25;1;0.25" dur="3s" begin="0.0s" repeatCount="indefinite"/></g><g opacity="0.4"><path d="M730 197 Q732.24 202.76 738 205 Q732.24 207.24 730 213 Q727.76 207.24 722 205 Q727.76 202.76 730 197Z" fill="#bfc4d6"/><animate attributeName="opacity" values="0.25;1;0.25" dur="3s" begin="-0.6s" repeatCount="indefinite"/></g><g opacity="0.4"><path d="M1100 239 Q1103.08 246.92 1111 250 Q1103.08 253.08 1100 261 Q1096.92 253.08 1089 250 Q1096.92 246.92 1100 239Z" fill="#bfc4d6"/><animate attributeName="opacity" values="0.25;1;0.25" dur="3s" begin="-1.2s" repeatCount="indefinite"/></g><g opacity="0.4"><path d="M1075 592 Q1077.24 597.76 1083 600 Q1077.24 602.24 1075 608 Q1072.76 602.24 1067 600 Q1072.76 597.76 1075 592Z" fill="#bfc4d6"/><animate attributeName="opacity" values="0.25;1;0.25" dur="3s" begin="-1.7999999999999998s" repeatCount="indefinite"/></g><g opacity="0.4"><path d="M155 591 Q157.52 597.48 164 600 Q157.52 602.52 155 609 Q152.48 602.52 146 600 Q152.48 597.48 155 591Z" fill="#bfc4d6"/><animate attributeName="opacity" values="0.25;1;0.25" dur="3s" begin="-2.4s" repeatCount="indefinite"/></g>
+<g transform="matrix(-1 0 0 1 1840 0)"><ellipse cx="920" cy="618" rx="100" ry="13" fill="#dde0ec"/>
+<rect x="869" y="560" width="34" height="44" rx="14" fill="#fff" stroke="#dcdcdc" stroke-width="3"/>
+<rect x="937" y="560" width="34" height="44" rx="14" fill="#fff" stroke="#dcdcdc" stroke-width="3"/>
+<rect x="838" y="438" width="164" height="136" rx="40" fill="#fff" stroke="#dcdcdc" stroke-width="3"/>
+<rect x="880" y="490" width="80" height="24" rx="12" fill="#2f4ecd"/>
+<rect x="870" y="530" width="100" height="10" rx="5" fill="#dcdcdc"/>
+<path d="M838 478 Q790 470 780 420" fill="none" stroke="#dcdcdc" stroke-width="14" stroke-linecap="round"/>
+<path d="M838 478 Q790 470 780 420" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="779" cy="410" r="15" fill="#fff" stroke="#dcdcdc" stroke-width="3"/>
+<g><line x1="920" y1="252" x2="920" y2="222" stroke="#dcdcdc" stroke-width="4" stroke-linecap="round"/>
+<g><path d="M920 184 Q925.6 198.4 940 204 Q925.6 209.6 920 224 Q914.4 209.6 900 204 Q914.4 198.4 920 184Z" fill="#2f4ecd"/><animateTransform attributeName="transform" type="rotate" values="0 920 204;0 920 204;90 920 204;90 920 204" keyTimes="0;0.7;0.85;1" dur="4s" repeatCount="indefinite"/></g>
+<rect x="802" y="252" width="236" height="192" rx="44" fill="#fff" stroke="#dcdcdc" stroke-width="3"/>
+<rect x="832" y="302" width="176" height="114" rx="30" fill="#2f4ecd"/>
+<g transform="translate(886 347)"><g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 0.1;1 1" keyTimes="0;0.92;0.96;1" dur="4s" repeatCount="indefinite"/><ellipse cx="0" cy="0" rx="12" ry="15" fill="#fff"/><circle cx="4" cy="2" r="6" fill="#2f4ecd"/></g></g>
+<g transform="translate(954 347)"><g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 0.1;1 1" keyTimes="0;0.92;0.96;1" dur="4s" repeatCount="indefinite"/><ellipse cx="0" cy="0" rx="12" ry="15" fill="#fff"/><circle cx="4" cy="2" r="6" fill="#2f4ecd"/></g></g>
+<path d="M904 378 Q920 392 936 378" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="860" cy="380" rx="11" ry="7" fill="#8ea2f0" opacity="0.75"/>
+<ellipse cx="980" cy="380" rx="11" ry="7" fill="#8ea2f0" opacity="0.75"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="3s" repeatCount="indefinite"/></g></g>
+<line x1="650" y1="452" x2="776" y2="452" stroke="#8ea2f0" stroke-width="2.5"/>
+<path d="M838 478 Q804 474 790 452" fill="none" stroke="#dcdcdc" stroke-width="14" stroke-linecap="round"/><path d="M838 478 Q804 474 790 452" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="790" cy="452" r="15" fill="#fff" stroke="#dcdcdc" stroke-width="3"/>
+<g><line x1="809" y1="481" x2="771" y2="423" stroke="#2f4ecd" stroke-width="10" stroke-linecap="round"/><circle cx="750" cy="390" r="36" fill="#eef6ff" fill-opacity="0.85" stroke="#2f4ecd" stroke-width="8"/><path d="M734 376 Q742 366 756 366" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="0 790 452;4 790 452;-3 790 452;0 790 452" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" calcMode="spline" dur="4s" repeatCount="indefinite"/></g>
+<rect x="210" y="190" width="440" height="430" rx="30" fill="#fefefe" stroke="#dcdcdc" stroke-width="3"/>
+<line x1="210" y1="246" x2="650" y2="246" stroke="#dcdcdc" stroke-width="2.5"/>
+<circle cx="240" cy="219" r="6" fill="#dcdcdc"/>
+<circle cx="260" cy="219" r="6" fill="#dcdcdc"/>
+<circle cx="280" cy="219" r="6" fill="#dcdcdc"/>
+<path d="M254 279 Q257.64 288.36 267 292 Q257.64 295.64 254 305 Q250.36 295.64 241 292 Q250.36 288.36 254 279Z" fill="#2f4ecd"/>
+<text x="278" y="301" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="26" font-weight="600" fill="#2f4ecd">content review agent</text>
+<circle cx="260" cy="353" r="8" fill="#f07575"/>
+<text x="282" y="360" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="2" fill="#6f6f6f">MUST FIX</text>
+<rect x="554" y="332" width="56" height="38" rx="19" fill="#fde3e3"/>
+<text x="582" y="358" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" font-weight="700" fill="#f07575" opacity="0">–<animate attributeName="opacity" values="1;0;1" keyTimes="0;0.120;0.95" calcMode="discrete" dur="6s" repeatCount="indefinite"/></text>
+<text x="582" y="358" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" font-weight="700" fill="#f07575" opacity="0">0<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.120;0.950" calcMode="discrete" dur="6s" repeatCount="indefinite"/></text>
+<circle cx="260" cy="411" r="8" fill="#efae3a"/>
+<text x="282" y="418" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="2" fill="#6f6f6f">SHOULD FIX</text>
+<rect x="554" y="390" width="56" height="38" rx="19" fill="#fdf0d6"/>
+<text x="582" y="416" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" font-weight="700" fill="#efae3a" opacity="0">–<animate attributeName="opacity" values="1;0;1" keyTimes="0;0.260;0.95" calcMode="discrete" dur="6s" repeatCount="indefinite"/></text>
+<text x="582" y="416" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" font-weight="700" fill="#efae3a" opacity="0">0<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.260;0.350" calcMode="discrete" dur="6s" repeatCount="indefinite"/></text>
+<text x="582" y="416" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" font-weight="700" fill="#efae3a" opacity="0">1<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.350;0.950" calcMode="discrete" dur="6s" repeatCount="indefinite"/></text>
+<circle cx="260" cy="469" r="8" fill="#2f4ecd"/>
+<text x="282" y="476" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="2" fill="#6f6f6f">CONSIDER FIXING</text>
+<rect x="554" y="448" width="56" height="38" rx="19" fill="#e2e8fb"/>
+<text x="582" y="474" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" font-weight="700" fill="#2f4ecd" opacity="0">–<animate attributeName="opacity" values="1;0;1" keyTimes="0;0.400;0.95" calcMode="discrete" dur="6s" repeatCount="indefinite"/></text>
+<text x="582" y="474" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" font-weight="700" fill="#2f4ecd" opacity="0">0<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.400;0.490" calcMode="discrete" dur="6s" repeatCount="indefinite"/></text>
+<text x="582" y="474" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" font-weight="700" fill="#2f4ecd" opacity="0">1<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.490;0.580" calcMode="discrete" dur="6s" repeatCount="indefinite"/></text>
+<text x="582" y="474" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" font-weight="700" fill="#2f4ecd" opacity="0">2<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.580;0.950" calcMode="discrete" dur="6s" repeatCount="indefinite"/></text>
+<line x1="250" y1="534" x2="610" y2="534" stroke="#ececec" stroke-width="2"/>
+<g opacity="0"><text x="250" y="576" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" letter-spacing="2" fill="#9a9a9a">REVIEWING...</text><circle cx="594" cy="569" r="11" fill="none" stroke="#e4e4e4" stroke-width="3.5"/><circle cx="594" cy="569" r="11" fill="none" stroke="#2f4ecd" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="20.7 69.1" transform="rotate(-90 594 569)"><animateTransform attributeName="transform" type="rotate" from="0 594 569" to="360 594 569" dur="1.4s" begin="0s" additive="sum" repeatCount="indefinite"/></circle><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.66;0.95" calcMode="discrete" dur="6s" repeatCount="indefinite"/></g>
+<g opacity="0"><text x="250" y="576" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" letter-spacing="2" fill="#9a9a9a">REVIEW PASSED</text><circle cx="594" cy="569" r="12" fill="#76e788"/><path d="M588.5 569.5 L592.5 573.5 L600 565" fill="none" stroke="#1d5a2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.660;0.950" calcMode="discrete" dur="6s" repeatCount="indefinite"/></g>
+</g>
+</svg>

@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contextual Help Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1434cb;
+    --ink: #000;
+    --text: #4a4a4a;
+    --line: #e2e2e2;
+    --bg: #f5f5f5;
+    --bubble: #e5edfc;
+    --bubble-user: #ededed;
+    --purple: #7c3aed;
+    --purple-ring: #9a5cff;
+    --gold: #fcc015;
+    --bar-h: 52px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #1b1d2b; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+  svg { display: block; }
+  .visa { display: block; height: 23px; width: auto; flex: none; }
+
+  /* ================= Phase picker ================= */
+  #picker {
+    position: fixed; inset: 0; z-index: 30; overflow-y: auto; color: #fff;
+    background:
+      radial-gradient(900px 640px at 100% 0%, rgba(84, 128, 255, .55), transparent 65%),
+      radial-gradient(800px 560px at 0% 100%, rgba(10, 30, 150, .55), transparent 70%),
+      #1434cb;
+    transition: opacity .45s ease;
+  }
+  #picker.hidden { opacity: 0; pointer-events: none; }
+  .pick-wrap { max-width: 1040px; padding: clamp(40px, 9vh, 104px) clamp(24px, 8vw, 120px) 64px; }
+  .pick-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+  .pick-title { font-size: clamp(36px, 5vw, 64px); font-weight: 300; letter-spacing: -.025em; line-height: 1.05; margin: 18px 0 18px; }
+  .pick-lede { font-size: 18px; line-height: 1.55; color: rgba(255, 255, 255, .72); max-width: 560px; margin: 0 0 24px; }
+  .options { border-top: 1px solid rgba(255, 255, 255, .14); }
+  .option {
+    display: grid; grid-template-columns: 64px 1fr 56px; align-items: center; gap: 24px;
+    width: 100%; text-align: left; padding: 32px 0; color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
+    transition: padding .25s ease;
+  }
+  .option .num { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .45); font-variant-numeric: tabular-nums; align-self: start; padding-top: 10px; }
+  .option .name { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .option h2 { margin: 0; font-size: 32px; font-weight: 400; letter-spacing: -.015em; }
+  .option .who { font-size: 13px; color: rgba(255, 255, 255, .55); letter-spacing: .02em; }
+  .option p { margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, .72); max-width: 560px; }
+  .option .arrow {
+    width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid rgba(255, 255, 255, .3); transition: background .25s ease, border-color .25s ease, transform .25s ease;
+  }
+  .option .arrow svg { stroke: #fff; transition: stroke .25s ease; }
+  .option:hover, .option:focus-visible { padding-left: 12px; outline: none; }
+  .option:hover .arrow, .option:focus-visible .arrow { background: var(--gold); border-color: var(--gold); transform: translateX(4px); }
+  .option:hover .arrow svg, .option:focus-visible .arrow svg { stroke: #1434cb; }
+  .pick-foot { display: flex; align-items: center; gap: 14px; margin-top: 40px; font-size: 14px; color: rgba(255, 255, 255, .6); }
+  .disclaimer {
+    display: flex; gap: 12px; align-items: flex-start; max-width: 620px; margin: 0 0 48px;
+    padding: 14px 16px; border-radius: 10px; font-size: 14px; line-height: 1.5;
+    background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); color: rgba(255, 255, 255, .88);
+  }
+  .disclaimer svg { flex: none; margin-top: 1px; }
+  .pick-foot .ring { position: relative; width: 22px; height: 22px; flex: none; }
+  .pick-foot .ring::before, .pick-foot .ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2.5px solid #c9b0ff; }
+  .pick-foot .ring::after { animation: pulse 1.6s cubic-bezier(.2, .6, .35, 1) infinite; }
+
+  /* ================= Player chrome ================= */
+  #bar {
+    height: var(--bar-h); display: flex; align-items: center; gap: 16px; padding: 0 16px;
+    background: #11131e; border-bottom: 1px solid #262a3d; color: #e8eaf6; font-size: 14px;
+  }
+  #bar .title { font-weight: 600; }
+  #bar .step { color: #a6abc8; }
+  #bar .spacer { flex: 1; }
+  #bar button { background: #22263a; border: 1px solid #343a55; border-radius: 8px; padding: 7px 12px; font-size: 13px; color: #e8eaf6; }
+  #bar button:hover:not(:disabled) { background: #2c3150; }
+  #bar button:disabled { opacity: .4; cursor: default; }
+  #viewport { position: absolute; top: var(--bar-h); left: 0; right: 0; bottom: 0; overflow: hidden; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: var(--bg); font-size: 14px; color: var(--text); }
+
+  /* ================= App shell ================= */
+  .hdr {
+    position: absolute; left: 0; top: 0; right: 0; height: 80px; background: #fff;
+    border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 0 0 24px; z-index: 2;
+  }
+  .hdr .app { font-size: 20px; font-weight: 600; color: var(--blue); margin-left: 14px; }
+  .hdr .right { margin-left: auto; display: flex; align-items: center; height: 100%; }
+  .hdr .pay { display: flex; align-items: center; gap: 8px; padding: 0 22px; color: var(--text); height: 100%; border-right: 1px solid var(--line); }
+  .hdr .user { display: flex; align-items: center; gap: 10px; padding: 0 28px 0 18px; color: var(--text); }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 500; display: grid; place-items: center; }
+
+  .nav {
+    position: absolute; left: 0; top: 80px; bottom: 0; width: 242px; background: #fff;
+    border-right: 1px solid var(--line); padding: 16px 0; z-index: 1;
+  }
+  .nav a { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px 0 18px; margin: 3px 8px 3px 0; color: var(--text); text-decoration: none; border-radius: 0 6px 6px 0; }
+  .nav a svg { stroke: var(--text); }
+  .nav a .chev { margin-left: auto; }
+  .nav a.sub { padding-left: 50px; }
+  .nav a.active { background: #f0f0f0; color: #000; font-weight: 500; box-shadow: inset 3px 0 0 var(--blue); }
+  .nav { overflow: hidden; transition: width .3s ease; }
+  .nav a .lbl { white-space: nowrap; }
+  .nav a svg { flex: none; }
+  .nav .collapse { position: absolute; bottom: 24px; right: 24px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; transition: right .3s ease, transform .3s ease; }
+  .nav .collapse:hover { background: #f0f0f0; }
+  .nav .collapse svg { stroke: var(--blue); }
+  .main { transition: left .3s ease; }
+  .nav.collapsed { width: 64px; }
+  .nav.collapsed .lbl, .nav.collapsed .chev, .nav.collapsed a.sub { display: none; }
+  .nav.collapsed a { justify-content: center; padding: 0; margin: 3px 10px; border-radius: 6px; }
+  .nav.collapsed a.grp { background: #f0f0f0; box-shadow: inset 3px 0 0 var(--blue); }
+  .nav.collapsed .collapse { right: 16px; transform: rotate(180deg); }
+  .nav.collapsed + .main { left: 64px; }
+
+  .main { position: absolute; left: 242px; top: 80px; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; }
+  .page { padding: 24px 80px 0 35px; max-width: 1240px; }
+  .page h1 { font-size: 32px; font-weight: 600; color: #000; margin: 0 0 14px; letter-spacing: -.01em; }
+  .page .sub { font-size: 16px; line-height: 1.5; margin: 0 0 22px; max-width: 520px; }
+  .panel-card { background: #fff; border-radius: 8px; padding: 22px 24px; margin-bottom: 20px; }
+  .panel-card h3 { font-size: 20px; font-weight: 600; color: #1a1a1a; margin: 0 0 6px; }
+  .panel-card .hint { margin: 0 0 22px; }
+  .seg { display: inline-flex; border: 1px solid var(--blue); border-radius: 4px; overflow: hidden; margin-top: 14px; }
+  .seg span { width: 218px; height: 40px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; color: #000; }
+  .seg span.on { background: var(--blue); color: #fff; }
+  .seg span.on::before, .chip.sel::before { content: ""; width: 14px; height: 14px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .steps { display: flex; gap: 28px; align-items: center; margin: 4px 0 22px 6px; }
+  .steps span { display: flex; align-items: center; gap: 8px; }
+  .steps i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--text); font-style: normal; font-size: 11px; font-weight: 500; display: grid; place-items: center; }
+  .steps .on { color: #000; font-weight: 500; }
+  .steps .on i { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 362px)); gap: 16px 18px; }
+  .field label { display: block; font-size: 12px; margin-bottom: 6px; }
+  .input { height: 36px; border: 1px solid #8a8a8a; border-radius: 4px; background: #fff; display: flex; align-items: center; padding: 0 10px; color: #000; }
+  .input.select::after { content: ""; margin-left: auto; width: 8px; height: 8px; border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); }
+  .input.date::after { content: "▦"; margin-left: auto; font-size: 13px; color: #333; }
+  .q { font-size: 20px; font-weight: 600; color: #1a1a1a; margin: 28px 0 12px; }
+  .radio { display: flex; align-items: center; gap: 10px; color: #000; margin: 10px 0; }
+  .radio::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #333; }
+  .radio.on::before { border-color: var(--blue); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 10px var(--blue); }
+  .textarea { height: 48px; border: 1px solid #8a8a8a; border-radius: 4px; background: #fff; width: 100%; max-width: 742px; }
+  .search { width: 248px; height: 34px; border: 1px solid #8a8a8a; border-radius: 4px; display: flex; align-items: center; gap: 8px; padding: 0 10px; margin: 6px 0 14px 32px; background: #fff; }
+  .custom { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; color: #000; margin: 6px 0 0; }
+  .form-actions { display: flex; justify-content: flex-end; gap: 22px; align-items: center; padding: 34px 0 40px; }
+  .btn-primary { background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; line-height: 1; height: 32px; padding: 0 18px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-primary svg { stroke: #fff; flex: none; }
+  .link { color: var(--blue); font-weight: 600; font-size: 12px; }
+  .footer { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px 80px 22px 35px; border-top: 1px solid var(--line); background: #fff; margin-top: 10px; }
+  .footer .links { margin-left: auto; display: flex; gap: 22px; }
+  .footer .links a { color: #1435cb; font-weight: 500; }
+
+  .title-row { display: flex; align-items: flex-start; }
+  .title-row .btn-primary { margin-left: auto; margin-top: 4px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+  .tabs span { padding: 12px 12px; color: var(--text); }
+  .tabs .on { color: #000; font-weight: 500; background: #fff; border-radius: 4px 4px 0 0; box-shadow: inset 0 -3px 0 var(--blue); }
+  .table-card { background: #fff; border-radius: 8px; padding: 18px 20px; border: 1px solid var(--line); overflow-x: auto; }
+  .toolbar { background: #f3f3f3; border-radius: 4px; height: 44px; display: flex; align-items: center; padding: 0 12px; margin-bottom: 14px; }
+  .filter { position: relative; width: 30px; height: 30px; border: 1.5px solid var(--blue); border-radius: 50%; display: grid; place-items: center; }
+  .filter b { position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 10px; display: grid; place-items: center; }
+  .export { margin-left: auto; border: 1.5px solid var(--blue); color: var(--blue); border-radius: 4px; height: 30px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px; }
+  table.data { width: 100%; border-collapse: collapse; }
+  .data th { text-align: left; font-weight: 500; color: #1435cb; padding: 10px 8px; border-bottom: 2px solid var(--blue); white-space: nowrap; }
+  .data th::after { content: " ⇅"; font-size: 11px; }
+  .data td { padding: 0 8px; height: 40px; color: #000; }
+  .data tr:nth-child(even) td { background: #f5f5f5; }
+  .data td:first-child { color: var(--blue); font-weight: 500; text-decoration: underline; }
+  .dots3 { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--blue); color: var(--blue); display: grid; place-items: center; font-weight: 700; letter-spacing: 1px; font-size: 11px; }
+  .pager { display: flex; align-items: center; gap: 10px; padding: 22px 0 6px; font-size: 12px; }
+  .pager .per { border: 1px solid #8a8a8a; border-radius: 4px; height: 30px; padding: 0 10px; display: inline-flex; align-items: center; gap: 18px; font-size: 14px; color: #000; }
+  .pager .pages { margin-left: auto; display: flex; gap: 14px; color: var(--blue); align-items: center; }
+  .pager .pages .on { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--blue); display: grid; place-items: center; font-weight: 500; }
+
+  /* ================= Visa Assist panel ================= */
+  #assist {
+    position: absolute; top: 80px; right: 0; bottom: 0; width: min(441px, 100%); z-index: 5;
+    transform: translateX(calc(100% - 47px)); transition: transform .7s cubic-bezier(.42, 0, .58, 1);
+    pointer-events: none;
+  }
+  #assist.open { transform: translateX(0); }
+  #assistTab {
+    position: absolute; left: 0; top: 25px; width: 47px; height: 48px; pointer-events: auto;
+    background: var(--blue); border-radius: 6px 0 0 6px; display: grid; place-items: center;
+    transition: top .7s ease, height .7s ease; box-shadow: -2px 2px 8px rgba(0, 0, 0, .12);
+  }
+  #assist.open #assistTab { top: 0; height: 72px; }
+  .sheet {
+    position: absolute; left: 47px; top: 0; right: 0; bottom: 0; background: #fff; pointer-events: auto;
+    border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0, 0, 0, .08); display: flex; flex-direction: column;
+  }
+  .sheet-top { height: 62px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid var(--line); flex: none; }
+  .sheet-top svg { stroke: var(--blue); }
+  .sheet-top .brand { display: flex; align-items: center; gap: 8px; }
+  .sheet-top .brand span { font-size: 20px; font-weight: 600; color: var(--blue); line-height: 1; }
+  .sheet-tabs { display: flex; gap: 6px; padding: 10px 22px 0; border-bottom: 1px solid var(--line); flex: none; }
+  .sheet-tabs span { padding: 12px 12px 14px; color: var(--text); }
+  .sheet-tabs .on { color: #000; font-weight: 500; background: #f0f0f0; border-radius: 6px 6px 0 0; box-shadow: inset 0 -3px 0 var(--blue); }
+  .chat { flex: 1; overflow-y: auto; padding: 22px 22px 16px; scroll-behavior: auto; scrollbar-width: thin; }
+  .compose { flex: none; padding: 12px 16px 18px; }
+  .composer { height: 84px; border: 1px solid #8a8a8a; border-radius: 6px; padding: 12px 12px 10px; display: flex; flex-direction: column; background: #fff; }
+  .composer .txt { color: var(--text); line-height: 1.4; min-height: 20px; }
+  .composer .txt.filled { color: #000; }
+  .composer .caret { display: inline-block; width: 1px; height: 16px; background: #000; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  .composer .icons { margin-top: auto; display: flex; justify-content: flex-end; gap: 18px; align-items: center; }
+  .composer .icons svg { stroke: #555; }
+  #sendBtn { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hello h2 { font-size: 20px; font-weight: 600; margin: 0 0 12px; color: #000; line-height: 1.3; }
+  .hello h2 span { color: var(--blue); display: block; }
+  .hello p { margin: 0 0 18px; color: #000; line-height: 1.5; }
+  .hello a, .a { color: var(--blue); text-decoration: underline; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 26px; }
+  .ucard { min-width: 0; min-height: 112px; border: 1px solid #dcdcdc; border-radius: 8px; padding: 14px 12px; text-align: left; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+  .ucard:hover { border-color: var(--blue); box-shadow: 0 2px 10px rgba(20, 52, 203, .12); }
+  .ucard .cat { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; text-transform: uppercase; color: var(--blue); }
+  .ucard .cat svg { stroke: var(--blue); flex: none; }
+  .ucard .t { margin-top: 14px; color: #000; line-height: 1.35; }
+  .pagi { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 16px 0 6px; }
+  .pagi i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--blue); }
+  .pagi i:first-of-type { background: #1a1f71; border-color: #1a1f71; }
+  .pagi svg { stroke: #b8b8b8; margin-right: 40px; }
+  .pagi svg.nx { stroke: var(--blue); margin: 0 0 0 40px; }
+
+  .block { margin-top: 18px; }
+  .block:first-child { margin-top: 0; }
+  .block.enter { animation: enter .45s cubic-bezier(.2, .7, .3, 1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+  .focus-q { color: #000; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--blue); color: var(--blue); border-radius: 999px; padding: 6px 12px; line-height: 1.2; transition: background .2s ease, color .2s ease; }
+  .chip:hover { background: #eef2ff; }
+  .chip.sel { background: var(--blue); color: #fff; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+  .msg { display: grid; grid-template-columns: 30px 1fr; gap: 8px; }
+  .bot-av { width: 30px; height: 30px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; }
+  .meta { font-size: 11px; color: var(--text); margin: 4px 0 8px; }
+  .meta b { font-weight: 400; margin-left: 8px; }
+  .bubble { background: var(--bubble); border-radius: 0 10px 10px 10px; padding: 14px 16px; color: #000; line-height: 1.5; }
+  .bubble ol { margin: 0; padding-left: 20px; }
+  .bubble li { margin-bottom: 8px; }
+  .bubble li strong { font-weight: 600; }
+  .bubble .tools { display: flex; justify-content: flex-end; gap: 14px; margin-top: 8px; }
+  .bubble .tools svg { stroke: #555; }
+  .way { background: #fff; border-radius: 8px; padding: 16px 16px 14px; margin-top: 12px; border-bottom: 3px solid var(--blue); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+  .way h4 { margin: 0 0 8px; font-size: 16px; font-weight: 600; color: var(--blue); line-height: 1.3; }
+  .way p { margin: 0 0 10px; font-size: 12px; }
+  .way .lm { color: var(--blue); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+  .play { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--blue); display: grid; place-items: center; margin: 4px auto 0; }
+  .more { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .more span { border: 1px solid var(--blue); color: #1435cb; border-radius: 999px; padding: 6px 12px; }
+  .user-msg { display: flex; flex-direction: column; align-items: flex-end; }
+  .user-msg .meta { width: 260px; display: flex; justify-content: space-between; }
+  .user-msg .bubble { background: var(--bubble-user); border-radius: 10px 0 10px 10px; width: 260px; color: var(--text); }
+  .checklist { padding-left: 8px; }
+  .checklist div { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: #000; line-height: 1.45; margin-bottom: 14px; }
+  .checklist div.enter { animation: enter .4s ease both; }
+  .checklist svg { stroke: var(--blue); margin-top: 1px; }
+  .typing { display: inline-flex; gap: 5px; background: #ededed; border-radius: 12px; padding: 10px 12px; margin-top: 2px; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: #9a9a9a; animation: bob 1s ease-in-out infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; }
+  .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bob { 0%, 100% { opacity: .35; transform: none; } 50% { opacity: 1; transform: translateY(-2px); } }
+  .auth { border: 1px solid #dcdcdc; border-radius: 10px; padding: 18px 16px 16px; }
+  .auth h4 { margin: 0 0 14px; font-size: 14px; font-weight: 600; color: #000; }
+  .auth table { width: 100%; border-collapse: collapse; }
+  .auth th { text-align: left; color: var(--blue); font-weight: 500; padding: 0 8px 8px; border-bottom: 2px solid var(--blue); }
+  .auth td { padding: 10px 8px; color: #000; }
+  .auth tr:nth-child(even) td { background: #f3f3f3; }
+  .auth .good { color: #2c6849; font-weight: 600; }
+  .auth .bad { color: #7c1d1d; font-weight: 600; }
+  .auth .go { display: flex; justify-content: flex-end; margin-top: 14px; }
+  .suggest { text-align: right; color: #000; margin-top: 18px; }
+  .suggest .chips { justify-content: flex-end; margin-top: 10px; }
+
+  @media (max-width: 1100px) {
+    .hdr .app { font-size: 16px; }
+    .hdr .pay { display: none; }
+    .page, .footer { padding-left: 24px; padding-right: 64px; }
+  }
+  @media (max-width: 860px) {
+    .nav { display: none; }
+    .main { left: 0; }
+    .hdr { padding-left: 16px; }
+    .hdr .app, .hdr .user { font-size: 0; gap: 0; }
+    .hdr .user svg { display: none; }
+    .page, .footer { padding-left: 16px; padding-right: 56px; }
+    .grid2 { grid-template-columns: minmax(0, 1fr); }
+    .seg span { width: auto; padding: 0 18px; }
+    .title-row { flex-wrap: wrap; }
+  }
+
+  /* ================= Pulsing ring ================= */
+  #ring {
+    position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+    pointer-events: none; z-index: 20; opacity: 0; transition: opacity .25s ease;
+  }
+  #ring.show { opacity: 1; }
+  #ring::before, #ring::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 3px solid var(--purple);
+  }
+  #ring::before { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9), inset 0 0 0 1.5px rgba(255, 255, 255, .9), 0 0 14px rgba(124, 58, 237, .45); }
+  #ring::after { border-color: var(--purple-ring); animation: pulse 1.6s cubic-bezier(.2, .6, .35, 1) infinite; }
+  #ring.nudge { animation: nudge .55s ease; }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
+  @keyframes nudge { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.4); } 65% { transform: scale(.9); } }
+  @media (prefers-reduced-motion: reduce) {
+    #ring::after, .pick-foot .ring::after { animation-duration: 3s; }
+    #assist, #assistTab { transition-duration: .01s; }
+  }
+
+  /* ================= End card ================= */
+  #end {
+    position: absolute; inset: 0; z-index: 25; display: grid; place-items: center;
+    background: rgba(12, 14, 50, .5); backdrop-filter: blur(3px);
+    opacity: 0; pointer-events: none; transition: opacity .4s ease;
+  }
+  #end.show { opacity: 1; pointer-events: auto; }
+  #end .box { width: min(600px, calc(100% - 32px)); background: #fff; color: #0d1136; border-radius: 20px; padding: 48px 52px; text-align: left; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+  #end .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+  #end h2 { font-size: 36px; font-weight: 400; letter-spacing: -.02em; margin: 12px 0 12px; }
+  #end p { font-size: 18px; color: #454a68; margin: 0 0 32px; line-height: 1.5; }
+  #end .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  #end button { border-radius: 999px; padding: 14px 24px; font-size: 16px; font-weight: 600; border: 1.5px solid #0d1136; color: #0d1136; }
+  #end button.primary { background: var(--gold); border-color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- ================= Phase picker ================= -->
+<section id="picker" aria-label="Choose a pathway">
+  <div class="pick-wrap">
+    <div class="pick-eyebrow">Visa Assistant · Contextual help prototype</div>
+    <h1 class="pick-title">Choose a pathway</h1>
+    <p class="pick-lede">Two short scenarios showing how Visa Assistant helps in context. Follow the pulsing purple ring to see where to click next.</p>
+    <p class="disclaimer" role="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+      <span>All the data shown in this prototype mockup is fictitious.</span>
+    </p>
+    <div class="options">
+      <button class="option" data-phase="p1">
+        <span class="num">01</span>
+        <span>
+          <span class="name"><h2>Phase 1</h2><span class="who">Corporate user · New payment</span></span>
+          <p>Corporate user needs navigational assistance within the new Payments flow.</p>
+        </span>
+        <span class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+      <button class="option" data-phase="p2">
+        <span class="num">02</span>
+        <span>
+          <span class="name"><h2>Phase 2</h2><span class="who">Bank-issuer admin · Payment status</span></span>
+          <p>Issuer admin needs help extracting specific data found in multiple pages.</p>
+        </span>
+        <span class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+    </div>
+    <div class="pick-foot"><span class="ring" aria-hidden="true"></span>Click where the ring pulses. Use ← → to step back and forward, Esc to return here.</div>
+  </div>
+</section>
+
+<header id="bar">
+  <span class="title">Contextual Help</span>
+  <span class="step" id="stepLabel"></span>
+  <span class="spacer"></span>
+  <button id="btnBack" title="Previous step (←)">← Back</button>
+  <button id="btnRestart" title="Restart this phase">Restart</button>
+  <button id="btnPhases" title="Back to pathways (Esc)">All pathways</button>
+  <button id="btnFull" title="Toggle full screen (F)">Full screen</button>
+</header>
+
+<main id="viewport">
+  <div id="stage">
+    <header class="hdr">
+      <img class="visa" src="visa-logo.svg" alt="VISA"><span class="app">Commercial Solutions Hub</span>
+      <div class="right">
+        <span class="pay"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1434cb" stroke-width="1.6"><rect x="3" y="5" width="15" height="11" rx="2"/><path d="M3 9h15"/><circle cx="18" cy="17" r="4" fill="#fff"/><path d="M18 15v4M16 17h4"/></svg>Pay</span>
+        <span class="user"><span class="avatar">AM</span>Alex Miller<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></span>
+      </div>
+    </header>
+    <nav class="nav" id="nav"></nav>
+    <div class="main" id="main"></div>
+
+    <aside id="assist" aria-label="Visa Assist">
+      <button id="assistTab" aria-label="Open Visa Assist AI chat">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 3.5h12A2.5 2.5 0 0 1 20.5 6v8.5A2.5 2.5 0 0 1 18 17h-7l-4.5 3.5V17H6a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 6 3.5z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M10 6.5Q10.8 9.7 14 10.5Q10.8 11.3 10 14.5Q9.2 11.3 6 10.5Q9.2 9.7 10 6.5Z" fill="#fff"/>
+          <path d="M15.5 5.3Q15.94 7.06 17.7 7.5Q15.94 7.94 15.5 9.7Q15.06 7.94 13.3 7.5Q15.06 7.06 15.5 5.3Z" fill="#fff"/>
+        </svg>
+      </button>
+      <div class="sheet">
+        <div class="sheet-top">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span class="brand"><img class="visa" src="visa-logo.svg" alt="VISA"><span>Assistant</span></span>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 2-2 3-5 3"/></svg>
+        </div>
+        <div class="sheet-tabs"><span class="on">Chat</span><span>History</span></div>
+        <div class="chat" id="chat"></div>
+        <div class="compose">
+          <div class="composer" id="composer">
+            <div class="txt" id="composeTxt">Start typing...</div>
+            <div class="icons">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M16 7v9a4 4 0 0 1-8 0V6a2.5 2.5 0 0 1 5 0v9a1 1 0 0 1-2 0V8"/></svg>
+              <button id="sendBtn" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4l18 8-18 8 3-8-3-8zM6 12h7"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="ring" aria-hidden="true"></div>
+
+    <div id="end">
+      <div class="box">
+        <div class="eyebrow" id="endEyebrow"></div>
+        <h2 id="endTitle"></h2>
+        <p id="endText"></p>
+        <div class="actions">
+          <button class="primary" id="endOther"></button>
+          <button id="endReplay">Replay</button>
+          <button id="endPicker">All pathways</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+// ---------- Icons ----------
+const ic = (d, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = {
+  home: ic('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
+  card: ic('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>'),
+  report: ic('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/>'),
+  admin: ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'),
+  up: ic('<path d="M6 15l6-6 6 6"/>', 16),
+  down: ic('<path d="M6 9l6 6 6-6"/>', 16),
+  collapse: ic('<path d="M12 6l-6 6 6 6M19 6l-6 6 6 6"/>', 20),
+  list: ic('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8l1.5 1.5L11 7M7 15l1.5 1.5L11 14M14 8h4M14 15h4"/>', 20),
+  doc: ic('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h5M8 12h3"/><circle cx="15" cy="14" r="3"/>', 20),
+  chevR: ic('<path d="M9 6l6 6-6 6"/>', 14),
+  prev: ic('<path d="M15 6l-6 6 6 6"/>', 18),
+  next: '<svg class="nx" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
+  check: ic('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>', 20),
+  copy: ic('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>', 16),
+  flag: ic('<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>', 16),
+  play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#1434cb"><path d="M7 4l13 8-13 8z"/></svg>',
+  search: ic('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', 18),
+  plus: ic('<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>', 14),
+  export: ic('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', 14),
+  bot: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="M8.5 12.5l2.2 2.2 4.3-4.7"/></svg>',
+};
+
+// ---------- App pages ----------
+function navHTML(active) {
+  const a = (cls, label, icon = '', extra = '') => `<a class="${cls}" href="#" onclick="return false" title="${label}">${icon}<span class="lbl">${label}</span>${extra}</a>`;
+  return a('', 'Home', I.home)
+    + a('grp', 'Payments', I.card, `<span class="chev">${I.up}</span>`)
+    + a('sub' + (active === 'status' ? ' active' : ''), 'Payment status')
+    + a('sub' + (active === 'new' ? ' active' : ''), 'New payment')
+    + a('sub', 'Reconciliation') + a('sub', 'Settlements') + a('sub', 'Workflow approvals')
+    + a('', 'Reports', I.report, `<span class="chev">${I.down}</span>`)
+    + a('', 'Administration', I.admin, `<span class="chev">${I.down}</span>`)
+    + `<button class="collapse" id="navToggle" aria-label="Collapse navigation" aria-expanded="true">${I.collapse}</button>`;
+}
+
+const footerHTML = `<div class="footer"><img class="visa" src="visa-logo.svg" alt="VISA">
+  <span class="links"><a>Terms and Conditions</a><a>Privacy</a><a>Cookie Policy</a></span></div>`;
+
+const newPaymentPage = `
+<div class="page">
+  <h1>New payment</h1>
+  <p class="sub">Complete the following fields to initiate a new virtual card payment to send to your supplier.</p>
+  <div class="panel-card">
+    <h3>Does this payment (or set of payments) have an invoice?</h3>
+    <div class="seg"><span>Invoice</span><span class="on">No invoice</span></div>
+  </div>
+  <div class="steps"><span class="on"><i>1</i>General details ›</span><span><i>2</i>Payment controls ›</span><span><i>3</i>Review ›</span></div>
+  <div class="panel-card" style="padding-bottom:30px">
+    <h3>General details</h3>
+    <p class="hint">Define general transaction details for this virtual payment.</p>
+    <div class="grid2">
+      <div class="field"><label>Account group (required)</label><div class="input select"></div></div>
+      <div class="field"><label>Currency (required)</label><div class="input select"></div></div>
+      <div class="field"><label>Spend limit (required)</label><div class="input"></div></div>
+    </div>
+    <div class="q">Is this a one time or recurring payment?</div>
+    <div class="seg" style="margin-top:0"><span class="on">One-time</span><span>Recurring</span></div>
+    <div class="q">Do you want the payment to be exact match?</div>
+    <div class="radio on">Yes</div><div class="radio">No</div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="field"><label>Start date</label><div class="input date">mm/dd/yyyy</div></div>
+      <div class="field"><label>Expiration date</label><div class="input date">mm/dd/yyyy</div></div>
+    </div>
+    <div class="field" style="margin-top:16px"><label>Business justification (optional)</label><div class="textarea"></div></div>
+  </div>
+  <div class="panel-card">
+    <h3>Supplier notifications</h3>
+    <p class="hint" style="margin-bottom:14px">Provide contact information for suppliers to send them notifications.</p>
+    <div class="radio on">Select supplier from database</div>
+    <div class="search">${I.search}<span>Search</span></div>
+    <div class="radio">Send to an alternative email address</div>
+  </div>
+  <div class="panel-card"><div class="custom">${I.chevR} Custom fields (optional)</div></div>
+  <div class="form-actions"><span class="btn-primary">Continue</span><span class="link">Cancel</span></div>
+</div>${footerHTML}`;
+
+const rows = [['1039.39', 'PI-CCC', 'Matched'], ['1039.83', 'PI-REQ', 'Rejected'], ['1039.83', 'PI-REQ', 'Matched'], ['1039.83', 'PI-REQ', 'Unmatched'],
+  ['1039.83', 'PI-CCC', 'Unmatched'], ['1039.83', 'PI-CCC', 'Matched'], ['1039.83', 'PI-REQ', 'Matched'], ['1039.83', 'PI-REQ', 'Matched'],
+  ['1039.83', 'PI-REQ', 'Unmatched'], ['1039.83', 'PI-REQ', 'Unmatched']];
+const statusPage = `
+<div class="page">
+  <div class="title-row"><div><h1>Payment status</h1><p class="sub">Find details about the status of your payments and create a new payment.</p></div>
+    <span class="btn-primary">${I.plus} New payment</span></div>
+  <div class="tabs"><span class="on">Payments</span><span>Virtual cards</span></div>
+  <div class="table-card">
+    <div class="toolbar"><span class="filter"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1434cb" stroke-width="2"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg><b>3</b></span>
+      <span class="export">Export ${I.export}</span></div>
+    <table class="data">
+      <thead><tr><th>Payment ID</th><th>Supplier</th><th>Amount</th><th>Type</th><th>Submission date</th><th>Expiration date</th><th>Status</th><th>Account number</th><th>Action</th></tr></thead>
+      <tbody>${rows.map(([amt, type, st]) => `<tr><td>46426328</td><td>Fictotech</td><td>${amt} USD</td><td>${type}</td><td>03/19/2025</td><td>03/19/2025</td><td>${st}</td><td>****2578</td><td><span class="dots3">•••</span></td></tr>`).join('')}</tbody>
+    </table>
+    <div class="pager">Results per page <span class="per">10 ${I.down}</span> Showing 1 - 10 of 200
+      <span class="pages"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>···</span><span>100</span></span></div>
+  </div>
+</div>
+<div style="height:40px"></div>${footerHTML}`;
+
+// ---------- Chat blocks ----------
+// Each block is [key, variant]. A block whose key is new since the previous step animates in.
+const botHead = (who, time) => `<div class="bot-av">${I.bot}</div><div><div class="meta">${who}<b>${time}</b></div>`;
+const BLOCKS = {
+  welcome: (v) => `
+    <div class="hello">
+      <h2>Hi Alex!<span>How can I assist you today?</span></h2>
+      <p>I'm your friendly assistant, here to help you. I'm powered by artificial intelligence. <a>Read more</a></p>
+      <a>Access the Help center</a>
+    </div>
+    <div class="cards">
+      <button class="ucard" data-t="card-new"><div class="cat">${I.list}Use case category</div><div class="t">How to make a <b>new payment?</b></div></button>
+      <button class="ucard"><div class="cat">${I.doc}Document</div><div class="t">User guide for <b>B2B payables</b></div></button>
+    </div>
+    <div class="pagi">${I.prev}<i></i><i></i><i></i><i></i><i></i>${I.next}</div>`,
+  focus: (sel) => `
+    <div class="focus-q">What would you like to focus on today?</div>
+    <div class="chips">
+      <button class="chip">What is a virtual card?</button>
+      <button class="chip">Make an invoice payment</button>
+      <button class="chip${sel ? ' sel' : ''}" data-t="chip-non">Make a non-invoice payment</button>
+    </div>`,
+  ways: () => `<div class="msg">${botHead('Visa Assist', '10:05am')}
+    <div class="bubble"><strong style="font-weight:500">Here are the 2 ways to know how to create a payment</strong>
+      <div class="way"><h4>Step by step process to make a non-invoice payment</h4><p>Six easy steps to explain how to make a non-invoice payment</p>
+        <button class="lm" data-t="learn">Learn more ${I.chevR}</button></div>
+      <div class="way"><h4>Watch a quick video</h4><div class="play">${I.play}</div></div>
+    </div>
+    <div class="more"><span>Show more results</span></div></div></div>`,
+  howto: () => `<div class="msg">${botHead('Visa Assist', '10:06am')}
+    <div class="bubble"><ol>
+      <li><strong>Select No invoice payment</strong><br>Enter general details: input the payee’s account group, currency, and spend limit.</li>
+      <li><strong>Select if this is a one-time or recurring payment</strong></li>
+      <li><strong>Select if this payment must be an exact match</strong></li>
+      <li><strong>Enter the payment match details per your selection</strong><br>For example start date, expiration date, and business justification.</li>
+      <li><strong>Enter supplier notifications</strong><br>Select a supplier from the dropdown list to send them notifications.</li>
+      <li><strong>Choose optional custom fields</strong><br>Select as needed.</li>
+    </ol><div style="margin-top:6px">This should help you make a non-invoice payment in the Visa Commercial Solutions Hub efficiently.</div></div></div></div>`,
+  user: (v) => `<div class="user-msg"><div class="meta"><span>${v.who}</span><span>${v.time}</span></div><div class="bubble">${v.text}</div></div>`,
+  check: (n, prevN) => `<div class="checklist">${[
+      'Initiating connection to Norse Energy',
+      'Requesting access to data',
+      'Retrieving account group (currency and spend limit data are part of the account group)',
+    ].slice(0, n).map((t, i) => `<div class="${i >= prevN ? 'enter' : ''}">${I.check}<span>${t}</span></div>`).join('')}</div>`,
+  norse: () => `<div class="msg">${botHead('Visa Assist', '10:08am')}
+    <div class="bubble">Here is your information on Norse Energy:<ol style="margin-top:10px">
+      <li><strong>Account group</strong><br>9381156</li><li><strong>Currency</strong><br>USD</li><li><strong>Spend limit</strong><br>3500 USD</li></ol></div></div></div>`,
+  typing: () => `<div class="msg"><div class="bot-av">${I.bot}</div><div><span class="typing"><i></i><i></i><i></i></span></div></div>`,
+  trend: () => `<div class="msg">${botHead('Visa Assist', '11:09am')}
+    <div class="bubble">Below is the authorization rate trend for the Payment ID 2341. This visualization shows the transaction number and authorization status.
+      <div class="tools">${I.copy}${I.flag}</div></div></div></div>`,
+  auth: () => `<div class="auth"><h4>Authorization data</h4><table>
+      <thead><tr><th>Transaction number</th><th>Date</th></tr></thead><tbody>
+      <tr><td>221056247719</td><td>May 2024</td></tr><tr><td>300956247883</td><td>Jun 2024</td></tr>
+      <tr><td>301294727026</td><td class="good">Jul 2024</td></tr><tr><td>302272939115</td><td>Aug 2024</td></tr>
+      <tr><td>317502849236</td><td>Sep 2024</td></tr><tr><td>319730281493</td><td class="bad">Nov 2024</td></tr></tbody></table>
+      <div class="go"><span class="btn-primary">Go to authorization status</span></div></div>`,
+  followup: () => `<div class="msg">${botHead('Visa Assist', '11:10am')}
+    <div class="bubble">Would you like a <em>detailed breakdown</em> or any specific information on these trends?</div></div></div>
+    <div class="suggest">Prompt suggestions<div class="chips"><span class="chip">Learn More</span><span class="chip">What is VAP?</span><span class="chip">Summarize doc</span></div></div>`,
+};
+
+// ---------- Scenarios ----------
+// target: selector the ring points at; clicking it advances. auto: ms before advancing on its own.
+const P1_ASK = 'I need the account group number for Norse Energy with currency and spend limits';
+const P2_ASK = 'Show the authorization history for Payment ID 2341';
+const userP1 = ['user', { who: 'alexmiller', time: '10:07am', text: P1_ASK }];
+const userP2 = ['user', { who: 'Alex', time: '11:09am', text: P2_ASK }];
+
+const PHASES = {
+  p1: {
+    name: 'Phase 1', other: 'p2', page: 'new',
+    blurb: 'The corporate user got step-by-step guidance and their Norse Energy account details without leaving the New payment flow.',
+    steps: [
+      { panel: false, target: '#assistTab' },
+      { blocks: [['welcome']], target: '[data-t=card-new]' },
+      { blocks: [['welcome'], ['focus', false]], target: '[data-t=chip-non]' },
+      { blocks: [['welcome'], ['focus', true], ['ways']], target: '[data-t=learn]' },
+      { blocks: [['welcome'], ['focus', true], ['ways'], ['howto']], target: '#composer' },
+      { blocks: [['welcome'], ['focus', true], ['ways'], ['howto']], input: P1_ASK, target: '#sendBtn' },
+      { blocks: [['welcome'], ['focus', true], ['ways'], ['howto'], userP1], auto: 700 },
+      { blocks: [['welcome'], ['focus', true], ['ways'], ['howto'], userP1, ['check', 1]], auto: 800 },
+      { blocks: [['welcome'], ['focus', true], ['ways'], ['howto'], userP1, ['check', 2]], auto: 800 },
+      { blocks: [['welcome'], ['focus', true], ['ways'], ['howto'], userP1, ['check', 3]], auto: 1000 },
+      { blocks: [['welcome'], ['focus', true], ['ways'], ['howto'], userP1, ['check', 3], ['norse']], target: '#assistTab', close: true },
+    ],
+  },
+  p2: {
+    name: 'Phase 2', other: 'p1', page: 'status',
+    blurb: 'The issuer admin pulled the authorization history for Payment ID 2341 in one conversation instead of hunting across pages.',
+    steps: [
+      { panel: false, target: '#assistTab' },
+      { blocks: [['welcome']], target: '#composer' },
+      { blocks: [['welcome']], input: P2_ASK, target: '#sendBtn' },
+      { blocks: [['welcome'], userP2], auto: 700 },
+      { blocks: [['welcome'], userP2, ['typing']], auto: 1500 },
+      { blocks: [['welcome'], userP2, ['trend']], auto: 900 },
+      { blocks: [['welcome'], userP2, ['trend'], ['auth']], auto: 1100 },
+      { blocks: [['welcome'], userP2, ['trend'], ['auth'], ['followup']], target: '#assistTab', close: true },
+    ],
+  },
+};
+
+// ---------- Player ----------
+const stage = $('stage'), assist = $('assist'), chat = $('chat'), ring = $('ring'), endCard = $('end');
+let phase = null, idx = 0, ended = false, prevBlocks = [], autoTimer = null, typeTimer = null, lockUntil = 0;
+
+const clickable = (p) => p.steps.map((s, i) => (s.auto ? null : i)).filter((i) => i !== null);
+
+function renderChat(blocks, animate) {
+  const prevKeys = prevBlocks.map((b) => b[0]);
+  const prevCheck = (prevBlocks.find((b) => b[0] === 'check') || [])[1] || 0;
+  chat.innerHTML = blocks.map(([key, v]) => {
+    const fresh = animate && !prevKeys.includes(key);
+    const inner = key === 'check' ? BLOCKS.check(v, animate ? prevCheck : v) : BLOCKS[key](v);
+    return `<div class="block${fresh ? ' enter' : ''}" data-key="${key}">${inner}</div>`;
+  }).join('');
+
+  // Bring the newest content into view.
+  const fresh = chat.querySelector('.block.enter') || (animate ? null : chat.lastElementChild);
+  const target = blocks.length > 1 ? (fresh || chat.lastElementChild) : null;
+  const top = target ? Math.min(chat.scrollHeight - chat.clientHeight, target.offsetTop - chat.offsetTop - 12) : 0;
+  chat.scrollTo({ top: Math.max(0, top), behavior: animate ? 'smooth' : 'auto' });
+  prevBlocks = blocks;
+}
+
+function setInput(text, animate) {
+  const el = $('composeTxt');
+  clearInterval(typeTimer);
+  if (!text) { el.textContent = 'Start typing...'; el.classList.remove('filled'); return; }
+  el.classList.add('filled');
+  if (!animate) { el.textContent = text; return; }
+  let n = 0;
+  lockUntil = Date.now() + text.length * 22 + 100;
+  typeTimer = setInterval(() => {
+    n += 1;
+    el.innerHTML = text.slice(0, n) + (n < text.length ? '<span class="caret"></span>' : '');
+    if (n >= text.length) clearInterval(typeTimer);
+  }, 22);
+}
+
+function render(animate) {
+  clearTimeout(autoTimer);
+  const p = PHASES[phase];
+  const s = p.steps[idx];
+  const open = s.panel !== false && !ended;
+  assist.classList.toggle('open', open);
+  if (s.blocks) renderChat(s.blocks, animate);
+  else { chat.innerHTML = ''; prevBlocks = []; }
+  setInput(s.input, animate);
+
+  endCard.classList.toggle('show', ended);
+  if (ended) {
+    $('endEyebrow').textContent = p.name + ' complete';
+    $('endTitle').textContent = 'End of the ' + p.name + ' scenario';
+    $('endText').textContent = p.blurb;
+    $('endOther').textContent = 'Try ' + PHASES[p.other].name + ' →';
+  }
+
+  const order = clickable(p);
+  const pos = order.filter((i) => i <= idx).length;
+  $('stepLabel').textContent = `${p.name} · ${ended ? 'Complete' : `Step ${pos} of ${order.length}`}`;
+  $('btnBack').disabled = idx === 0 && !ended;
+
+  if (s.auto && !ended) autoTimer = setTimeout(() => go(idx + 1, true), s.auto);
+}
+
+function go(i, animate = true) {
+  ended = false;
+  idx = Math.max(0, Math.min(i, PHASES[phase].steps.length - 1));
+  render(animate);
+}
+
+function advance() {
+  if (ended || Date.now() < lockUntil) return;
+  const s = PHASES[phase].steps[idx];
+  if (s.auto) return;
+  if (s.close) { ended = true; render(true); return; }
+  go(idx + 1);
+}
+
+function back() {
+  if (!phase) return;
+  if (ended) { ended = false; render(false); return; }
+  const prev = clickable(PHASES[phase]).filter((i) => i < idx).pop();
+  if (prev != null) { prevBlocks = []; go(prev, false); }
+}
+
+function startPhase(key) {
+  phase = key; ended = false; idx = 0; prevBlocks = [];
+  const p = PHASES[key];
+  $('nav').innerHTML = navHTML(p.page);
+  const collapsed = $('nav').classList.contains('collapsed');
+  $('navToggle').setAttribute('aria-expanded', String(!collapsed));
+  $('navToggle').setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');
+  $('main').innerHTML = p.page === 'new' ? newPaymentPage : statusPage;
+  $('main').scrollTop = 0;
+  assist.style.transition = 'none';
+  render(false);
+  void assist.offsetWidth;
+  assist.style.transition = '';
+  $('picker').classList.add('hidden');
+}
+
+function showPicker() {
+  clearTimeout(autoTimer);
+  phase = null;
+  $('picker').classList.remove('hidden');
+}
+
+// Every click inside the prototype: advance if it hit the current target, otherwise nudge the ring.
+stage.addEventListener('click', (e) => {
+  if (!phase || ended) return;
+  const s = PHASES[phase].steps[idx];
+  const t = s.target && stage.querySelector(s.target);
+  if (t && t.contains(e.target)) advance();
+  else if (!s.auto) { ring.classList.remove('nudge'); void ring.offsetWidth; ring.classList.add('nudge'); }
+});
+
+// The ring follows its target every frame, so it stays put through scrolling and slide-ins.
+function track() {
+  const s = phase && !ended ? PHASES[phase].steps[idx] : null;
+  const t = s && !s.auto && s.target && Date.now() >= lockUntil ? stage.querySelector(s.target) : null;
+  if (t) {
+    const sr = stage.getBoundingClientRect(), r = t.getBoundingClientRect();
+    ring.style.left = (r.left + r.width / 2 - sr.left) + 'px';
+    ring.style.top = (r.top + r.height / 2 - sr.top) + 'px';
+    ring.classList.add('show');
+  } else ring.classList.remove('show');
+  requestAnimationFrame(track);
+}
+requestAnimationFrame(track);
+
+function toggleFull() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+}
+document.addEventListener('fullscreenchange', () => {
+  $('btnFull').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+});
+
+document.querySelectorAll('.option').forEach((o) => o.addEventListener('click', () => startPhase(o.dataset.phase)));
+$('btnBack').addEventListener('click', back);
+$('btnRestart').addEventListener('click', () => phase && startPhase(phase));
+$('btnPhases').addEventListener('click', showPicker);
+$('nav').addEventListener('click', (e) => {
+  const btn = e.target.closest('#navToggle');
+  if (!btn) return;
+  e.stopPropagation();
+  const collapsed = $('nav').classList.toggle('collapsed');
+  btn.setAttribute('aria-expanded', String(!collapsed));
+  btn.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');
+});
+$('btnFull').addEventListener('click', toggleFull);
+$('endReplay').addEventListener('click', () => startPhase(phase));
+$('endOther').addEventListener('click', () => startPhase(PHASES[phase].other));
+$('endPicker').addEventListener('click', showPicker);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'f' || e.key === 'F') { toggleFull(); return; }
+  if (!phase) {
+    if (e.key === '1') startPhase('p1');
+    if (e.key === '2') startPhase('p2');
+    return;
+  }
+  if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); advance(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+  else if (e.key === 'Escape') showPicker();
+});
+
+
+// Deep link, e.g. index.html#p2/3 (1-based clickable step).
+const deep = location.hash.match(/^#(p[12])(?:\/(\d+))?$/);
+if (deep) {
+  startPhase(deep[1]);
+  const order = clickable(PHASES[deep[1]]);
+  if (deep[2]) go(order[Math.min(order.length, +deep[2]) - 1] ?? 0, false);
+}
+</script>
+</body>
+</html>
