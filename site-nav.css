@@ -73,3 +73,6 @@ header nav a:hover, header nav a[aria-current="page"]{color:var(--ink); box-shad
 .skip-link{position:absolute; left:16px; top:-80px; z-index:1000; padding:12px 20px; border-radius:12px; background:#fff; color:#3d3a52; font-weight:700; text-decoration:none; box-shadow:0 4px 14px rgba(61,58,82,0.25);}
 .skip-link:focus{position:fixed; top:12px; outline:3px solid #5b3fc4; outline-offset:2px;}
 main:focus{outline:none;}
+
+/* Match the home page and case studies: same wide stage and gutters, so the header doesn't shift between pages */
+.wrap, .header-inner{max-width:1600px; padding-left:clamp(16px, 3vw, 44px); padding-right:clamp(16px, 3vw, 44px);}

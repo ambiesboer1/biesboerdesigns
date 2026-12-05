@@ -22,8 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="gallery.css">
 </head>
-<body>
+<body class="g-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header>
@@ -106,16 +107,17 @@
     </article>
   </div>
 
-  <nav class="cs-next" aria-label="More projects">
+  <nav class="g-next" aria-label="More projects">
     <div class="wrap">
-      <a class="clay cs-prev" href="film-photography.html">
-        <span class="arrow" aria-hidden="true">←</span>
-        <span><span class="label">Previous project</span><span class="title">Film &amp; Photography</span></span>
+      <a class="g-next-card" href="film-photography.html">
+        <span>
+          <span class="lbl">Next project</span>
+          <span class="ttl">Film &amp; Photography</span>
+          <span class="go" aria-hidden="true">→</span>
+        </span>
+        <span class="g-media"><video class="loop-thumb" src="../images/work/film-photography/thumb-blink.mp4" poster="../images/work/film-photography/thumb-blink-poster.jpg" muted playsinline preload="metadata" aria-hidden="true"></video></span>
       </a>
-      <a class="clay" href="visa-commercial-solutions-hub.html">
-        <span><span class="label">Next project</span><span class="title">Visa Commercial Solutions Hub</span></span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <a class="g-prev" href="content-marketing.html">← Previous project: Content Marketing</a>
     </div>
   </nav>
 </main>
@@ -123,6 +125,7 @@
 <footer>© 2026 Allison Biesboer</footer>
 
 <script src="work.js"></script>
+<script src="gallery.js"></script>
 <script src="../doxie.js"></script>
 </body>
 </html>

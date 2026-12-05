@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Allison Biesboer — Content Design and AI Leader</title>
-<meta name="description" content="Allison Biesboer is a Content Design and AI Leader with 13+ years of enterprise experience across payments, data solutions, AI platforms, and design systems.">
 <link rel="canonical" href="https://biesboerdesigns.com/">
+<meta name="description" content="Allison Biesboer is a Content Design and AI Leader with 13+ years of enterprise experience across payments, data solutions, AI platforms, and design systems.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Allison Biesboer">
 <meta property="og:title" content="Allison Biesboer — Content Design and AI Leader">
@@ -21,6 +21,7 @@
 <link rel="apple-touch-icon" href="images/favicon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="work/gallery.css">
 <style>
   :root{
     --bg:#eef0f7;
@@ -253,6 +254,25 @@
   .quote-slide.active{opacity:1; pointer-events:auto;}
   .quote-section p{font-family:'Raleway', sans-serif; font-weight:600; font-size:clamp(1.3rem,3vw,1.9rem); color:var(--ink); line-height:1.4;}
   .quote-section span{display:block; margin-top:16px; color:var(--sub); font-weight:500; font-size:0.95rem;}
+  /* Carousel in the same standout style as the case study quotes */
+  .quote-section .quote-pop{
+    position:relative; overflow:hidden; text-align:left;
+    padding:clamp(44px, 6vw, 96px) clamp(26px, 6vw, 100px) clamp(36px, 5vw, 80px);
+    border-radius:calc(var(--rad, 22px) + 6px);
+    background:linear-gradient(115deg, #e2eefb 0%, #e6e1f8 45%, #f2e3ee 80%, #f6e9e3 100%);
+  }
+  .quote-section .quote-pop::before{
+    content:"\201C"; position:absolute; top:clamp(-30px, -2vw, -10px); left:clamp(10px, 2.5vw, 40px);
+    font-family:'Raleway', sans-serif; font-weight:800; font-size:clamp(10rem, 22vw, 20rem); line-height:1;
+    color:rgba(255,255,255,.7); pointer-events:none;
+  }
+  .quote-section .quote-pop::after{
+    content:""; position:absolute; right:-80px; bottom:-120px; width:340px; height:340px; border-radius:50%;
+    background:radial-gradient(circle, rgba(174,241,214,.35), rgba(174,241,214,0) 70%); pointer-events:none;
+  }
+  .quote-section .quote-pop .quote-slide{position:relative; z-index:1; align-items:flex-start;}
+  .quote-section .quote-pop p{font-weight:700; font-size:clamp(1.55rem, 3.3vw, 2.9rem); line-height:1.22; letter-spacing:-0.015em; text-wrap:pretty;}
+  .quote-section .quote-pop span{margin-top:clamp(18px, 2.4vw, 30px); font-size:clamp(.95rem, 1.2vw, 1.05rem); font-weight:600;}
   .quote-dots{display:flex; justify-content:center; align-items:center; gap:0; margin-top:18px;}
   .quote-dot{width:28px; height:28px; border:none; padding:0; background:none; cursor:pointer; border-radius:50%;}
   .quote-dot::before{content:""; display:block; width:10px; height:10px; margin:auto; border-radius:50%; background:#85819c; transition:background .2s, transform .2s;}
@@ -356,6 +376,15 @@
 .skip-link{position:absolute; left:16px; top:-80px; z-index:1000; padding:12px 20px; border-radius:12px; background:#fff; color:#3d3a52; font-weight:700; text-decoration:none; box-shadow:0 4px 14px rgba(61,58,82,0.25);}
 .skip-link:focus{position:fixed; top:12px; outline:3px solid #5b3fc4; outline-offset:2px;}
 main:focus{outline:none;}
+
+  /* Run the whole home page at the wide gallery width */
+  .wrap, .header-inner{max-width:var(--wide); padding-left:var(--gut); padding-right:var(--gut);}
+  /* On desktop, the player stats stretch to the exact height of the bio card beside them */
+  @media (min-width:901px){
+    .about-grid{align-items:stretch;}
+    .stat-stack{justify-content:space-between;}
+    .stat-stack .stat-pill{flex:1 1 0; min-height:0;}
+  }
 </style>
 </head>
 <body>
@@ -458,34 +487,30 @@ main:focus{outline:none;}
   </section>
 
   <section id="work">
-    <div class="wrap">
-      <span class="kicker">Featured work</span>
-      <h2 class="section-title">Design systems, enterprise platforms, and design programs</h2>
-      <div class="work-grid featured">
-        <a class="clay work-card" href="work/the-design-engine.html"><div class="work-thumb"><img src="images/work/the-design-engine/thumb.svg" alt="Animated illustration of a cheerful robot writing content in a content design agent window" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Agentic toolchain</span><h3>The Design Engine</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-        <a class="clay work-card" href="work/leading-design-programs.html"><div class="work-thumb"><img src="images/work/leading-design-programs/thumb.webp" alt="A collage of program work from IBM and Visa: the Experience Matters title card, the IBM Design Career Playbook, the Visa Product Design System home page, and the Design Engine site" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Leadership</span><h3>Leading design programs</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-        <a class="clay work-card" href="work/visa-commercial-solutions-hub.html"><div class="work-thumb"><img src="images/work/visa-commercial-solutions-hub/thumb.webp" alt="Visa Commercial Solutions Hub shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">B2B Payments</span><h3>Visa Commercial Solutions Hub</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-        <a class="clay work-card" href="work/visa-product-design-system.html"><div class="work-thumb"><img src="images/work/visa-product-design-system/thumb.webp" alt="Visa Product Design System site shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Design system</span><h3>Visa Product Design System</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-      </div>
-      <div class="work-grid">
-        <a class="clay work-card" href="work/builderbinder.html"><div class="work-thumb"><img src="images/work/builderbinder/thumb.webp" alt="BuilderBinder website shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Analytics startup</span><h3>BuilderBinder</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-        <a class="clay work-card" href="work/universal-experiences.html"><div class="work-thumb"><img src="images/work/universal-experiences/thumb.webp" alt="IBM Universal Experiences site shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Service design framework</span><h3>IBM Universal Experiences</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-        <a class="clay work-card" href="work/racial-equity-in-design.html"><div class="work-thumb"><img src="images/work/racial-equity-in-design/thumb.webp" alt="Racial Equity in Design site shown on a laptop and phone" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Activism</span><h3>IBM Racial Equity in Design</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-        <a class="clay work-card" href="work/design-community-platform.html"><div class="work-thumb"><img src="images/work/design-community-platform/thumb.webp" alt="IBM Design Community Platform shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Design Program</span><h3>IBM Design Community Platform</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-        <a class="clay work-card" href="work/design-career-playbook.html"><div class="work-thumb"><img src="images/work/design-career-playbook/thumb.webp" alt="IBM Design Career Playbook shown on a laptop" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Career framework</span><h3>IBM Design Career Playbook</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+    <div class="g-wide">
+      <div class="gw-head"><span class="kicker">Featured work</span><h2 class="section-title">Design systems, enterprise platforms, and design programs</h2></div>
+      <div class="gw">
+        <a class="gw-card full rv" style="grid-column:span 12" href="work/leading-design-programs.html"><div class="g-media program-collage" role="img" aria-label="A collage of program work from IBM and Visa: the Experience Matters title card, the IBM Design Career Playbook, the Visa Product Design System home page, and the Design Engine site"><span class="cl-card c-news"><img src="images/work/leading-design-programs/hero-experience-news.webp" alt="" width="500" height="760"><span class="cl-tag cl-ibm">IBM</span></span><span class="cl-card c-cpb"><img src="images/work/leading-design-programs/hero-career-playbook.webp" alt="" width="1038" height="624"><span class="cl-tag cl-ibm">IBM</span></span><span class="cl-card c-em"><img src="images/work/leading-design-programs/experience-matters-intro-poster.jpg" alt="" width="1600" height="900"><span class="cl-tag cl-ibm">IBM</span></span><span class="cl-card c-vpds"><img src="images/work/leading-design-programs/hero-vpds-home.webp" alt="" width="1000" height="680"><span class="cl-tag cl-visa">Visa</span></span><span class="cl-card c-de"><img src="images/work/the-design-engine/screen.svg" alt="" width="2091" height="1312"><span class="cl-tag cl-visa">Visa</span></span></div><div class="gw-body"><div><span class="tag">Leadership</span><h3>Leading design programs</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card rv" style="grid-column:span 6" href="work/the-design-engine.html"><div class="g-media g-fit" style="background:#eef0f7"><img src="images/work/the-design-engine/thumb.svg" alt="Animated illustration of a cheerful robot writing content in a content design agent window" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">Agentic toolchain</span><h3>The Design Engine</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card rv" style="grid-column:span 6" href="work/visa-commercial-solutions-hub.html"><div class="g-media gw-stage"><img src="images/gallery/visa-commercial-solutions-hub-cutout.webp" alt="Visa Commercial Solutions Hub shown on a laptop" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">B2B Payments</span><h3>Visa Commercial Solutions Hub</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card full rv" style="grid-column:span 12" href="work/visa-product-design-system.html"><div class="g-media gw-stage mint"><img src="images/gallery/visa-product-design-system-phone-cutout.webp" alt="Visa Product Design System site shown on a laptop" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">Design system</span><h3>Visa Product Design System</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card rv" style="grid-column:span 6" href="work/builderbinder.html"><div class="g-media gw-stage peach"><img src="images/gallery/builderbinder-phone-cutout.webp" alt="BuilderBinder website shown on a laptop" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">Analytics startup</span><h3>BuilderBinder</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card rv" style="grid-column:span 6" href="work/universal-experiences.html"><div class="g-media gw-stage sky"><img src="images/gallery/universal-experiences-cutout.webp" alt="IBM Universal Experiences site shown on a laptop" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">Service design framework</span><h3>IBM Universal Experiences</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card full rv" style="grid-column:span 12" href="work/racial-equity-in-design.html"><div class="g-media gw-stage"><img src="images/gallery/racial-equity-in-design-cutout.webp" alt="Racial Equity in Design site shown on a laptop and phone" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">Activism</span><h3>IBM Racial Equity in Design</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card rv" style="grid-column:span 6" href="work/design-community-platform.html"><div class="g-media gw-stage mint"><img src="images/gallery/design-community-platform-cutout.webp" alt="IBM Design Community Platform shown on a laptop" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">Design Program</span><h3>IBM Design Community Platform</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card rv" style="grid-column:span 6" href="work/design-career-playbook.html"><div class="g-media gw-stage peach"><img src="images/gallery/design-career-playbook-cutout.webp" alt="IBM Design Career Playbook shown on a laptop" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">Career framework</span><h3>IBM Design Career Playbook</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
       </div>
     </div>
   </section>
 
   <section id="more-work">
-    <div class="wrap">
-      <span class="kicker">Creative work</span>
-      <h2 class="section-title">Brand, marketing, art, and film</h2>
-      <div class="work-grid compact">
-        <a class="clay work-card" href="work/brand.html"><div class="work-thumb"><img src="images/work/brand/thumb.webp" alt="Mar Engineering Consulting business cards on a dark stone block" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Identity</span><h3>Brand</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-        <a class="clay work-card" href="work/content-marketing.html"><div class="work-thumb"><img src="images/work/content-marketing/thumb.webp" alt="Big data infographic" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Multimedia</span><h3>Content Marketing</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-        <a class="clay work-card" href="work/fun-projects.html"><div class="work-thumb"><img src="images/work/fun-art/thumb.webp" alt="Painting of a curling blue ocean wave" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Art</span><h3>Fun projects</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
-        <a class="clay work-card" href="work/film-photography.html"><div class="work-thumb"><img src="images/work/film-photography/thumb.webp" alt="Still from the animated film Diversa" width="1000" height="500" loading="lazy" decoding="async"></div><div class="work-card-body"><div><span class="tag">Visual</span><h3>Film &amp; Photography</h3></div><div class="arrow" aria-hidden="true">→</div></div></a>
+    <div class="g-wide">
+      <div class="gw-head"><span class="kicker">Creative work</span><h2 class="section-title">Brand, marketing, art, and film</h2></div>
+      <div class="gw">
+        <a class="gw-card full rv" style="grid-column:span 12" href="work/brand.html"><div class="g-media"><img src="images/work/brand/mar-business-cards.webp" alt="Mar Engineering Consulting business cards on a dark stone block" width="2400" height="1350" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">Identity</span><h3>Brand</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card rv" style="grid-column:span 6" href="work/content-marketing.html"><div class="g-media"><img src="images/work/content-marketing/thumb.webp" alt="Big data infographic" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">Multimedia</span><h3>Content Marketing</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card rv" style="grid-column:span 6" href="work/fun-projects.html"><div class="g-media"><img src="images/work/fun-art/thumb.webp" alt="Painting of a curling blue ocean wave" loading="lazy" decoding="async"></div><div class="gw-body"><div><span class="tag">Art</span><h3>Fun projects</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
+        <a class="gw-card full rv" style="grid-column:span 12" href="work/film-photography.html"><div class="g-media"><video class="loop-thumb" src="images/work/film-photography/thumb-blink.mp4" poster="images/work/film-photography/thumb-blink-poster.jpg" muted playsinline preload="metadata" aria-hidden="true"></video></div><div class="gw-body"><div><span class="tag">Visual</span><h3>Film &amp; Photography</h3></div><span class="arrow" aria-hidden="true">→</span></div></a>
       </div>
     </div>
   </section>
@@ -510,7 +535,7 @@ main:focus{outline:none;}
 
   <section class="quote-section">
     <div class="wrap">
-      <div class="clay quote-carousel">
+      <div class="clay quote-carousel quote-pop">
         <div class="quote-slide active">
           <p>“Design in the absence of content is not design, it’s decoration.”</p>
           <span>— Jeffrey Zeldman</span>
@@ -759,5 +784,6 @@ main:focus{outline:none;}
 </script>
 
 <script src="doxie.js"></script>
+<script src="work/gallery.js"></script>
 </body>
 </html>

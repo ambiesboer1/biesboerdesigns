@@ -1,0 +1,93 @@
+/* Gallery layout behaviour: fade blocks up as they scroll in, and run looping
+   thumbnail videos only while visible (never for people who prefer reduced motion). */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Standard case studies (.g-page): reveal headings and media without extra markup
+  if (document.body.classList.contains('g-page')) {
+    document.querySelectorAll('.cs-hero-wide, .cs-section > h2, .cs-figure, .cs-video, .cs-gallery, .cs-row3, .cs-quote, .cs-statement')
+      .forEach(function (e) { e.classList.add('rv'); });
+  }
+  var els = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (e) { e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  // Thumbnail clips (Diversa): play once (under 5 seconds) when they scroll into view, then rest on the
+  // last frame. Hovering or focusing the card plays it again. Nothing auto-plays for reduced-motion users.
+  var vids = document.querySelectorAll('video.loop-thumb');
+  if (!vids.length) return;
+  vids.forEach(function (v) {
+    v.loop = false;
+    var card = v.closest('a') || v;
+    function play() { if (reduce) return; try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    card.addEventListener('mouseenter', play);
+    card.addEventListener('focus', play);
+    if (!reduce && 'IntersectionObserver' in window) {
+      var seen = false;
+      var vo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !seen) { seen = true; play(); }
+          if (!e.isIntersecting) v.pause();
+        });
+      }, { threshold: 0.4 });
+      vo.observe(v);
+    }
+  });
+})();
+
+/* Party hedgehog: on click it hops and a shower of stars falls through the events card */
+(function () {
+  var btn = document.querySelector('.hog-btn');
+  if (!btn) return;
+  var card = btn.closest('.event-card');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var colors = ['#ffd97a', '#f6c6e0', '#aedcf9', '#c9bbf5', '#aef1d6', '#ffc9a8'];
+  btn.addEventListener('click', function () {
+    btn.classList.remove('party'); void btn.offsetWidth; btn.classList.add('party');
+    if (!card || !card.animate) return;
+    var w = card.clientWidth, h = card.clientHeight, n = reduce ? 10 : 34;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span');
+      s.className = 'party-star'; s.setAttribute('aria-hidden', 'true');
+      s.textContent = Math.random() < 0.7 ? '\u2605' : '\u2726';
+      s.style.setProperty('--c', colors[i % colors.length]);
+      s.style.setProperty('--s', (14 + Math.random() * 20).toFixed(0) + 'px');
+      var x = Math.random() * w;
+      card.appendChild(s);
+      var anim;
+      if (reduce) {
+        var y = 20 + Math.random() * (h - 40);
+        anim = s.animate([{ transform: 'translate(' + x + 'px,' + y + 'px)', opacity: 0 },
+                          { opacity: 1, offset: 0.3 },
+                          { transform: 'translate(' + x + 'px,' + y + 'px)', opacity: 0 }],
+                         { duration: 1200, delay: Math.random() * 300, easing: 'ease-out' });
+      } else {
+        var drift = (Math.random() - 0.5) * 120, spin = (Math.random() - 0.5) * 720;
+        anim = s.animate([{ transform: 'translate(' + x + 'px,-20px) rotate(0deg)', opacity: 1 },
+                          { transform: 'translate(' + (x + drift) + 'px,' + (h + 40) + 'px) rotate(' + spin + 'deg)', opacity: 0.9 }],
+                         { duration: 1300 + Math.random() * 1200, delay: Math.random() * 450, easing: 'cubic-bezier(.35,.05,.6,1)', fill: 'backwards' });
+      }
+      anim.onfinish = (function (el) { return function () { el.remove(); }; })(s);
+    }
+  });
+})();
+
+/* Nova burst (VPDS): arm the start state, then explode once the image is well into view */
+(function () {
+  var wrap = document.querySelector('.nova-wrap');
+  if (!wrap || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  wrap.classList.add('ready');
+  // Explode when the image is about half on screen; reset once it has fully left the screen so it replays next time
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.intersectionRatio >= 0.5) wrap.classList.add('boom');
+      else if (!e.isIntersecting) wrap.classList.remove('boom');
+    });
+  }, { threshold: [0, 0.5] });
+  io.observe(wrap);
+})();

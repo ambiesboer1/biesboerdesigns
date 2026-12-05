@@ -64,7 +64,7 @@
     -webkit-mask-image:linear-gradient(to bottom, #000 35%, transparent);
     mask-image:linear-gradient(to bottom, #000 35%, transparent);
   }
-  .contact-layout{position:relative; z-index:1; display:grid; grid-template-columns:minmax(0, 1fr) 300px; gap:28px; max-width:1040px; margin:0 auto; align-items:stretch;}
+  .contact-layout{position:relative; z-index:1; display:grid; grid-template-columns:minmax(0, 1fr) clamp(280px, 26vw, 400px); gap:clamp(20px, 2.4vw, 36px); max-width:none; margin:0; align-items:stretch;}
   .contact-side{background:var(--card); border-radius:18px; padding:32px 28px; box-shadow:6px 6px 16px var(--shadow-d), -6px -6px 16px var(--shadow-l);}
   .side-photo{width:96px; height:96px; border-radius:50%; object-fit:cover; object-position:50% 20%; box-shadow:4px 4px 10px var(--shadow-d), -4px -4px 10px var(--shadow-l);}
   .side-name{font-family:'Raleway', sans-serif; font-weight:700; font-size:1.2rem; margin-top:16px;}

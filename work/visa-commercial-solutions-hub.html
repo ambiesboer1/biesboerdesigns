@@ -22,9 +22,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="gallery.css">
 <noscript><style>.cs-gate .cs-gate-content{display:block;}</style></noscript>
 </head>
-<body>
+<body class="g-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header>
@@ -279,7 +280,7 @@
               <ul class="tg-layers"><li>Hub UI</li><li>Legacy UI</li><li>Back end</li><li>API</li></ul>
               <p class="tg-label">What we asked about every change</p>
               <ol class="tg-asks">
-                <li>Do other layers need updating?</li>
+                <li>Which layers need updating?</li>
                 <li>Will clients need to change code?</li>
                 <li>Does our documentation need to change?</li>
                 <li>Do we need release notes, changelogs, or customer communications?</li>
@@ -314,16 +315,17 @@
     </article>
   </div>
 
-  <nav class="cs-next" aria-label="More projects">
+  <nav class="g-next" aria-label="More projects">
     <div class="wrap">
-      <a class="clay cs-prev" href="fun-projects.html">
-        <span class="arrow" aria-hidden="true">←</span>
-        <span><span class="label">Previous project</span><span class="title">Fun projects</span></span>
+      <a class="g-next-card" href="visa-product-design-system.html">
+        <span>
+          <span class="lbl">Next project</span>
+          <span class="ttl">Visa Product Design System</span>
+          <span class="go" aria-hidden="true">→</span>
+        </span>
+        <span class="g-media gw-stage mint"><img src="../images/gallery/visa-product-design-system-phone-cutout.webp" alt="" loading="lazy" decoding="async"></span>
       </a>
-      <a class="clay" href="visa-product-design-system.html">
-        <span><span class="label">Next project</span><span class="title">Visa Product Design System</span></span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <a class="g-prev" href="the-design-engine.html">← Previous project: The Design Engine</a>
     </div>
   </nav>
 </main>
@@ -331,6 +333,7 @@
 <footer>© 2026 Allison Biesboer</footer>
 
 <script src="work.js"></script>
+<script src="gallery.js"></script>
 <script src="vcs-sitemap.js"></script>
 <script src="../doxie.js"></script>
 </body>

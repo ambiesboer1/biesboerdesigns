@@ -22,8 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="gallery.css">
 </head>
-<body>
+<body class="g-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header>
@@ -95,10 +96,10 @@ Some of the platform content contains sensitive IP and its contents cannot be sh
           <li>Designers had no centralized place for resources related to design practice, community, and design leadership. They were largely relying on word of mouth and “link farms” to catalog and find resources.</li>
         </ul>
         <p>Initial user research uncovered sentiments like the one below:</p>
-        <blockquote class="clay cs-quote">
+        <blockquote class="clay cs-quote cs-quote-pop">
           <div>
             <p>“IBM’s so big and people can feel disconnected from each other—there’s no really good place where I can look for information where it would be helpful.”</p>
-            <cite>Mid-career designer</cite>
+            <cite>— Mid-career designer</cite>
           </div>
         </blockquote>
         <p>This need fueled the formation of the project and the subsequent Design Community Platform, as a gateway for designers to get connected, a source of truth and context. Our site would serve as touchpoint #1, guiding designers to the top resources they need to get their jobs done.</p>
@@ -170,16 +171,17 @@ Yet at its core—it’s human.</p>
     </article>
   </div>
 
-  <nav class="cs-next" aria-label="More projects">
+  <nav class="g-next" aria-label="More projects">
     <div class="wrap">
-      <a class="clay cs-prev" href="racial-equity-in-design.html">
-        <span class="arrow" aria-hidden="true">←</span>
-        <span><span class="label">Previous project</span><span class="title">IBM Racial Equity in Design</span></span>
+      <a class="g-next-card" href="design-career-playbook.html">
+        <span>
+          <span class="lbl">Next project</span>
+          <span class="ttl">IBM Design Career Playbook</span>
+          <span class="go" aria-hidden="true">→</span>
+        </span>
+        <span class="g-media gw-stage peach"><img src="../images/gallery/design-career-playbook-cutout.webp" alt="" loading="lazy" decoding="async"></span>
       </a>
-      <a class="clay" href="design-career-playbook.html">
-        <span><span class="label">Next project</span><span class="title">IBM Design Career Playbook</span></span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <a class="g-prev" href="racial-equity-in-design.html">← Previous project: IBM Racial Equity in Design</a>
     </div>
   </nav>
 </main>
@@ -187,6 +189,7 @@ Yet at its core—it’s human.</p>
 <footer>© 2026 Allison Biesboer</footer>
 
 <script src="work.js"></script>
+<script src="gallery.js"></script>
 <script src="../doxie.js"></script>
 </body>
 </html>

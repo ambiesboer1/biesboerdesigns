@@ -22,8 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="gallery.css">
 </head>
-<body>
+<body class="g-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header>
@@ -79,13 +80,13 @@
   <div class="wrap cs-layout">
     <article class="cs-body">
       <section class="cs-section">
-        <blockquote class="clay cs-quote">
-          <img src="../images/work/universal-experiences/rob-thomas.webp" alt="" width="96" height="96" loading="lazy">
+        <blockquote class="clay cs-quote cs-quote-pop">
           <div>
             <p>“The Universal Experiences are the <em>only</em> way we can build products―not a way to build products. This will change the nature of IBM.”</p>
-            <cite>Rob Thomas,<br>
-Senior Vice President,<br>
-IBM Cloud &amp; Data Platform</cite>
+            <div class="q-by">
+              <img src="../images/work/universal-experiences/rob-thomas.webp" alt="" width="96" height="96" loading="lazy">
+              <cite>— <strong>Rob Thomas</strong><br>Senior Vice President, Software and Chief Commercial Officer</cite>
+            </div>
           </div>
         </blockquote>
       </section>
@@ -140,12 +141,13 @@ IBM Cloud &amp; Data Platform</cite>
           <a class="zoom frame" href="../images/work/universal-experiences/behind-the-news.webp"><img src="../images/work/universal-experiences/behind-the-news.webp" alt="Universal Experiences promotional content on IBMer News Quick Takes" width="2500" height="3519" loading="lazy" decoding="async"></a>
           <figcaption>Universal Experiences promotional content on IBMer News Quick Takes</figcaption>
         </figure>
-        <blockquote class="clay cs-quote">
-          <img src="../images/work/universal-experiences/arvind-image-bw.webp" alt="" width="96" height="96" loading="lazy">
+        <blockquote class="clay cs-quote cs-quote-pop">
           <div>
             <p>“We all must be obsessed with continually delighting our clients. At every interaction, we must strive to offer them the best experience and value.”</p>
-            <cite>Arvind Krishna on his<br>
-first day as IBM CEO</cite>
+            <div class="q-by">
+              <img src="../images/work/universal-experiences/arvind-image-bw.webp" alt="" width="96" height="96" loading="lazy">
+              <cite>— <strong>Arvind Krishna</strong><br>On his first day as IBM CEO</cite>
+            </div>
           </div>
         </blockquote>
       </section>
@@ -176,16 +178,17 @@ first day as IBM CEO</cite>
     </article>
   </div>
 
-  <nav class="cs-next" aria-label="More projects">
+  <nav class="g-next" aria-label="More projects">
     <div class="wrap">
-      <a class="clay cs-prev" href="builderbinder.html">
-        <span class="arrow" aria-hidden="true">←</span>
-        <span><span class="label">Previous project</span><span class="title">BuilderBinder</span></span>
+      <a class="g-next-card" href="racial-equity-in-design.html">
+        <span>
+          <span class="lbl">Next project</span>
+          <span class="ttl">IBM Racial Equity in Design</span>
+          <span class="go" aria-hidden="true">→</span>
+        </span>
+        <span class="g-media gw-stage"><img src="../images/gallery/racial-equity-in-design-cutout.webp" alt="" loading="lazy" decoding="async"></span>
       </a>
-      <a class="clay" href="racial-equity-in-design.html">
-        <span><span class="label">Next project</span><span class="title">IBM Racial Equity in Design</span></span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <a class="g-prev" href="builderbinder.html">← Previous project: BuilderBinder</a>
     </div>
   </nav>
 </main>
@@ -193,6 +196,7 @@ first day as IBM CEO</cite>
 <footer>© 2026 Allison Biesboer</footer>
 
 <script src="work.js"></script>
+<script src="gallery.js"></script>
 <script src="../doxie.js"></script>
 </body>
 </html>

@@ -89,7 +89,7 @@
     border-radius:14px; overflow:hidden; max-width:220px; margin:0 auto;
     box-shadow: 6px 6px 16px var(--shadow-d), -6px -6px 16px var(--shadow-l);
   }
-  .resume-thumb{width:100%; display:block;}
+  .resume-thumb{width:100%; height:auto; display:block;}
   .resume-title{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.4rem; margin-bottom:12px;}
   .resume-copy p{color:var(--sub); margin-bottom:22px;}
 
@@ -229,6 +229,11 @@
   .resume-copy .open-to{display:inline-flex; align-items:center; gap:10px; margin-top:40px; padding:8px 16px 8px 14px; border-radius:999px; background:rgba(255,255,255,0.55); font-size:0.82rem; font-weight:600; line-height:1.4; color:var(--ink);}
   .open-dot{width:9px; height:9px; border-radius:50%; background:#2fbf86; box-shadow:0 0 0 4px rgba(47,191,134,0.18); flex-shrink:0;}
 
+  /* Bigger résumé preview */
+  .resume-grid{grid-template-columns:minmax(200px, 340px) minmax(0, 1fr); gap:clamp(24px, 4vw, 64px); padding:clamp(28px, 3.5vw, 52px);}
+  .resume-thumb-frame{max-width:340px; width:100%;}
+  .resume-title{font-size:clamp(1.5rem, 2.4vw, 2.1rem);}
+  @media (max-width:700px){ .resume-grid{grid-template-columns:1fr;} }
   /* Origin story: then/now photo pair, values, and fun facts */
   .origin-card{padding:40px;}
   .origin-intro{color:var(--sub); font-size:1.05rem; max-width:680px;}
@@ -327,7 +332,7 @@
       <span class="kicker">Résumé</span>
       <div class="clay resume-grid">
         <div class="resume-thumb-frame">
-          <img src="images/resume-thumbnail.png" alt="Preview of Allison Biesboer’s résumé" class="resume-thumb">
+          <img src="images/resume-thumbnail.webp" alt="Preview of Allison Biesboer’s résumé" class="resume-thumb" width="1034" height="1598" loading="lazy" decoding="async">
         </div>
         <div class="resume-copy">
           <h2 class="resume-title">Want the full story?</h2>

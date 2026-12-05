@@ -22,8 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="gallery.css">
 </head>
-<body>
+<body class="g-page">
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header>
@@ -65,7 +66,7 @@
         </nav>
         </aside>
       </div>
-      <div class="cs-hero-wide"><div class="cs-hero-media"><img src="../images/work/visa-product-design-system/cover.jpg" alt="Visa Product Design System shown on a laptop screen" width="1468" height="896"></div></div>
+      <div class="cs-hero-wide"><div class="cs-hero-media"><img src="../images/work/visa-product-design-system/cover-phone.jpg" alt="Visa Product Design System shown on a laptop screen and a phone" width="1597" height="926"></div></div>
       <dl class="cs-glance" aria-label="Project at a glance">
         <div><dt>Role</dt><dd>Head of Product Content Design, leading content design for Visa’s Product Design System</dd></div>
         <div><dt>Timeline</dt><dd>2021 to 2023 on the team, then managed 2 content designers on it through the public launch in 2025</dd></div>
@@ -167,11 +168,12 @@
           <a class="zoom frame" href="../images/work/visa-product-design-system/design.visa.com-content-.webp"><img src="../images/work/visa-product-design-system/design.visa.com-content-.webp" alt="The overview page for the content guidance, serving as the gateway to the content design system in VPDS" width="1500" height="1970" loading="lazy" decoding="async"></a>
           <figcaption>The overview page for the content guidance, serving as the gateway to the content design system in VPDS</figcaption>
         </figure>
-        <figure class="cs-figure">
-          <a class="zoom frame" href="../images/work/visa-product-design-system/nova.webp"><img src="../images/work/visa-product-design-system/nova.webp" alt="Like a blast of energy from a nova, VPDS radiates reusable code and components to create new product innovation!
-This image depicts nova GK Persei, via NASA&#x27;s Chandra X-ray Observatory. (Image credit: NASA)." width="1500" height="1168" loading="lazy" decoding="async"></a>
-          <figcaption>Like a blast of energy from a nova, VPDS radiates reusable code and components to create new product innovation!<br>
-<em>This image depicts nova GK Persei, via NASA's Chandra X-ray Observatory. (Image credit: NASA).</em></figcaption>
+        <figure class="cs-figure nova-fig">
+          <div class="nova-wrap">
+            <a class="zoom frame" href="../images/work/visa-product-design-system/nova.webp"><img src="../images/work/visa-product-design-system/nova.webp" alt="Nova GK Persei: a glowing blue shell of gas laced with orange filaments and a bright pink arc, seen by NASA’s Chandra X-ray Observatory" width="1500" height="1168" loading="lazy" decoding="async"></a>
+            <p class="nova-type">Like a blast of energy from a nova, <span class="nt-rainbow">VPDS radiates</span> reusable code and components to create <span class="nt-glow">new product innovation!</span></p>
+          </div>
+          <figcaption><em>This image depicts nova GK Persei, via NASA's Chandra X-ray Observatory. (Image credit: NASA).</em></figcaption>
         </figure>
       </section>
 
@@ -220,16 +222,17 @@ This image depicts nova GK Persei, via NASA&#x27;s Chandra X-ray Observatory. (I
     </article>
   </div>
 
-  <nav class="cs-next" aria-label="More projects">
+  <nav class="g-next" aria-label="More projects">
     <div class="wrap">
-      <a class="clay cs-prev" href="visa-commercial-solutions-hub.html">
-        <span class="arrow" aria-hidden="true">←</span>
-        <span><span class="label">Previous project</span><span class="title">Visa Commercial Solutions Hub</span></span>
+      <a class="g-next-card" href="builderbinder.html">
+        <span>
+          <span class="lbl">Next project</span>
+          <span class="ttl">BuilderBinder</span>
+          <span class="go" aria-hidden="true">→</span>
+        </span>
+        <span class="g-media gw-stage peach"><img src="../images/gallery/builderbinder-phone-cutout.webp" alt="" loading="lazy" decoding="async"></span>
       </a>
-      <a class="clay" href="builderbinder.html">
-        <span><span class="label">Next project</span><span class="title">BuilderBinder</span></span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <a class="g-prev" href="visa-commercial-solutions-hub.html">← Previous project: Visa Commercial Solutions Hub</a>
     </div>
   </nav>
 </main>
@@ -237,6 +240,7 @@ This image depicts nova GK Persei, via NASA&#x27;s Chandra X-ray Observatory. (I
 <footer>© 2026 Allison Biesboer</footer>
 
 <script src="work.js"></script>
+<script src="gallery.js"></script>
 <script src="../doxie.js"></script>
 </body>
 </html>
