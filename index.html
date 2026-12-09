@@ -154,8 +154,7 @@
   /* Logo strip under the hero */
   .logo-strip{padding:0 0 clamp(56px, 7vw, 110px);}
   .logo-strip-title{font-family:'Manrope',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--sub); text-align:center; margin-bottom:26px;}
-  .logo-list{list-style:none; display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); align-items:center; justify-items:center; gap:clamp(22px, 2.6vw, 38px) clamp(14px, 2vw, 30px); padding:clamp(24px, 2.8vw, 38px) clamp(20px, 3vw, 44px); border-radius:22px;
-    box-shadow:inset 4px 4px 10px var(--shadow-d), inset -4px -4px 10px var(--shadow-l);}
+  .logo-list{list-style:none; display:grid; grid-template-columns:repeat(10, minmax(0, 1fr)); align-items:center; justify-items:center; gap:clamp(22px, 2.6vw, 38px) clamp(14px, 2vw, 30px); padding:clamp(8px, 1vw, 14px) 0;}
   .logo-list li{display:flex; align-items:center; justify-content:center; width:100%;}
   .logo-list img{max-width:100%; object-fit:contain;}
   @media (max-width:1279px){ .logo-list{grid-template-columns:repeat(7, minmax(0, 1fr));} }
@@ -455,7 +454,7 @@ main:focus{outline:none;}
       <p id="hero-bio">Allison Biesboer is a Content Design and AI Leader with 13+ years of enterprise experience across payments, data solutions, AI platforms, and design systems, leading teams to success along the way.</p>
       <div class="btn-row">
         <a href="#work" class="btn btn-fill">Explore work</a>
-        <a href="resume.html" class="btn btn-ghost">View résumé</a>
+        <a href="resume.html" class="btn btn-ghost">Review résumé</a>
         <a href="#contact" class="btn btn-ghost">Contact me</a>
       </div>
 
@@ -603,12 +602,27 @@ main:focus{outline:none;}
           <p>“Words make experiences work.”</p>
           <span>— Torrey Podmajersky</span>
         </div>
+        <div class="quote-slide">
+          <p>“AI is about amplifying human potential, not replacing it.”</p>
+          <span>— Fei-Fei Li</span>
+        </div>
+        <div class="quote-slide">
+          <p>“AI is a tool. The choice about how it gets deployed is ours.”</p>
+          <span>— Oren Etzioni</span>
+        </div>
+        <div class="quote-slide">
+          <p>“The best products don’t focus on features, they focus on clarity.”</p>
+          <span>— Jon Bolt</span>
+        </div>
       </div>
       <div class="quote-dots">
         <button class="quote-dot active" data-index="0" aria-label="Show quote 1"></button>
         <button class="quote-dot" data-index="1" aria-label="Show quote 2"></button>
         <button class="quote-dot" data-index="2" aria-label="Show quote 3"></button>
         <button class="quote-dot" data-index="3" aria-label="Show quote 4"></button>
+        <button class="quote-dot" data-index="4" aria-label="Show quote 5"></button>
+        <button class="quote-dot" data-index="5" aria-label="Show quote 6"></button>
+        <button class="quote-dot" data-index="6" aria-label="Show quote 7"></button>
         <button type="button" class="quote-pause" id="quote-pause" hidden>Pause quotes</button>
       </div>
     </div>
