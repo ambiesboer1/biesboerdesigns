@@ -249,7 +249,7 @@ a.g-media:focus-visible{outline:3px solid var(--accent); outline-offset:4px;}
 /* Body: wide container, text in an offset column, media full width */
 .g-page .cs-layout{padding-top:clamp(10px, 2vw, 30px); padding-bottom:clamp(60px, 8vw, 110px);}
 .g-page .cs-body{max-width:none; counter-reset:gsec;}
-.g-page .cs-section{padding-top:clamp(48px, 8vw, 120px); margin-bottom:0; scroll-margin-top:90px; counter-increment:gsec;}
+.g-page .cs-section{padding-top:clamp(48px, 8vw, 120px); margin-bottom:0; scroll-margin-top:104px; counter-increment:gsec;}
 .g-page .cs-section > *, .g-page .cs-gate-content > *{margin-left:clamp(0px, 25%, 400px); max-width:min(720px, 100%);}
 .g-page .cs-section > h2:not(.rq-label){
   margin-left:0; max-width:none; display:block; font-weight:800;
@@ -492,3 +492,6 @@ a.g-media:focus-visible{outline:3px solid var(--accent); outline-offset:4px;}
 .gw-card:hover .gw-stage::after{animation:gw-glint-hover 1.4s cubic-bezier(.4,.1,.2,1) 1;}
 @keyframes gw-glint-hover{0%{background-position:130% 0; opacity:0} 15%{opacity:1} 85%{opacity:1} 100%{background-position:-30% 0; opacity:0}}
 @media (prefers-reduced-motion: reduce){ .gw-stage::after{display:none;} }
+
+/* Taller top navigation on desktop (about 90px, like somnio.com) */
+@media (min-width:901px){ .header-inner{padding-top:24px; padding-bottom:24px;} }

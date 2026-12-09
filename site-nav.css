@@ -76,3 +76,6 @@ main:focus{outline:none;}
 
 /* Match the home page and case studies: same wide stage and gutters, so the header doesn't shift between pages */
 .wrap, .header-inner{max-width:1600px; padding-left:clamp(16px, 3vw, 44px); padding-right:clamp(16px, 3vw, 44px);}
+
+/* Taller top navigation on desktop (about 90px, like somnio.com) */
+@media (min-width:901px){ .header-inner{padding-top:24px; padding-bottom:24px;} }

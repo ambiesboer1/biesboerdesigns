@@ -399,6 +399,14 @@ main:focus{outline:none;}
 
   /* Run the whole home page at the wide gallery width */
   .wrap, .header-inner{max-width:var(--wide); padding-left:var(--gut); padding-right:var(--gut);}
+  /* Phones: hero buttons stack full width, one per line */
+  @media (max-width:640px){
+    .hero > div:first-child{width:100%;}
+    .hero .btn-row{flex-direction:column; align-items:stretch; gap:12px; width:100%;}
+    .hero .btn-row .btn{display:block; width:100%; text-align:center; padding:16px 24px; font-size:1rem;}
+  }
+  /* Taller top navigation on desktop (about 90px, like somnio.com) */
+  @media (min-width:901px){ .header-inner{padding-top:24px; padding-bottom:24px;} }
   /* On desktop, the player stats stretch to the exact height of the bio card beside them */
   @media (min-width:901px){
     .about-grid{align-items:stretch;}
@@ -526,7 +534,7 @@ main:focus{outline:none;}
           <img src="images/allison-headshot.jpeg" alt="Allison Biesboer" class="speaking-thumb">
         </div>
         <div class="speaking-copy">
-          <h3 class="speaking-title" id="aboutmini-title">Content design is about more than words.</h3>
+          <h3 class="speaking-title" id="aboutmini-title">Clarity is the product. Meaning is the job.</h3>
           <p id="aboutmini-p">Language is both a human interface and one of the primary building blocks of generative AI — and that's reshaping what content design means. Here's my philosophy plus my résumé.</p>
           <div class="btn-row">
             <a href="about.html" class="btn btn-fill" id="aboutmini-btn">Learn about me</a>
@@ -716,7 +724,7 @@ main:focus{outline:none;}
       'about-p2': 'At Visa, I founded and built the content design practice from the ground up, growing it into a team supporting product portfolios across the company. Today, I’m focused on building design intelligence and capabilities into Visa’s Agentic Toolchain. At IBM, I’ve run enterprise design programs with projects that drove community growth in collaboration with the Carbon Design System team, and worked on core analytics and Watson-infused products.',
       'about-p3': 'I moonlight as a speaker, facilitator, writer, and artist. I believe the best work comes from people who are obsessed with the vision, care deeply about the people around them, and aren’t satisfied with simply checking the box.',
       'contact-blurb': 'Speaking engagements, collaborations, or just saying hi — I’d love to hear from you.',
-      'aboutmini-title': 'Content design is about more than words.',
+      'aboutmini-title': 'Clarity is the product. Meaning is the job.',
       'aboutmini-p': 'Language is both a human interface and one of the primary building blocks of generative AI — and that’s reshaping what content design means. Here’s my philosophy plus my résumé.',
       'aboutmini-btn': 'Learn about me',
       'speakmini-title': 'I share content with the world.',
