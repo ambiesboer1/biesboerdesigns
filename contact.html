@@ -218,6 +218,7 @@
     </p>
     <p class="side-label">Reach out aboot</p>
     <ul class="side-topics">
+      <li><button type="button" aria-pressed="false" data-subject="Portfolio password request">Request password</button></li>
       <li><button type="button" aria-pressed="false" data-subject="Speaking engagement inquiry">Speaking engagements</button></li>
       <li><button type="button" aria-pressed="false" data-subject="Let’s collaborate">Collaborations</button></li>
       <li><button type="button" aria-pressed="false" data-subject="Freelance project inquiry">Freelance</button></li>
@@ -263,6 +264,8 @@
     });
   });
   subject.addEventListener('input', markTopic);
+  var want = new URLSearchParams(location.search).get('subject');
+  if (want === 'password') { subject.value = 'Portfolio password request'; markTopic(); }
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -315,5 +318,6 @@
     Doxie.run(['selena', 'bootsy', 'ruby', 'dakiti'], ['Yeehaw!', 'Git a long little doggy!']);
   });
 </script>
+<script data-goatcounter="https://biesboerdesigns.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

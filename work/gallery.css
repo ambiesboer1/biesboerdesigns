@@ -469,3 +469,26 @@ a.g-media:focus-visible{outline:3px solid var(--accent); outline-offset:4px;}
 .g-page .cs-body .ibm-outcomes .eng-stats b{font-size:clamp(2rem, 4.4vw, 4rem); line-height:1.02; letter-spacing:-0.02em; margin-bottom:clamp(6px, .8vw, 12px);}
 .g-page .cs-body .ibm-outcomes .eng-stats li{font-size:clamp(.82rem, 1.05vw, 1rem);}
 .g-page .cs-body .ibm-outcomes .eng-stats-title{font-size:clamp(1.05rem, 1.6vw, 1.4rem);}
+
+/* Metrics in the at-a-glance Outcome stand out */
+.cs-glance dd strong{color:var(--accent); font-weight:800;}
+
+/* Pause/Play over looping thumbnail clips (the button sits beside the card link, positioned over its media) */
+.loop-wrap{position:relative; min-width:0;}
+.loop-wrap > a{height:100%;}
+.loop-btn{position:absolute; z-index:4; top:clamp(18px, 2vw, 28px); right:clamp(18px, 2vw, 28px); padding:8px 14px; border:none; border-radius:999px;
+  background:rgba(29,27,43,.78); color:#fff; font:600 .8rem 'Manrope', sans-serif; letter-spacing:.02em; cursor:pointer; backdrop-filter:blur(4px);}
+.loop-btn:hover{background:rgba(29,27,43,.92);}
+.loop-btn:focus-visible{outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 6px #5b3fc4;}
+@media (max-width:900px){ .gw .loop-wrap{grid-column:1 / -1 !important;} }
+
+/* Laptop thumbnails: on hover a soft glint glides across, angled to match the glare on the laptop screens (~43°) */
+.gw-stage{position:relative;}
+.gw-stage::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:1; border-radius:inherit;
+  background:linear-gradient(43deg, rgba(255,255,255,0) 39%, rgba(255,255,255,.4) 47.5%, rgba(255,255,255,.16) 52%, rgba(255,255,255,0) 59%);
+  background-size:260% 100%; background-position:130% 0; background-repeat:no-repeat; opacity:0;
+}
+.gw-card:hover .gw-stage::after{animation:gw-glint-hover 1.4s cubic-bezier(.4,.1,.2,1) 1;}
+@keyframes gw-glint-hover{0%{background-position:130% 0; opacity:0} 15%{opacity:1} 85%{opacity:1} 100%{background-position:-30% 0; opacity:0}}
+@media (prefers-reduced-motion: reduce){ .gw-stage::after{display:none;} }

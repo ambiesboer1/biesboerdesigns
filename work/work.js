@@ -102,7 +102,7 @@
       box.innerHTML =
         '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>' +
         '<p class="cs-gate-title">Password protected</p>' +
-        '<p class="cs-gate-note">Enter the password to access.</p>' +
+        '<p class="cs-gate-note">Enter the password to access. Don’t have it? <a href="../contact.html?subject=password">Request the password</a>.</p>' +
         '<div class="cs-gate-row">' +
           '<label class="sr-only" for="' + id + '">Password</label>' +
           '<input id="' + id + '" type="password" autocomplete="off" placeholder="Password" aria-describedby="' + id + '-error">' +

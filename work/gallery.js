@@ -16,27 +16,52 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (e) { io.observe(e); });
   }
-  // Thumbnail clips (Diversa): play once (under 5 seconds) when they scroll into view, then rest on the
-  // last frame. Hovering or focusing the card plays it again. Nothing auto-plays for reduced-motion users.
+  // Thumbnail clips (Diversa): loop while on screen, with a Pause/Play button over the video.
+  // The choice is remembered across pages. Reduced-motion users start paused.
   var vids = document.querySelectorAll('video.loop-thumb');
   if (!vids.length) return;
+  var KEY = 'loop-thumbs-paused', stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  var paused = stored === null ? reduce : stored === '1';
+  var buttons = [];
+  function apply() {
+    vids.forEach(function (v) {
+      if (paused) v.pause();
+      else if (v.dataset.visible === '1') { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+    buttons.forEach(function (b) {
+      b.textContent = paused ? '\u25B6 Play' : '\u275A\u275A Pause';
+      b.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    });
+  }
   vids.forEach(function (v) {
-    v.loop = false;
-    var card = v.closest('a') || v;
-    function play() { if (reduce) return; try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    card.addEventListener('mouseenter', play);
-    card.addEventListener('focus', play);
-    if (!reduce && 'IntersectionObserver' in window) {
-      var seen = false;
-      var vo = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting && !seen) { seen = true; play(); }
-          if (!e.isIntersecting) v.pause();
-        });
-      }, { threshold: 0.4 });
-      vo.observe(v);
+    v.loop = true;
+    var card = v.closest('a');
+    if (card && card.parentNode) {
+      // the button can't live inside the link, so wrap the link and overlay the button
+      var wrap = document.createElement('div');
+      wrap.className = 'loop-wrap';
+      if (card.getAttribute('style')) { wrap.setAttribute('style', card.getAttribute('style')); card.removeAttribute('style'); }
+      card.parentNode.insertBefore(wrap, card); wrap.appendChild(card);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'loop-btn'; b.setAttribute('aria-label', 'Pause or play the looping Diversa clip');
+      b.addEventListener('click', function () {
+        paused = !paused;
+        try { localStorage.setItem(KEY, paused ? '1' : '0'); } catch (e) {}
+        apply();
+      });
+      wrap.appendChild(b); buttons.push(b);
     }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          v.dataset.visible = e.isIntersecting ? '1' : '0';
+          if (!e.isIntersecting) v.pause(); else if (!paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        });
+      }, { threshold: 0.2 }).observe(v);
+    } else { v.dataset.visible = '1'; }
   });
+  apply();
 })();
 
 /* Party hedgehog: on click it hops and a shower of stars falls through the events card */
