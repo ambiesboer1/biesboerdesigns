@@ -495,3 +495,10 @@ a.g-media:focus-visible{outline:3px solid var(--accent); outline-offset:4px;}
 
 /* Taller top navigation on desktop (about 90px, like somnio.com) */
 @media (min-width:901px){ .header-inner{padding-top:24px; padding-bottom:24px;} }
+
+/* Program timeline: one text size for every milestone (single lines and bulleted ones alike),
+   and a subtitle smaller than the title. Overrides the gallery's larger body-text size. */
+.g-page .cs-section .program-timeline p.tl-title{font-size:1.05rem;}
+.g-page .cs-section .program-timeline p.tl-sub{font-size:0.92rem;}
+.g-page .cs-section .program-timeline .tl-list li,
+.g-page .cs-section .program-timeline .tl-text{font-size:0.92rem; line-height:1.45;}
