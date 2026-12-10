@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Résumé — Allison Biesboer</title>
-<meta name="description" content="View or download the résumé of Allison Biesboer, a Content Design and AI Leader with 13+ years across payments, AI platforms, and design systems.">
+<meta name="description" content="Read or download the résumé of Allison Biesboer, a Content Design and AI Leader with 13+ years across payments, AI platforms, and design systems.">
 <link rel="canonical" href="https://biesboerdesigns.com/resume.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Allison Biesboer">
 <meta property="og:title" content="Résumé — Allison Biesboer">
-<meta property="og:description" content="View or download the résumé of Allison Biesboer, a Content Design and AI Leader with 13+ years across payments, AI platforms, and design systems.">
+<meta property="og:description" content="Read or download the résumé of Allison Biesboer, a Content Design and AI Leader with 13+ years across payments, AI platforms, and design systems.">
 <meta property="og:url" content="https://biesboerdesigns.com/resume.html">
 <meta property="og:image" content="https://biesboerdesigns.com/images/og/default.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,88 +23,620 @@
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#eef0f7;
-    --ink:#3d3a52;
-    --sub:#5f5b75;
-    --shadow-d: rgba(61,58,82,0.08);
-    --shadow-l: rgba(255,255,255,0.45);
+    --bg:#eef0f7; --card:#eef0f7; --ink:#3d3a52; --sub:#5f5b75;
+    --peach:#ffc9a8; --mint:#aef1d6; --lav:#c9bbf5; --sky:#aedcf9; --pink:#f6c6e0;
+    --accent:#435dd5;
+    --shadow-d: rgba(61,58,82,0.08); --shadow-l: rgba(255,255,255,0.45);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html,body{height:100%;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Manrope', sans-serif;
-    display:flex;
-    flex-direction:column;
-    min-height:100vh;
-  }
-  header{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:18px 32px;
-    box-shadow: 0 4px 14px var(--shadow-d);
-    position:sticky; top:0; z-index:50; background:var(--bg);
-  }
-  .back-link{
-    display:flex; align-items:center; gap:8px;
-    color:var(--ink); text-decoration:none; font-weight:600; font-size:0.95rem;
-  }
-  .back-link:hover{color:#435dd5;}
-  .logo{font-family:'Raleway', sans-serif; font-weight:700; font-size:1.1rem; color:var(--ink);}
-  .download-btn{
-    font-family:'Manrope', sans-serif; font-weight:600; font-size:0.9rem;
-    padding:12px 22px; border-radius:12px; text-decoration:none; display:inline-block;
-    background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff;
-    box-shadow:4px 4px 10px var(--shadow-d), -2px -2px 7px var(--shadow-l);
-    transition:transform .15s;
-  }
-  .download-btn:hover{transform:translateY(-2px);}
-  main{
-    flex:1;
-    display:flex;
-    justify-content:center;
-    padding:28px 32px 40px;
-  }
-  .pdf-frame{
-    width:100%;
-    max-width:900px;
-    border-radius:18px;
-    overflow:hidden;
-    box-shadow: 8px 8px 20px var(--shadow-d), -8px -8px 20px var(--shadow-l);
-    background:#fff;
-  }
-  .pdf-frame embed{
-    width:100%;
-    height:100%;
-    display:block;
-    border:none;
+  html{scroll-behavior:smooth;}
+  html, body{overflow-x:clip; width:100%;}
+  body{background:var(--bg); color:var(--ink); font-family:'Manrope', sans-serif; line-height:1.6;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+  img{max-width:100%;}
+  a{color:inherit;}
+  .clay{background:var(--card); border-radius:18px; box-shadow:6px 6px 16px var(--shadow-d), -6px -6px 16px var(--shadow-l);}
+  main{padding-top:20px;}
+  section{padding:48px 0;}
+  .kicker{display:inline-block; background:var(--mint); padding:6px 16px; border-radius:10px; font-size:0.78rem; font-weight:700; color:var(--ink); margin-bottom:18px;}
+  h2.sec-title{font-family:'Raleway',sans-serif; font-weight:700; font-size:clamp(1.4rem,2.5vw,1.8rem); line-height:1.3; margin-bottom:22px;}
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{font-family:'Manrope', sans-serif; font-weight:600; font-size:0.95rem; padding:15px 28px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition:transform .15s, box-shadow .15s; border:none; cursor:pointer;}
+  .btn-fill{background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff; box-shadow:4px 4px 10px var(--shadow-d), -2px -2px 7px var(--shadow-l);}
+  .btn-ghost{background:var(--bg); color:var(--ink); box-shadow:4px 4px 10px var(--shadow-d), -4px -4px 10px var(--shadow-l);}
+  .btn:hover{transform:translateY(-3px);}
+  .btn svg{width:18px; height:18px;}
+
+  /* Hero */
+  .r-title{color:var(--accent); font-family:'Raleway',sans-serif; font-weight:700; font-size:clamp(1.1rem,1.6vw,1.3rem); margin:-8px 0 14px;}
+  .r-meta{display:flex; flex-wrap:wrap; gap:8px 22px; list-style:none; margin:22px 0 28px; font-size:0.92rem; font-weight:600; color:var(--sub);}
+  .r-meta a{text-decoration:none; color:var(--sub); display:inline-flex; align-items:center; gap:8px;}
+  .r-meta a:hover{color:var(--accent);}
+  .r-meta li{display:flex; align-items:center; gap:8px;}
+  .r-meta svg{width:16px; height:16px; flex-shrink:0;}
+
+  /* At a glance */
+  .glance{display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(24px,4vw,56px); padding:clamp(28px,3.5vw,48px); align-items:center;}
+  .glance-copy .pull{font-family:'Raleway',sans-serif; font-weight:700; font-size:clamp(1.3rem,2.2vw,1.7rem); line-height:1.3; margin-bottom:16px;}
+  .glance-copy p{color:var(--sub); font-size:1.05rem;}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:16px; list-style:none;}
+  .stats li{border-radius:16px; padding:20px 20px 18px; box-shadow:4px 4px 12px var(--shadow-d), -4px -4px 12px var(--shadow-l);}
+  .stats li:nth-child(1){background:var(--lav);} .stats li:nth-child(2){background:var(--mint);}
+  .stats li:nth-child(3){background:var(--sky);} .stats li:nth-child(4){background:var(--peach);}
+  .stats b{display:block; font-family:'Raleway',sans-serif; font-weight:800; font-size:clamp(1.8rem,3vw,2.4rem); line-height:1.05; margin-bottom:6px;}
+  .stats span{font-size:0.9rem; font-weight:600; line-height:1.4; display:block;}
+
+  /* Experience timeline */
+  .timeline{list-style:none; position:relative;}
+  .job{display:grid; grid-template-columns:200px minmax(0,1fr); gap:clamp(20px,3vw,44px); padding:clamp(26px,3vw,40px); margin-bottom:24px;}
+  .job-org{display:flex; flex-direction:column; gap:4px;}
+  .logo-tile{display:block; padding-top:4px;}
+  .logo-tile img{height:36px; width:auto; max-width:140px; display:block;}
+  .job-head{margin-bottom:22px; padding-bottom:20px; border-bottom:1px solid rgba(61,58,82,0.1);}
+  .job-head h3{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.5rem; line-height:1.2;}
+  .job-head p{color:var(--sub); font-size:0.9rem; font-weight:600; margin-top:2px;}
+  .role + .role{margin-top:28px; padding-top:28px; border-top:1px solid rgba(61,58,82,0.1);}
+  .role h4{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.15rem; line-height:1.35;}
+  .role h4.multi span{display:block;}
+  .role h4.multi span + span{margin-top:2px;}
+  .role .team{color:var(--sub); font-weight:600; font-size:0.92rem;}
+  .dates{display:inline-block; margin:8px 0 14px; padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.6); font-size:0.8rem; font-weight:700; color:var(--sub);}
+  .r-bullets{list-style:none; display:grid; gap:8px;}
+  .r-bullets li{position:relative; padding-left:22px; color:var(--sub);}
+  .r-bullets li::before{content:""; position:absolute; left:2px; top:0.62em; width:8px; height:8px; border-radius:50%; background:var(--lav);}
+  .r-bullets b{color:var(--ink); font-weight:700;}
+  .earlier-title{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.15rem; margin:40px 0 18px;}
+  .earlier{list-style:none; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px;}
+  .e-card{padding:24px; display:flex; flex-direction:column;}
+  .e-logo{height:26px; width:auto; max-width:120px; object-fit:contain; object-position:left; margin-bottom:16px; filter:grayscale(1); opacity:.7;}
+  .e-card h4{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.02rem; line-height:1.35;}
+  .e-sub{color:var(--sub); font-size:0.88rem; font-weight:600;}
+  .e-role{margin-top:12px; font-size:0.95rem; line-height:1.45;}
+  .e-role span{display:block; color:var(--sub); font-size:0.82rem; font-weight:700; margin-top:2px;}
+  .e-note{margin-top:12px; font-size:0.88rem; line-height:1.45; color:var(--sub); padding-left:12px; border-left:3px solid var(--lav);}
+  .e-loc{margin-top:auto; padding-top:14px; color:var(--sub); font-size:0.82rem;}
+
+  /* Skills & tools */
+  .skills{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px;}
+  .skills > .clay{padding:30px;}
+  .skills h3{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.15rem; margin-bottom:14px;}
+  .chip-list{display:flex; flex-wrap:wrap; gap:10px; list-style:none;}
+  .chip-list li{padding:7px 14px; border-radius:999px; font-size:0.88rem; font-weight:600; background:#fff; box-shadow:3px 3px 8px var(--shadow-d);}
+  .chip-list.tint li:nth-child(4n+1){background:var(--lav);} .chip-list.tint li:nth-child(4n+2){background:var(--sky);}
+  .chip-list.tint li:nth-child(4n+3){background:var(--mint);} .chip-list.tint li:nth-child(4n+4){background:var(--peach);}
+  .sub-h{font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:var(--sub); margin:22px 0 10px;}
+  .sub-h:first-of-type{margin-top:0;}
+  .langs{display:grid; gap:18px;}
+  .lang{display:grid; grid-template-columns:90px minmax(0,1fr) auto; gap:14px; align-items:center; font-weight:600;}
+  .lang small{color:var(--sub); font-size:0.82rem; font-weight:600;}
+  .bar{height:12px; border-radius:999px; background:var(--bg); box-shadow:inset 2px 2px 5px var(--shadow-d), inset -2px -2px 5px var(--shadow-l); overflow:hidden;}
+  .bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, #8558e3, #435dd5);}
+
+  /* Education & awards */
+  .two{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px;}
+  .two > .clay{padding:30px;}
+  .two h3{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.15rem; margin-bottom:6px;}
+  .edu{list-style:none;}
+  .edu li{padding:16px 0; border-bottom:1px solid rgba(61,58,82,0.08); display:flex; gap:16px; align-items:center;}
+  .edu li:last-child{border-bottom:none;}
+  .edu img{height:34px; width:54px; object-fit:contain; flex-shrink:0;}
+  .edu b{display:block; font-family:'Raleway',sans-serif; font-size:1.02rem; line-height:1.35;}
+  .edu span{color:var(--sub); font-size:0.9rem; font-weight:600;}
+  .awards{list-style:none;}
+  .awards li{padding:10px 0 10px 30px; border-bottom:1px solid rgba(61,58,82,0.08); position:relative; font-weight:600; font-size:0.95rem;}
+  .awards li:last-child{border-bottom:none;}
+  .awards li::before{content:"★"; position:absolute; left:2px; top:9px; color:#8558e3; font-size:0.95rem;}
+
+  /* Projects */
+  .projects{list-style:none; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px;}
+  .p-also{margin-top:28px;}
+  .p-card{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:18px 22px; height:100%; text-decoration:none; font-weight:600; transition:transform .15s, box-shadow .15s;}
+  a.p-card:hover{transform:translateY(-3px); box-shadow:8px 8px 20px rgba(61,58,82,0.12), -6px -6px 16px var(--shadow-l);}
+  .p-go{width:56px; height:32px; border-radius:999px; font-size:1.05rem; box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 2px 2px 6px var(--shadow-d); background:var(--mint); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:transform .15s;}
+  a.p-card:hover .p-go{transform:translateX(3px);}
+  .p-card.is-plain{color:var(--sub); box-shadow:inset 3px 3px 7px var(--shadow-d), inset -3px -3px 7px var(--shadow-l);}
+  .p-note{color:var(--sub); font-size:0.9rem; margin:-10px 0 20px;}
+
+  /* Beyond the job */
+  .three{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px;}
+  .three > .clay{padding:30px;}
+  .three h3{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.15rem; margin-bottom:14px;}
+  .b-icon{width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; color:#3d3a52; box-shadow:4px 4px 10px var(--shadow-d), -3px -3px 8px var(--shadow-l), inset 0 1px 0 rgba(255,255,255,.5);}
+  .b-icon svg{width:24px; height:24px;}
+  .three > .clay:nth-child(1) .b-icon{background:var(--lav);}
+  .three > .clay:nth-child(2) .b-icon{background:var(--sky);}
+  .three > .clay:nth-child(3) .b-icon{background:var(--peach);}
+
+  /* Closing call to action */
+  .cta{padding:clamp(28px,4vw,52px); display:flex; justify-content:space-between; align-items:center; gap:28px; flex-wrap:wrap; background:linear-gradient(135deg, rgba(201,187,245,.55), rgba(174,220,249,.45));}
+  .cta h2{font-family:'Raleway',sans-serif; font-weight:700; font-size:clamp(1.4rem,2.5vw,1.9rem); line-height:1.25;}
+  .cta p{color:var(--sub); margin-top:6px;}
+
+  footer{text-align:center; padding:30px; color:var(--sub); font-size:0.85rem;}
+
+  /* Gentle reveal on scroll */
+  .rv{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);}
+  .rv.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){ .rv{opacity:1; transform:none; transition:none;} }
+
+  @media (max-width:1000px){
+    .glance{grid-template-columns:1fr;}
+    .job{grid-template-columns:1fr;}
+
+    .earlier{grid-template-columns:repeat(2, minmax(0,1fr));}
+    .three{grid-template-columns:1fr 1fr;}
+    .three > .clay:last-child{grid-column:1 / -1;}
   }
   @media (max-width:700px){
-    header{padding:16px 20px; flex-wrap:wrap; gap:12px;}
-    main{padding:20px 16px 32px;}
+    .skills, .two, .three, .earlier, .projects{grid-template-columns:1fr;}
+    .three > .clay:last-child{grid-column:auto;}
+    .skills > .clay, .two > .clay, .three > .clay{padding:24px 22px;}
+    .job{padding:24px 22px;}
+    .glance{padding:26px 22px;}
   }
-  /* Skip link: appears on keyboard focus */
-.skip-link{position:absolute; left:16px; top:-80px; z-index:1000; padding:12px 20px; border-radius:12px; background:#fff; color:#3d3a52; font-weight:700; text-decoration:none; box-shadow:0 4px 14px rgba(61,58,82,0.25);}
-.skip-link:focus{position:fixed; top:12px; outline:3px solid #5b3fc4; outline-offset:2px;}
-main:focus{outline:none;}
-.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+  @media (max-width:640px){
+    .hero-btns{flex-direction:column; align-items:stretch;}
+    .hero-btns .btn{justify-content:center;}
+    .stats{grid-template-columns:1fr 1fr; gap:12px;}
+    .stats li{padding:16px;}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 20px;}
+    section{padding:36px 0;}
+    .lang{grid-template-columns:72px minmax(0,1fr);}
+    .lang small{grid-column:2;margin-top:-10px;}
+  }
+  @media print{
+    header, .skip-link, .cs-toc, .hero-btns, .cta, footer{display:none !important;}
+    body{background:#fff;}
+    .rv{opacity:1 !important; transform:none !important;}
+    .clay{box-shadow:none; border:1px solid #ddd;}
+    section{padding:18px 0; break-inside:avoid-page;}
+  }
+  /* Core competencies ring. Each skill group belongs to one focus area (pillar) and shares its color.
+     Pillar colors were checked so neighboring arcs stay distinct, including for color-blind readers;
+     the lighter two need their visible text labels, which every group has. */
+  .comp-card{padding:36px 24px;}
+  .comp{
+    --comp-4:#6b7cdb; --comp-5:#4a5fd3;
+    --ring-l:#d9ddf5; --ring-r:#ccd1f2; --well-l:#dfe2f6; --well-r:#d3d7f3;
+    --p-content:#3a4fc6; --p-leadership:#a99cf0; --p-impact:var(--mint); --p-design:var(--sky);
+    position:relative; max-width:1000px; margin:0 auto; aspect-ratio:1000/860; container-type:inline-size;
+  }
+  .comp-stage{position:absolute; inset:0;}
+  .comp-ring{position:absolute; inset:0; width:100%; height:100%;}
+  .comp-tick{stroke:var(--comp-4); stroke-width:3; stroke-linecap:round; transition:stroke-width .15s;}
+  .comp ul{list-style:none;}
+  .comp-core{position:absolute; left:50%; top:49.6%; transform:translate(-50%, -50%); display:flex; flex-direction:column; align-items:center; gap:0.9cqw; --step:4.4cqw;}
+  /* each li stays in place as the hover target; its span is the visible pill, which can slide to the center */
+  .comp-core li{display:block; cursor:default;}
+  .comp-core li span{
+    display:block; color:#fff; font-weight:600; font-size:2.1cqw; line-height:1;
+    padding:0.7cqw 1.7cqw; border-radius:999px; background:var(--pc);
+    box-shadow:0 0.2cqw 0.7cqw rgba(44,42,90,0.1), inset 0 1px 0 rgba(255,255,255,0.3);
+    transition:opacity .25s, transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .comp-core li.on-light span{color:#2b2850;}
+  /* hovering a pill: it slides to the middle of the circle and grows a little; the others fade out */
+  .comp-core li:hover span{transform:translateY(calc(var(--k) * var(--step))) scale(1.15);}
+  /* mint is nearly as light as the card, so its dot gets a thin deeper-mint outline */
+  .comp-group[data-p="impact"] .comp-head::before{box-shadow:0 0 0 2px var(--card), inset 0 0 0 1.5px #5cc79f;}
+  .comp-intro{padding:4px 16px 0; margin-bottom:8px;}
+  .comp-title{font-family:'Raleway',sans-serif; font-weight:700; font-size:clamp(1.4rem,2.5vw,1.8rem); line-height:1.3; color:var(--ink); margin-bottom:10px;}
+  .comp-intro p{color:var(--sub); font-size:1.05rem; max-width:720px;}
+  .comp-wedge{stroke:var(--card); stroke-width:3; transition:opacity .2s;}
+  .comp-group{
+    position:absolute; left:var(--x); top:var(--y); transform:translate(var(--tx), var(--ty));
+    font-size:1.5cqw; line-height:1.4; font-weight:500; color:var(--sub); white-space:nowrap;
+    padding:0.4cqw 0.8cqw; border-radius:10px; transition:opacity .2s, color .2s;
+  }
+  .comp-head{font-family:'Raleway', sans-serif; font-weight:700; font-size:1.65cqw; line-height:1.3; color:var(--comp-5); margin-bottom:0.3cqw; position:relative;}
+  /* the dot hangs to the left so the heading text lines up with the skills below it */
+  .comp-head::before{content:""; position:absolute; left:-1.05em; top:0.34em; width:0.62em; height:0.62em; border-radius:50%; background:var(--pc); box-shadow:0 0 0 2px var(--card);}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+  .comp:has(.comp-group:hover) .comp-group:not(:hover){opacity:0.35;}
+  .comp-group:hover{color:var(--ink);}
+  .comp:has(.comp-group[data-i="0"]:hover) .comp-tick[data-i="0"]{stroke:var(--comp-5); stroke-width:6;}
+  .comp:has(.comp-group[data-i="0"]:hover) .comp-wedge:not([data-i="0"]){opacity:0.3;}
+  .comp:has(.comp-group[data-i="1"]:hover) .comp-tick[data-i="1"]{stroke:var(--comp-5); stroke-width:6;}
+  .comp:has(.comp-group[data-i="1"]:hover) .comp-wedge:not([data-i="1"]){opacity:0.3;}
+  .comp:has(.comp-group[data-i="2"]:hover) .comp-tick[data-i="2"]{stroke:var(--comp-5); stroke-width:6;}
+  .comp:has(.comp-group[data-i="2"]:hover) .comp-wedge:not([data-i="2"]){opacity:0.3;}
+  .comp:has(.comp-group[data-i="3"]:hover) .comp-tick[data-i="3"]{stroke:var(--comp-5); stroke-width:6;}
+  .comp:has(.comp-group[data-i="3"]:hover) .comp-wedge:not([data-i="3"]){opacity:0.3;}
+  .comp:has(.comp-group[data-i="4"]:hover) .comp-tick[data-i="4"]{stroke:var(--comp-5); stroke-width:6;}
+  .comp:has(.comp-group[data-i="4"]:hover) .comp-wedge:not([data-i="4"]){opacity:0.3;}
+  .comp:has(.comp-group[data-i="5"]:hover) .comp-tick[data-i="5"]{stroke:var(--comp-5); stroke-width:6;}
+  .comp:has(.comp-group[data-i="5"]:hover) .comp-wedge:not([data-i="5"]){opacity:0.3;}
+  .comp:has(.comp-group[data-i="6"]:hover) .comp-tick[data-i="6"]{stroke:var(--comp-5); stroke-width:6;}
+  .comp:has(.comp-group[data-i="6"]:hover) .comp-wedge:not([data-i="6"]){opacity:0.3;}
+  .comp:has(.comp-group[data-i="7"]:hover) .comp-tick[data-i="7"]{stroke:var(--comp-5); stroke-width:6;}
+  .comp:has(.comp-group[data-i="7"]:hover) .comp-wedge:not([data-i="7"]){opacity:0.3;}
+  .comp:has(.comp-group[data-p="content"]:hover) .comp-core li:not([data-p="content"]) span{opacity:0.35;}
+  .comp:has(.comp-core li[data-p="content"]:hover) .comp-group:not([data-p="content"]),
+  .comp:has(.comp-core li[data-p="content"]:hover) .comp-wedge:not([data-p="content"]){opacity:0.35;}
+  .comp:has(.comp-core li[data-p="content"]:hover) .comp-core li:not([data-p="content"]) span{opacity:0;}
+  .comp:has(.comp-group[data-p="leadership"]:hover) .comp-core li:not([data-p="leadership"]) span{opacity:0.35;}
+  .comp:has(.comp-core li[data-p="leadership"]:hover) .comp-group:not([data-p="leadership"]),
+  .comp:has(.comp-core li[data-p="leadership"]:hover) .comp-wedge:not([data-p="leadership"]){opacity:0.35;}
+  .comp:has(.comp-core li[data-p="leadership"]:hover) .comp-core li:not([data-p="leadership"]) span{opacity:0;}
+  .comp:has(.comp-group[data-p="impact"]:hover) .comp-core li:not([data-p="impact"]) span{opacity:0.35;}
+  .comp:has(.comp-core li[data-p="impact"]:hover) .comp-group:not([data-p="impact"]),
+  .comp:has(.comp-core li[data-p="impact"]:hover) .comp-wedge:not([data-p="impact"]){opacity:0.35;}
+  .comp:has(.comp-core li[data-p="impact"]:hover) .comp-core li:not([data-p="impact"]) span{opacity:0;}
+  .comp:has(.comp-group[data-p="design"]:hover) .comp-core li:not([data-p="design"]) span{opacity:0.35;}
+  .comp:has(.comp-core li[data-p="design"]:hover) .comp-group:not([data-p="design"]),
+  .comp:has(.comp-core li[data-p="design"]:hover) .comp-wedge:not([data-p="design"]){opacity:0.35;}
+  .comp:has(.comp-core li[data-p="design"]:hover) .comp-core li:not([data-p="design"]) span{opacity:0;}
+  /* gentle reveal when the chart scrolls into view (skipped for reduced motion) */
+  .comp.comp-anim .comp-stage{opacity:0; transform:scale(0.94) rotate(-10deg); transition:opacity .7s ease, transform 1s cubic-bezier(.2,.7,.2,1);}
+  .comp.comp-anim .comp-group{opacity:0; transition:opacity .6s ease var(--delay, 0s);}
+  .comp.comp-anim.is-in .comp-stage{opacity:1; transform:none;}
+  .comp.comp-anim.is-in .comp-group{opacity:1;}
+  @media (prefers-reduced-motion: reduce){ .comp-core li span{transition:opacity .2s;} }
+  @media print{ .comp.comp-anim .comp-stage, .comp.comp-anim .comp-group{opacity:1 !important; transform:none !important;} }
+
+
+@media (max-width:960px){
+    .comp-card{padding:28px 22px;}
+    .comp{aspect-ratio:auto; container-type:normal;}
+    .comp-stage{position:relative; width:min(100%, 320px); aspect-ratio:1; margin:0 auto 28px;}
+    .comp-core{top:50.8%; gap:6px; --step:29px;}
+    .comp-core li span{font-size:0.82rem; padding:5px 12px; box-shadow:0 2px 6px rgba(44,42,90,0.1), inset 0 1px 0 rgba(255,255,255,0.3);}
+    .comp-groups{display:grid; grid-template-columns:1fr 1fr; gap:22px 24px;}
+    .comp-group{position:static; transform:none; white-space:normal; font-size:0.88rem; padding:0;}
+    .comp-head{font-size:0.98rem; margin-bottom:4px;}
+    .comp:has(.comp-group:hover) .comp-group:not(:hover){opacity:1;}
+    .comp-intro{padding:0; margin-bottom:24px;}
+  }
+  @media (max-width:480px){
+    .comp-groups{grid-template-columns:1fr;}
+  }
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
 </style>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header>
-  <a href="index.html" class="back-link">&larr; <span class="logo">Allison Biesboer</span></a>
-  <a href="images/abiesboer_resume-2027-cdd.pdf" download class="download-btn">Download PDF</a>
+  <div class="header-inner">
+    <a class="logo" href="index.html"><img class="logo-badge" src="images/favicon.svg" alt=""> Allison Biesboer</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+    <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+    <nav>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="speaking.html">Speaking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
 <main id="main" tabindex="-1">
-  <h1 class="sr-only">Allison Biesboer’s résumé</h1>
-  <div class="pdf-frame" style="aspect-ratio:8.5/11;">
-    <embed src="images/abiesboer_resume-2027-cdd.pdf" type="application/pdf">
-  </div>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="cs-hero-split">
+        <div class="cs-hero-text">
+          <div class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="about.html">About</a><span aria-hidden="true">/</span><span class="cs-tag">Résumé</span></div>
+          <h1>Allison Biesboer</h1>
+          <p class="r-title">Content design director</p>
+          <p class="cs-lede">Set the vision. Design systems. Uplift people. Humans always come first.</p>
+          <ul class="r-meta">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Austin, TX</li>
+            <li><a href="https://www.linkedin.com/in/allisonbiesboer/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>linkedin.com/in/allisonbiesboer</a></li>
+            <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>biesboerdesigns.com</a></li>
+          </ul>
+          <div class="btn-row hero-btns">
+            <a href="images/abiesboer_resume-2027-cdd.pdf" target="_blank" rel="noopener" class="btn btn-fill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download PDF</a>
+            <a href="contact.html" class="btn btn-ghost">Get in touch</a>
+          </div>
+        </div>
+        <aside class="cs-toc" aria-label="On this page">
+          <p>On this page</p>
+          <nav aria-label="Sections">
+            <ol>
+              <li><a href="#glance">At a glance</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#competencies">Core competencies</a></li>
+              <li><a href="#skills">Skills &amp; tools</a></li>
+              <li><a href="#education">Education &amp; awards</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#beyond">Beyond the job</a></li>
+            </ol>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="glance" class="toc-target">
+    <div class="wrap">
+      <span class="kicker">At a glance</span>
+      <div class="clay glance rv">
+        <div class="glance-copy">
+          <h2 class="pull">A design leader with strategic vision and hands-on craft.</h2>
+          <p>Allison is a design leader with 13 years of enterprise experience across payments and AI platforms. She designs agentic AI systems, builds design systems, and has experience leading teams to success. She’s driven key programs in an organization of over 4K designers and over 100K UX-focused employees. She has a track record of measurable outcomes: 13X thought leadership program growth, millions saved in ROI. She’s been working on AI-infused products since 2017. She is a speaker, facilitator, and writer with strategic vision and hands-on craft.</p>
+        </div>
+        <ul class="stats" aria-label="Highlights">
+          <li><b>13 yrs</b><span>of enterprise experience across payments and AI</span></li>
+          <li><b>13X</b><span>thought leadership program growth</span></li>
+          <li><b>4K+</b><span>designers in the org where she led key programs</span></li>
+          <li><b>2017</b><span>first year working on AI-infused products</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="toc-target">
+    <div class="wrap">
+      <span class="kicker">Experience</span>
+      <h2 class="sec-title">Where I’ve worked</h2>
+      <ol class="timeline">
+        <li class="clay job rv">
+          <div class="job-org">
+            <div class="logo-tile"><img src="images/logos/visa.svg" alt=""></div>
+          </div>
+          <div>
+            <div class="job-head"><h3>Visa</h3><p>Austin, TX</p></div>
+            <div class="role">
+              <h4>Content Design &amp; AI Leader, Visa Agentic Toolchain</h4>
+              <p class="team">Design Enablement</p>
+              <span class="dates">Aug 2026 – present</span>
+              <ul class="r-bullets"><li>Lead content design and AI on the Design Enablement team, including the Design Engine capability</li><li>Architect content design directly into Visa’s agentic toolchain by building and testing <b>builder and evaluation agents</b></li><li>Embed design modernization and intelligence into the AI tools and workflows product teams use to build products</li><li>Drive team communications and marketing strategy to maximize adoption and outcomes</li></ul>
+            </div>
+            <div class="role">
+              <h4>Head of Product Content Design</h4>
+              <p class="team">Global Design</p>
+              <span class="dates">Sep 2023 – Jul 2026</span>
+              <ul class="r-bullets"><li>Hired and managed a team of 6 content designers spanning all of Visa’s product portfolios</li><li>Set the long-term vision for the content design program, tied to team OKRs and strategic direction</li><li>Led content strategy for the Visa Commercial Solutions Hub—A B2B2C payments platform serving issuers and corporate users combining <b>9+ products</b> and <b>15+ services</b>, including its agentic AI system, information architecture, and internationalization</li></ul>
+            </div>
+            <div class="role">
+              <h4>Senior Content Design Manager</h4>
+              <p class="team">Visa Product Design System</p>
+              <span class="dates">Sep 2021 – Sep 2023</span>
+              <ul class="r-bullets"><li>Founded the Content Design program at Visa, scaling standards from non-existent to org-wide adoption</li><li>Built a content design system from scratch, which achieves <b>30% greater design efficiency</b> and <b>40% developer efficiency</b></li><li>Built an AI upskilling framework and a content standards chat agent</li><li>Created the org’s first set of Design Principles</li></ul>
+            </div>
+          </div>
+        </li>
+        <li class="clay job rv">
+          <div class="job-org">
+            <div class="logo-tile"><img src="images/logos/ibm.svg" alt=""></div>
+          </div>
+          <div>
+            <div class="job-head"><h3>IBM</h3><p>Austin, TX</p></div>
+            <div class="role">
+              <h4>Lead Content Designer and Strategist</h4>
+              <p class="team">Design Program Office</p>
+              <span class="dates">Oct 2018 – Sep 2021</span>
+              <ul class="r-bullets"><li>Led content design for The Universal Experiences service design framework</li><li>Director of Experience Matters live series</li><li>Ran the monthly design newsletter to <b>200K IBMers</b></li><li>Co-authored the Design Career Playbook</li><li>Led content design on internal and external web sites with Carbon Design System team</li><li>Served as Editor in Chief of IBM Design Medium channel</li><li>Co-chaired the Content Design Guild</li><li>Served as speechwriter for GM Phil Gilbert</li></ul>
+            </div>
+            <div class="role">
+              <h4 class="multi"><span>Content Marketing Manager</span><span>Content Strategist</span><span>Worldwide Content Manager</span><span>Multimedia Development Strategist</span></h4>
+              <span class="dates">Jul 2014 – Oct 2018</span>
+              <ul class="r-bullets"><li>Managed and set strategy for marketing campaigns as content manager</li><li>Served as Curriculum Lead for Think 2018, owning the sessions for <b>3K</b> of its <b>30K attendees</b></li><li>Managed <b>$60K–$100K</b> project budgets, including analyst research with Forrester and Gartner</li><li>Authored and designed assets for AI-infused products in IBM Analytics and Social Solutions: case studies, white papers, animations, videos, event activations, demos, solution briefs, infographics, and social graphics</li><li>Saved IBM <b>millions in agency fees</b></li><li>Managed 5 contract employees and 3 interns</li></ul>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <h3 class="earlier-title">Earlier roles</h3>
+      <ul class="earlier">
+<li class="clay e-card"><img class="e-logo" src="images/logos/ohio-state.svg" alt="" loading="lazy"><h4>Advanced Computing Center for the Arts &amp; Design (ACCAD)</h4><p class="e-sub">The Ohio State University</p><p class="e-role">Graduate Teaching Assistant/Lecturer<span>Aug 2013 – May 2014</span></p><p class="e-note">Sole instructor for two design courses; built ~75% of the Web Communications curriculum</p><p class="e-role">Graduate Research Assistant<span>Oct 2011 – Jun 2013</span></p><p class="e-loc">Columbus, OH</p></li>
+<li class="clay e-card"><img class="e-logo" src="images/logos/ohio-state.svg" alt="" loading="lazy"><h4>The Ohio State University</h4><p class="e-sub">Athletic Department</p><p class="e-role">Scoreboard Graphics Animator, Video Services<span>Aug 2011 – Aug 2013</span></p><p class="e-loc">Columbus, OH</p></li>
+<li class="clay e-card"><img class="e-logo" src="images/logos/northwestern.svg" alt="" loading="lazy"><h4>Northwestern University</h4><p class="e-sub">Feinberg School of Medicine</p><p class="e-role">Freelance Graphic Designer<span>Jul 2011 – Sep 2012</span></p><p class="e-note">Mole card design published in <i>JAMA Dermatology</i></p><p class="e-loc">Chicago, IL</p></li>
+<li class="clay e-card"><img class="e-logo" src="images/logos/planet-propaganda.svg" alt="" loading="lazy"><h4>Planet Propaganda</h4><p class="e-role">Intern<span>May 2011 – Jul 2011</span></p><p class="e-loc">Madison, WI</p></li>
+<li class="clay e-card"><img class="e-logo" src="images/logos/wisconsin.svg" alt="" loading="lazy"><h4>University of Wisconsin</h4><p class="e-sub">Division of Intercollegiate Athletics</p><p class="e-role">Graphic Designer and Photographer, Web Services<span>Oct 2007 – Jul 2011</span></p><p class="e-loc">Madison, WI</p></li>
+<li class="clay e-card"><img class="e-logo" src="images/logos/kate-spade.svg" alt="" loading="lazy"><h4>Kate Spade &amp; Company</h4><p class="e-role">Design Technologies Intern, Lucky Brand<span>Jun 2009 – Aug 2009</span></p><p class="e-loc">New York, NY</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="competencies" class="toc-target">
+    <div class="wrap">
+      <span class="kicker">Core competencies</span>
+      <div class="clay comp-card">
+        <div class="comp-intro">
+          <h2 class="comp-title">How my skills fit together</h2>
+          <p>Each core competency in the center connects to the skill groups that share its color.</p>
+        </div>
+        <figure class="comp">
+          <div class="comp-stage">
+          <svg class="comp-ring" viewBox="0 0 1000 860" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="comp-raise" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="6" dy="6" stdDeviation="13" flood-color="#3d3a52" flood-opacity="0.06"/>
+                <feDropShadow dx="-6" dy="-6" stdDeviation="13" flood-color="#ffffff" flood-opacity="0.55"/>
+              </filter>
+              <filter id="comp-soft" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+              <clipPath id="comp-well"><circle cx="500" cy="420" r="106"/></clipPath>
+              <clipPath id="comp-band"><path clip-rule="evenodd" d="M500 260 A160 160 0 1 1 499.9 260 Z M500 314 A106 106 0 1 0 500.1 314 Z"/></clipPath>
+            </defs>
+            <circle cx="500" cy="420" r="200" fill="var(--card)" stroke="var(--comp-5)" stroke-width="5" filter="url(#comp-raise)"/>
+            <path d="M500 240 A180 180 0 0 0 500 600 Z" fill="var(--ring-l)"/>
+            <path d="M500 240 A180 180 0 0 1 500 600 Z" fill="var(--ring-r)"/>
+            <path class="comp-wedge" data-i="0" data-p="content" d="M438.8 272.2 A160 160 0 0 1 561.2 272.2 L540.6 322.1 A106 106 0 0 0 459.4 322.1 Z" fill="var(--p-content)"/>
+            <path class="comp-wedge" data-i="1" data-p="content" d="M561.2 272.2 A160 160 0 0 1 647.8 358.8 L597.9 379.4 A106 106 0 0 0 540.6 322.1 Z" fill="var(--p-content)"/>
+            <path class="comp-wedge" data-i="2" data-p="leadership" d="M647.8 358.8 A160 160 0 0 1 647.8 481.2 L597.9 460.6 A106 106 0 0 0 597.9 379.4 Z" fill="var(--p-leadership)"/>
+            <path class="comp-wedge" data-i="3" data-p="leadership" d="M647.8 481.2 A160 160 0 0 1 561.2 567.8 L540.6 517.9 A106 106 0 0 0 597.9 460.6 Z" fill="var(--p-leadership)"/>
+            <path class="comp-wedge" data-i="4" data-p="impact" d="M561.2 567.8 A160 160 0 0 1 438.8 567.8 L459.4 517.9 A106 106 0 0 0 540.6 517.9 Z" fill="var(--p-impact)"/>
+            <path class="comp-wedge" data-i="5" data-p="design" d="M438.8 567.8 A160 160 0 0 1 352.2 481.2 L402.1 460.6 A106 106 0 0 0 459.4 517.9 Z" fill="var(--p-design)"/>
+            <path class="comp-wedge" data-i="6" data-p="design" d="M352.2 481.2 A160 160 0 0 1 352.2 358.8 L402.1 379.4 A106 106 0 0 0 402.1 460.6 Z" fill="var(--p-design)"/>
+            <path class="comp-wedge" data-i="7" data-p="design" d="M352.2 358.8 A160 160 0 0 1 438.8 272.2 L459.4 322.1 A106 106 0 0 0 402.1 379.4 Z" fill="var(--p-design)"/>
+            <g clip-path="url(#comp-band)">
+              <circle cx="507" cy="427" r="172" fill="none" stroke="#2c2a5a" stroke-opacity="0.09" stroke-width="26" filter="url(#comp-soft)"/>
+              <circle cx="494" cy="414" r="166" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="16" filter="url(#comp-soft)"/>
+              <circle cx="493" cy="413" r="96" fill="none" stroke="#2c2a5a" stroke-opacity="0.07" stroke-width="22" filter="url(#comp-soft)"/>
+            </g>
+            <path d="M500 314 A106 106 0 0 0 500 526 Z" fill="var(--well-l)"/>
+            <path d="M500 314 A106 106 0 0 1 500 526 Z" fill="var(--well-r)"/>
+            <g clip-path="url(#comp-well)">
+              <circle cx="507" cy="427" r="118" fill="none" stroke="#2c2a5a" stroke-opacity="0.11" stroke-width="22" filter="url(#comp-soft)"/>
+              <circle cx="494" cy="414" r="116" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="18" filter="url(#comp-soft)"/>
+            </g>
+            <!-- light edge where the wedges meet the center, matching the gap on their outer edge -->
+            <circle cx="500" cy="420" r="106" fill="none" stroke="var(--card)" stroke-width="3"/>
+            <line class="comp-tick" data-i="0" x1="500.0" y1="206.0" x2="500.0" y2="182.0"/>
+            <line class="comp-tick" data-i="1" x1="651.3" y1="268.7" x2="668.3" y2="251.7"/>
+            <line class="comp-tick" data-i="2" x1="714.0" y1="420.0" x2="738.0" y2="420.0"/>
+            <line class="comp-tick" data-i="3" x1="651.3" y1="571.3" x2="668.3" y2="588.3"/>
+            <line class="comp-tick" data-i="4" x1="500.0" y1="634.0" x2="500.0" y2="658.0"/>
+            <line class="comp-tick" data-i="5" x1="348.7" y1="571.3" x2="331.7" y2="588.3"/>
+            <line class="comp-tick" data-i="6" x1="286.0" y1="420.0" x2="262.0" y2="420.0"/>
+            <line class="comp-tick" data-i="7" x1="348.7" y1="268.7" x2="331.7" y2="251.7"/>
+          </svg>
+          <ul class="comp-core" aria-label="Core focus areas">
+            <li data-p="leadership" class="on-light" style="--pc:var(--p-leadership); --k:1.5;"><span>leadership</span></li>
+            <li data-p="design" class="on-light" style="--pc:var(--p-design); --k:0.5;"><span>design</span></li>
+            <li data-p="content" style="--pc:var(--p-content); --k:-0.5;"><span>content</span></li>
+            <li data-p="impact" class="on-light" style="--pc:var(--p-impact); --k:-1.5;"><span>impact</span></li>
+          </ul>
+          </div>
+          <ul class="comp-groups" aria-label="Skills">
+          <li class="comp-group" data-i="0" data-p="content" style="--pc:var(--p-content); --delay:0.15s; --x:50.0%; --y:19.8%; --tx:-50%; --ty:-100%;"><h3 class="comp-head">content design<span class="sr-only"> (content)</span></h3><ul><li>information architecture</li><li>taxonomy &amp; terminology</li><li>storytelling &amp; UX writing</li><li>content design systems</li><li>inclusive language</li></ul></li>
+          <li class="comp-group" data-i="1" data-p="content" style="--pc:var(--p-content); --delay:0.21s; --x:67.7%; --y:28.3%; --tx:0%; --ty:-80%;"><h3 class="comp-head">content strategy<span class="sr-only"> (content)</span></h3><ul><li>content operations</li><li>documentation</li><li>publication</li><li>planning</li><li>strategy</li></ul></li>
+          <li class="comp-group" data-i="2" data-p="leadership" style="--pc:var(--p-leadership); --delay:0.27s; --x:75.0%; --y:48.8%; --tx:0%; --ty:-50%;"><h3 class="comp-head">leadership<span class="sr-only"> (leadership)</span></h3><ul><li>people management</li><li>career development</li><li>servant leadership</li><li>public speaking</li><li>coaching</li></ul></li>
+          <li class="comp-group" data-i="3" data-p="leadership" style="--pc:var(--p-leadership); --delay:0.33s; --x:70.2%; --y:72.0%; --tx:0%; --ty:-20%;"><h3 class="comp-head">project management<span class="sr-only"> (leadership)</span></h3><ul><li>cross-functional alignment</li><li>stakeholder management</li><li>business strategy</li><li>communication</li><li>collaboration</li><li>planning</li><li>agile</li></ul></li>
+          <li class="comp-group" data-i="4" data-p="impact" style="--pc:var(--p-impact); --delay:0.39s; --x:50.0%; --y:77.9%; --tx:-50%; --ty:0%;"><h3 class="comp-head">business &amp; customer impact<span class="sr-only"> (impact)</span></h3><ul><li>business case development</li><li>empathy &amp; user centricity</li><li>workshop facilitation</li><li>measuring &amp; testing</li><li>critical thinking</li><li>service design</li><li>data analysis</li><li>OKRs</li></ul></li>
+          <li class="comp-group" data-i="5" data-p="design" style="--pc:var(--p-design); --delay:0.45s; --x:32.3%; --y:69.4%; --tx:-100%; --ty:-20%;"><h3 class="comp-head">AI design<span class="sr-only"> (design)</span></h3><ul><li>AI ethics</li><li>AI strategy</li><li>AI governance</li><li>AI prototyping</li><li>agentic systems</li><li>prompt engineering</li><li>conversational design</li><li>chat interfaces</li><li>generative AI</li></ul></li>
+          <li class="comp-group" data-i="6" data-p="design" style="--pc:var(--p-design); --delay:0.51s; --x:25.0%; --y:48.8%; --tx:-100%; --ty:-50%;"><h3 class="comp-head">visual design<span class="sr-only"> (design)</span></h3><ul><li>branding</li><li>identity</li><li>illustration</li><li>typography</li><li>presentations</li></ul></li>
+          <li class="comp-group" data-i="7" data-p="design" style="--pc:var(--p-design); --delay:0.57s; --x:32.3%; --y:28.3%; --tx:-100%; --ty:-80%;"><h3 class="comp-head">design<span class="sr-only"> (design)</span></h3><ul><li>design systems</li><li>organization strategy</li><li>UX &amp; product design</li><li>problem solving</li><li>inclusive design</li><li>design thinking</li><li>accessibility</li><li>prototyping</li><li>research</li><li>critique</li></ul></li>
+          </ul>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="toc-target">
+    <div class="wrap">
+      <span class="kicker">Skills &amp; tools</span>
+      <div class="skills">
+        <div class="clay rv">
+          <h3>Toolkit</h3>
+          <p class="sub-h">Technical tools</p>
+          <ul class="chip-list"><li>Figma</li><li>Claude Code</li><li>Replit</li><li>Copilot</li><li>ChatGPT</li><li>Gemini</li><li>Perplexity</li><li>Adobe CC</li><li>Illustrator</li><li>After Effects</li><li>Photoshop</li><li>Premiere</li><li>Sketch</li><li>GitHub</li><li>Jira</li><li>Coda</li><li>Airtable</li><li>VS Code</li><li>Content management systems</li><li>Motion design &amp; 3D animation tools</li></ul>
+          <p class="sub-h">Frameworks</p>
+          <ul class="chip-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>XML</li><li>jQuery</li><li>Design systems supporting React, Angular, Flutter</li></ul>
+        </div>
+        <div class="clay rv">
+          <h3>Analog skills</h3>
+          <ul class="chip-list tint"><li>Painting</li><li>Illustration</li><li>Photography</li></ul>
+          <h3 style="margin-top:30px;">Languages</h3>
+          <div class="langs">
+            <div class="lang"><span id="l-en">English</span><div class="bar" role="meter" aria-labelledby="l-en" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="width:100%"></i></div><small>Native</small></div>
+            <div class="lang"><span id="l-es">Spanish</span><div class="bar" role="meter" aria-labelledby="l-es" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><i style="width:80%"></i></div><small>Professional working</small></div>
+            <div class="lang"><span id="l-nl">Dutch</span><div class="bar" role="meter" aria-labelledby="l-nl" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><i style="width:20%"></i></div><small>Elementary</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="toc-target">
+    <div class="wrap">
+      <span class="kicker">Education &amp; awards</span>
+      <div class="two">
+        <div class="clay rv">
+          <h3>Education</h3>
+          <ul class="edu">
+            <li><img src="images/logos/ohio-state.svg" alt=""><div><b>MFA, Digital Animation &amp; Interactive Media</b><span>The Ohio State University, Columbus</span></div></li>
+            <li><img src="images/logos/wisconsin.svg" alt=""><div><b>BFA, Graphic Design</b><span>University of Wisconsin, Madison</span></div></li>
+            <li><img src="images/logos/wisconsin.svg" alt=""><div><b>BA, Spanish (Honors Program)</b><span>University of Wisconsin, Madison</span></div></li>
+          </ul>
+        </div>
+        <div class="clay rv">
+          <h3>Awards &amp; certifications</h3>
+          <ul class="awards">
+            <li>MIT AI for Business Strategy certificate</li><li>eCornell Product Management certificate</li><li>PMP Training through Project Management Institute (PMI)</li><li>eCornell Project Leadership certificate</li><li>IBM Enterprise Design Thinking Co-creator</li><li>Special Equity Award</li><li>Buyer-Centric Award</li><li>Manager’s Choice Award (2)</li><li>IBMer Appreciation Program Award</li><li>10+ BlueTHX Awards</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="toc-target">
+    <div class="wrap">
+      <span class="kicker">Projects</span>
+      <h2 class="sec-title">Selected projects</h2>
+      <p class="p-note">Each one opens its case study.</p>
+      <ul class="projects"><li><a class="clay p-card" href="work/visa-commercial-solutions-hub.html"><span>Visa Commercial Solutions Hub</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/the-design-engine.html"><span>The Design Engine</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/visa-product-design-system.html"><span>Visa Product Design System</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/leading-design-programs.html"><span>Site engagement leadership</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/leading-design-programs.html"><span>IBM Experience Matters video series</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/racial-equity-in-design.html"><span>IBM Racial Equity in Design</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/universal-experiences.html"><span>IBM Universal Experiences</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/design-community-platform.html"><span>IBM Community Platform</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/design-career-playbook.html"><span>IBM Design Career Playbook</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/content-marketing.html"><span>Content marketing &amp; enterprise events (30K attendees)</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/film-photography.html"><span>Master’s thesis film and publication</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/builderbinder.html"><span>Freelance design for small business</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/brand.html"><span>Brand &amp; identity</span><span class="p-go" aria-hidden="true">→</span></a></li><li><a class="clay p-card" href="work/fun-projects.html"><span>Low Rider Tarot &amp; paintings</span><span class="p-go" aria-hidden="true">→</span></a></li></ul>
+    </div>
+  </section>
+
+  <section id="beyond" class="toc-target">
+    <div class="wrap">
+      <span class="kicker">Beyond the job</span>
+      <div class="three">
+        <div class="clay rv"><span class="b-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M15.6 14.2c2.4-.3 4.4 1.2 4.9 4.3"/></svg></span><h3>Organizations</h3><ul class="chip-list"><li>AIGA</li><li>Creative Mornings</li><li>IBM Content Design Guild (Committee)</li><li>Nonprofit consulting</li><li>Project Management Institute</li></ul></div>
+        <div class="clay rv"><span class="b-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><h3>Speaking</h3><ul class="chip-list"><li>Button</li><li>IBM Spark Design Festival</li><li>Design &amp; Content Conference</li></ul><p style="margin-top:18px;"><a href="speaking.html" style="color:var(--accent); font-weight:700; text-decoration:none;">See talks →</a></p></div>
+        <div class="clay rv"><span class="b-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8C19.5 15.9 12 20.5 12 20.5z"/></svg></span><h3>Interests</h3><ul class="chip-list"><li>Crafting, painting, illustration</li><li>Dachshunds</li><li>Film, video, animation</li><li>Mountain biking, hiking, yoga</li><li>Racial and social equity</li><li>Sustainable design</li><li>Technology, science, and ethics</li><li>Women’s leadership in STEAM</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="clay cta rv">
+        <div>
+          <h2>Want a copy to share?</h2>
+          <p>Grab the one-page PDF, or say hello.</p>
+        </div>
+        <div class="btn-row">
+          <a href="images/abiesboer_resume-2027-cdd.pdf" target="_blank" rel="noopener" class="btn btn-fill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download PDF</a>
+          <a href="contact.html" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
+<script>
+  // On narrow screens the skill groups stack below, so crop the drawing to the ring itself.
+  (function () {
+    var ring = document.querySelector('.comp-ring');
+    if (!ring || !window.matchMedia) return;
+    var narrow = window.matchMedia('(max-width: 960px)');
+    function fit() { ring.setAttribute('viewBox', narrow.matches ? '258 178 484 484' : '0 0 1000 860'); }
+    fit();
+    if (narrow.addEventListener) narrow.addEventListener('change', fit); else narrow.addListener(fit);
+
+    // Fade the chart in once it scrolls into view, unless the visitor prefers reduced motion.
+    var fig = document.querySelector('.comp');
+    if (!fig || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    fig.classList.add('comp-anim');
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      fig.classList.add('is-in');
+      seen.disconnect();
+      // drop the animation styles afterwards so hover fades stay quick
+      setTimeout(function () { fig.classList.remove('comp-anim', 'is-in'); }, 1600);
+    }, { threshold: 0.25 });
+    seen.observe(fig);
+    // failsafe: never leave the chart hidden if the observer doesn't fire
+    setTimeout(function () { if (!fig.classList.contains('is-in')) { seen.disconnect(); fig.classList.remove('comp-anim'); } }, 6000);
+  })();
+</script>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (e) { e.classList.add('in'); }); return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+    setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 4000);
+  })();
+</script>
+
+<footer>© 2026 Allison Biesboer</footer>
+
+<script src="site-nav.js"></script>
 <script src="doxie.js"></script>
 <script data-goatcounter="https://biesboerdesigns.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
