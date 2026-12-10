@@ -107,11 +107,28 @@
   .sub-h{font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:var(--sub); margin:22px 0 10px;}
   .sub-h:first-of-type{margin-top:0;}
   .langs{display:grid; gap:18px;}
-  .lang{display:grid; grid-template-columns:90px minmax(0,1fr) auto; gap:14px; align-items:center; font-weight:600;}
+  .lang{display:grid; grid-template-columns:90px minmax(0,1fr) 140px; gap:14px; align-items:center; font-weight:600;}
   .lang small{color:var(--sub); font-size:0.82rem; font-weight:600;}
   .bar{height:12px; border-radius:999px; background:var(--bg); box-shadow:inset 2px 2px 5px var(--shadow-d), inset -2px -2px 5px var(--shadow-l); overflow:hidden;}
   .bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, #8558e3, #435dd5);}
 
+  /* Certifications (logo tiles) */
+  .cert-card{padding:16px 40px;}
+  .cert-list{list-style:none; display:grid; grid-template-columns:1fr 1fr; column-gap:48px;}
+  .cert-list li{display:flex; align-items:center; gap:20px; padding:20px 0; border-bottom:1px solid rgba(61,58,82,0.08);}
+  .cert-list li:nth-last-child(-n+2){border-bottom:none;}
+  .cert-logo{flex-shrink:0; width:68px; height:68px; border-radius:16px; background:#fff; display:flex; align-items:center; justify-content:center; padding:11px; box-shadow:3px 3px 8px var(--shadow-d), -2px -2px 6px var(--shadow-l);}
+  .cert-logo img{width:100%; height:100%; object-fit:contain; display:block;}
+  .cert-text{min-width:0;}
+  .cert-name{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.05rem; line-height:1.35; margin-bottom:4px;}
+  .cert-issuer{color:var(--sub); font-weight:600; font-size:0.92rem;}
+  .cert-date{color:var(--sub); font-size:0.85rem;}
+  @media (max-width:700px){
+    .cert-card{padding:6px 22px;}
+    .cert-list{grid-template-columns:1fr;}
+    .cert-list li:nth-last-child(2){border-bottom:1px solid rgba(61,58,82,0.08);}
+    .cert-logo{width:60px; height:60px; padding:10px;}
+  }
   /* Education & awards */
   .two{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px;}
   .two > .clay{padding:30px;}
@@ -343,6 +360,7 @@
               <li><a href="#competencies">Core competencies</a></li>
               <li><a href="#skills">Skills &amp; tools</a></li>
               <li><a href="#education">Education &amp; awards</a></li>
+              <li><a href="#certifications">Certifications</a></li>
               <li><a href="#projects">Projects</a></li>
               <li><a href="#beyond">Beyond the job</a></li>
             </ol>
@@ -548,11 +566,81 @@
           </ul>
         </div>
         <div class="clay rv">
-          <h3>Awards &amp; certifications</h3>
+          <h3>Awards</h3>
           <ul class="awards">
-            <li>MIT AI for Business Strategy certificate</li><li>eCornell Product Management certificate</li><li>PMP Training through Project Management Institute (PMI)</li><li>eCornell Project Leadership certificate</li><li>IBM Enterprise Design Thinking Co-creator</li><li>Special Equity Award</li><li>Buyer-Centric Award</li><li>Manager’s Choice Award (2)</li><li>IBMer Appreciation Program Award</li><li>10+ BlueTHX Awards</li>
+            <li>Special Equity Award</li><li>Buyer-Centric Award</li><li>Manager’s Choice Award (2)</li><li>IBMer Appreciation Program Award</li><li>10+ BlueTHX Awards</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="toc-target">
+    <div class="wrap">
+      <span class="kicker">Certifications</span>
+      <div class="clay cert-card rv">
+        <ul class="cert-list">
+          <li>
+            <span class="cert-logo"><img src="images/logos/certs/mit.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+            <div class="cert-text"><h3 class="cert-name">Artificial Intelligence: Implications for Business Strategy</h3>
+            <div class="cert-issuer">MIT Sloan Executive Education</div>
+            <div class="cert-date">Issued May 2026</div></div>
+          </li>
+          <li>
+            <span class="cert-logo"><img src="images/logos/certs/oreilly.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+            <div class="cert-text"><h3 class="cert-name">GenAI Essentials for Everyone</h3>
+            <div class="cert-issuer">O’Reilly</div>
+            <div class="cert-date">Issued Jul 2025</div></div>
+          </li>
+          <li>
+            <span class="cert-logo"><img src="images/logos/certs/deeplearning-ai.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+            <div class="cert-text"><h3 class="cert-name">AI For Everyone</h3>
+            <div class="cert-issuer">DeepLearning.AI</div>
+            <div class="cert-date">Issued Jun 2025</div></div>
+          </li>
+          <li>
+            <span class="cert-logo"><img src="images/logos/certs/pmtraining.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+            <div class="cert-text"><h3 class="cert-name">PMP® Certification Training Course</h3>
+            <div class="cert-issuer">PMTraining</div>
+            <div class="cert-date">Issued Jan 2024</div></div>
+          </li>
+          <li>
+            <span class="cert-logo"><img src="images/logos/certs/cornell.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+            <div class="cert-text"><h3 class="cert-name">Product Management Certificate</h3>
+            <div class="cert-issuer">Cornell University</div>
+            <div class="cert-date">Issued Dec 2024</div></div>
+          </li>
+          <li>
+            <span class="cert-logo"><img src="images/logos/certs/cornell.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+            <div class="cert-text"><h3 class="cert-name">Project Leadership</h3>
+            <div class="cert-issuer">Cornell University</div>
+            <div class="cert-date">Issued Dec 2022</div></div>
+          </li>
+          <li>
+            <span class="cert-logo"><img src="images/logos/certs/ibm.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+            <div class="cert-text"><h3 class="cert-name">Management Perspective Seminar</h3>
+            <div class="cert-issuer">IBM</div>
+            <div class="cert-date">Issued Jun 2020</div></div>
+          </li>
+          <li>
+            <span class="cert-logo"><img src="images/logos/certs/ibm.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+            <div class="cert-text"><h3 class="cert-name">Enterprise Design Thinking Co-Creator</h3>
+            <div class="cert-issuer">IBM</div>
+            <div class="cert-date">Issued 2019</div></div>
+          </li>
+          <li>
+            <span class="cert-logo"><img src="images/logos/certs/ibm.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+            <div class="cert-text"><h3 class="cert-name">Enterprise Design Thinking - Team Essentials for AI</h3>
+            <div class="cert-issuer">IBM</div>
+            <div class="cert-date">Issued Jul 2019</div></div>
+          </li>
+          <li>
+            <span class="cert-logo"><img src="images/logos/certs/ibm.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+            <div class="cert-text"><h3 class="cert-name">Advancing Accessibility</h3>
+            <div class="cert-issuer">IBM</div>
+            <div class="cert-date">Issued Dec 2019</div></div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
