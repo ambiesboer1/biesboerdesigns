@@ -118,6 +118,8 @@
   .btn:focus-visible{outline:3px solid #5b3fc4; outline-offset:2px;}
   .updated{color:var(--sub); font-size:0.88rem; margin-top:26px;}
   .priv-section{padding:26px 0;}
+  /* Lines the heading up with the headings inside the cards above and below it */
+  .priv-h2.inset{padding-left:34px;}
   footer{text-align:center; padding:30px; color:var(--sub); font-size:0.85rem;}
   footer a{color:inherit;}
   @media (max-width:800px){
@@ -130,6 +132,7 @@
     .wrap{padding:0 20px;}
     .header-inner{padding:16px 20px;}
     .tldr, .jar-card, .nope, .optout{padding:24px 22px;}
+    .priv-h2.inset{padding-left:22px;}
   }
 </style>
 <link rel="stylesheet" href="site-nav.css">
@@ -200,7 +203,7 @@
 
   <section class="priv-section">
     <div class="wrap">
-      <h2 class="priv-h2">Every cookie in the jar</h2>
+      <h2 class="priv-h2 inset">Every cookie in the jar</h2>
       <div class="jar-grid">
         <div class="clay jar-card">
           <h3><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5A9 9 0 1 1 11.5 3a3.5 3.5 0 0 0 4 4 3.5 3.5 0 0 0 4 4 3 3 0 0 0 1.5 1.5z"/><path d="M8.5 9.5h.01"/><path d="M15.5 15.5h.01"/><path d="M9 15h.01"/><path d="M12 12h.01"/></svg></span> Google Analytics</h3>
