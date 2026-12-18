@@ -242,7 +242,7 @@
       var el = document.createElement('div');
       el.className = 'dx-run' + (reduce ? '' : ' dx-running');
       var line = say ? (Array.isArray(say) ? say[i] || '' : i ? '' : say) : isBirthday(k) ? 'It’s ' + d.name + '’s birthday! 🎉' : keys.length > 1 ? d.name + '!' : k === 'ruby' ? 'Ruby, the best girl ♥' : 'Hi, I’m ' + d.name + '!';
-      el.innerHTML = (line ? '<span class="dx-say">' + line + '</span>' : '') + draw(k, 88, { size: 1, dur: reduce ? 0 : (k === 'dakiti' ? 0.36 : 0.54) });
+      el.innerHTML = (line ? '<span class="dx-say">' + line + '</span>' : '') + draw(k, 88, { size: 1, dur: reduce ? 0 : (k === 'dakiti' ? 0.62 : 0.54) });
       document.body.appendChild(el);
       var w = el.offsetWidth;
       if (reduce) {
@@ -250,9 +250,9 @@
         el.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: 2600 }).onfinish = done;
         return;
       }
-      // Selena leads; the bigger dogs' longer legs mean they catch up a little.
+      // Speeds, fastest to slowest: Bootsy, Ruby, Selena, then Dakiti lumbering along at the back.
       var anim = el.animate([{ transform: 'translateX(' + (-w - 20) + 'px)' }, { transform: 'translateX(' + (innerWidth + 20) + 'px)' }],
-        { duration: { selena: 4800, bootsy: 4200, ruby: 4400, dakiti: 3600 }[k], delay: i * 350, easing: 'linear', fill: 'backwards' });
+        { duration: { bootsy: 3900, ruby: 4300, selena: 4700, dakiti: 5400 }[k], delay: i * 350, easing: 'linear', fill: 'backwards' });
       anim.onfinish = done;
     });
   }
