@@ -43,6 +43,7 @@ header{position:sticky; top:0; z-index:50; background:var(--bg); box-shadow:0 4p
 .logo{font-family:'Raleway', sans-serif; font-weight:700; font-size:1.25rem; color:var(--ink); display:flex; align-items:center; gap:18px; text-decoration:none;}
 .logo:hover{color:var(--ink);}
 .logo-badge{width:40px; height:40px; display:block; border-radius:22%; box-shadow:2px 2px 6px var(--shadow-d), -2px -2px 6px var(--shadow-l);}
+.logo-badge{transition:border-radius .6s cubic-bezier(.45,0,.2,1);} .logo:hover .logo-badge, .logo:focus-visible .logo-badge{border-radius:8% 42% 8% 42%;} @media (prefers-reduced-motion:reduce){ .logo-badge{transition:none;} }
 header nav ul{display:flex; gap:10px; list-style:none;}
 header nav a{
   color:var(--ink); text-decoration:none; font-weight:600; font-size:0.9rem;
