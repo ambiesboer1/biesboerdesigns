@@ -11,7 +11,7 @@
   --rose:#f6c6e0;
   --accent:#435dd5;
   --accent-2:#6340d9;
-  --shadow-d: rgba(61,58,82,0.08);
+  --shadow-d: rgba(61,58,82,0.05);
   --shadow-l: rgba(255,255,255,0.45);
 }
 *{margin:0;padding:0;box-sizing:border-box;}

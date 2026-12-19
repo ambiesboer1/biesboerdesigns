@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="70 150 1060 530" width="1000" height="500" role="img" aria-label="A cheerful robot holding a pencil next to a /content-design window writing content while it checks that the content is clear, readable, human, and on-brand">
 <defs>
-<pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.7" fill="#d3d7e6"/></pattern>
+<pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.7" fill="#cfd3e3"/></pattern>
 <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#d9effc" stop-opacity="0.9"/><stop offset="1" stop-color="#d9effc" stop-opacity="0"/></radialGradient>
 <radialGradient id="fadeG" cx="0.5" cy="0.5" r="0.6"><stop offset="0.55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
 <mask id="fade"><rect width="1200" height="800" fill="url(#fadeG)"/></mask>
 </defs>
-<rect width="1200" height="800" fill="#eef0f7"/>
+<rect width="1200" height="800" fill="#e8ebf4"/>
 <rect width="1200" height="800" fill="url(#dots)" mask="url(#fade)"/>
 <g transform="translate(-45 0)">
 <ellipse cx="560" cy="440" rx="330" ry="250" fill="url(#glow)"/>
