@@ -232,6 +232,7 @@
 @media (prefers-reduced-motion:reduce){ .value-meaning .in{animation:none;} }
 .facts li{display:inline-flex; align-items:center; gap:8px; padding:8px 14px 8px 12px; transition:background .25s, border-radius .4s cubic-bezier(.45,0,.2,1), transform .2s;}
 .facts li svg{flex:none; color:#6a48e0;}
+.ext-ico{width:1em; height:1em; flex:none; color:#6a48e0; vertical-align:-.12em; margin-left:.15em; background:none;}
 .facts li:hover{transform:translateY(-3px); border-radius:6px 18px 6px 18px;}
 .facts li:nth-child(5n+1):hover{background:var(--mint);} .facts li:nth-child(5n+2):hover{background:var(--lav);} .facts li:nth-child(5n+3):hover{background:var(--peach);} .facts li:nth-child(5n+4):hover{background:var(--sky);} .facts li:nth-child(5n+5):hover{background:#f6c6e0;}
 .facts li:hover svg{color:var(--ink);}
@@ -444,7 +445,7 @@
           <p class="philosophy-close">In the age of AI, context is the new content.</p>
           <div class="philosophy-article">
             <p>Want to learn about my stance on AI?</p>
-            <a class="btn btn-ghost" href="https://medium.com/user-experience-design-1/ai-isnt-to-blame-the-people-who-own-it-are-919b53be234f" target="_blank" rel="noopener">Read my article<span class="visually-hidden"> on Medium (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://medium.com/user-experience-design-1/ai-isnt-to-blame-the-people-who-own-it-are-919b53be234f" target="_blank" rel="noopener">Read my article<span class="visually-hidden"> on Medium (opens in a new tab)</span> <svg class="ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a>
           </div>
         </div>
       </div>
@@ -572,7 +573,7 @@
     {src:'images/about/wayback/old-headshot.webp', t:'Throwback headshot', c:'My headshot from my old website. I was 25 when this photo was taken.', alt:'Black-and-white headshot of Allison smiling, with long straight hair and a houndstooth blazer', bg:'#343434'},
     {src:'images/about/wayback/hummingbird-painting.webp', t:'Bird in space', c:'A hyperrealism oil painting of a hummingbird sipping from a flower among the stars.', alt:'Oil painting of a green hummingbird with outstretched wings drinking from a pink flower against a starry outer-space background', bg:'#0c0c14'},
     {src:'images/about/wayback/zoological-painting.webp', t:'Zoological', c:'A 5 foot abstract painting made from a series of abstractions, derived first from a clownfish and sea anemone.', alt:'Framed abstract painting hanging on a wall: blue and white rounded forms like anemone tentacles flowing across fiery red, orange, and yellow bands'},
-    {src:'images/about/wayback/accad-postcard.webp', t:'ACCAD open house postcard', c:'An invite for the annual open house at the Advanced Computing Center for the Arts and Design at The Ohio State University, 2012.', alt:'Hand-drawn 3D block letters spelling ACCAD, bursting with colorful pencil-shaded spikes'},
+    {src:'images/about/wayback/accad-postcard.webp', t:'ACCAD open house postcard', c:'An invite for the annual open house at the Advanced Computing Center for the Arts and Design at The Ohio State University, 2012.', alt:'Front and back of a postcard: the front has hand-drawn 3D block letters spelling ACCAD bursting with colorful marker-shaded spikes, and the back repeats the drawing smaller beside the open house details'},
     {src:'images/about/wayback/lucky-clips.webp', t:'Lucky Brand clips and extenders', c:'Part of the Illustrator libraries I built for Lucky Brand’s handbag and jewelry designers, so they could stop redrawing hardware by hand every season. 2009.', alt:'Technical drawings of handbag hardware, including dog clips, lobster claws, chains, and charms, labeled by type'},
     {src:'images/about/wayback/moonboots-font.webp', t:'Moonboots font', c:'A sci-fi typeface with high-flying extenders that I designed in 2008.', alt:'Specimen of the Moonboots font showing its angular letters, numbers, and symbols, beside an art deco frame holding a white AB monogram on black, with the name Allison Biesboer set in Moonboots below'},
     {src:'images/about/wayback/rock-the-foundation.webp', t:'Rock the Foundation', c:'The identity, flyer, and ticket for Woodland’s Backyard annual charity concert, 2013.', alt:'Rock-and-roll themed event flyer and tickets in blue, black, and cream with guitar graphics on a concrete background'},
@@ -625,9 +626,9 @@
       ov.innerHTML='<img src="'+o.src+'" alt="">'; frame.appendChild(ov); }
     var old=cap.querySelector('a'); if(old) old.remove();
     if(it.link){ var l=document.createElement('a'); l.href=it.link; l.target='_blank'; l.rel='noopener'; l.className='wb-link';
-      l.innerHTML=it.linkText+'<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span>'; cap.appendChild(l); }
+      l.innerHTML=it.linkText+'<span class="visually-hidden"> (opens in a new tab)</span> <svg class="ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>'; cap.appendChild(l); }
     count.textContent='Stop '+seen+' of '+ITEMS.length;
-    go.innerHTML=(seen===ITEMS.length?'Start the trip over':'Go back further')+' <span aria-hidden="true">↺</span>';
+    go.innerHTML=(seen===ITEMS.length?'Start over':'Next stop')+' <span aria-hidden="true">↺</span>';
   }
   go.addEventListener('click',function(){
     if(busy) return;
