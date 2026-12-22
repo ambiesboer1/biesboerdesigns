@@ -1,0 +1,241 @@
+@charset "utf-8";
+
+html {
+	margin: 0px;
+	padding: 0px;
+	height: 100%;
+	width: 100%;
+}
+	
+body {
+	margin: 0px;
+	padding: 0px;
+	font-family: 'Roboto', Arial, sans-serif;
+	font-weight: 300;
+	text-transform: lowercase;
+	color: #669;
+	font-size: 1.2em;
+	height: 100%;
+	width: 100%;
+	background-image: url(backgroundgrid.png);
+	background-repeat: repeat;
+	background-position: top;
+	background-color: #DFEAF5;
+}
+	
+a:link {
+	color: #2A5E55;
+	text-decoration: none;
+	font-family: 'Press Start 2P', Arial, sans-serif;
+	font-size: .6em;
+}
+	
+a:visited {
+	color: #336666;
+	text-decoration: none;
+}
+	
+a:hover, a:active {
+	color: #666633;
+	text-decoration: none;
+	border-bottom-width: 1px;
+	border-bottom-style: none;
+	border-bottom-color: #993300;
+}
+
+h1, h2, h3, h4, h5 {
+	text-align: center;
+	color: #669;
+	font-family: 'Press Start 2P';
+	text-transform: uppercase;
+	text-shadow: 1px 1px 1px #aaa;
+}
+	
+h1 {font-size: 3em;
+}
+
+li {list-style-type: square;
+
+}
+.extra5 {
+	background-image: url(pixelcloud.png);
+	background repeat: repeat;
+	width: 900px;
+	margin-right: auto;
+	margin-left: auto;
+	margin-top: 0px;
+	z-index: 0;
+	
+}
+
+.page-wrapper {
+	background-image: url(pixelcloud.png);
+	background-repeat: no-repeat;
+	width: 900px;
+	position: relative;
+	margin-right: auto;
+	margin-left: auto;
+	margin-top: 0px;
+	z-index: 1;
+	padding-bottom: 350px;
+	padding-top: 160px;
+}
+
+.summary {
+	background-image: url(bararrow.png);
+	background-repeat:no-repeat;
+	width: 700px;
+	position: relative;
+	margin-right: auto;
+	margin-left: auto;
+	margin-top: 0px;
+	padding-top: 20px;
+	padding-bottom: 500px;
+	padding-left: 50px;
+	padding-right: 50px;
+}
+
+.preamble {
+	background-image: url(preamble.png);
+	background-repeat:no-repeat;
+	width: 700px;
+	position: relative;
+	margin-right: auto;
+	margin-left: auto;
+	margin-top: 0px;
+	padding-top: 0px;
+	padding-bottom: 30px;
+	padding-left: 50px;
+	padding-right: 50px;
+}
+
+.explanation {
+	background-image: url(explanation.png);
+	background-repeat:no-repeat;
+	width: 700px;
+	position: relative;
+	margin-right: auto;
+	margin-left: auto;
+	margin-top: 0px;
+	padding-top: 0px;
+	padding-bottom: 30px;
+	padding-left: 50px;
+	padding-right: 50px;
+}
+
+.participation {
+	background-image: url(preamble2.png);
+	background-repeat:no-repeat;
+	width: 700px;
+	position: relative;
+	margin-right: auto;
+	margin-left: auto;
+	margin-top: 0px;
+	padding-top: 0px;
+	padding-bottom: 30px;
+	padding-left: 50px;
+	padding-right: 50px;
+}
+
+.benefits {
+	background-image: url(explanation.png);
+	background-repeat:no-repeat;
+	width: 700px;
+	position: relative;
+	margin-right: auto;
+	margin-left: auto;
+	margin-top: 0px;
+	padding-top: 0px;
+	padding-bottom: 30px;
+	padding-left: 50px;
+	padding-right: 50px;
+}
+
+.requirements {
+	background-image: url(preamble2.png);
+	background-repeat:no-repeat;
+	width: 700px;
+	position: relative;
+	margin-right: auto;
+	margin-left: auto;
+	margin-top: 0px;
+	padding-top: 0px;
+	padding-bottom: 30px;
+	padding-left: 50px;
+	padding-right: 50px;
+}
+
+footer {
+	background-image: url(footer.png);
+	background-repeat:no-repeat;
+	width: 700px;
+	position: relative;
+	margin-right: auto;
+	margin-left: auto;
+	margin-top: 0px;
+	padding-top: 0px;
+	padding-bottom: 30px;
+	padding-left: 50px;
+	padding-right: 50px;
+	text-align: center;
+	font-size: 1.5em;
+}
+
+.wrapper {
+	background-image: url();
+	background-repeat: no-repeat;
+	height: 100%;
+	width: 200px;
+	position: fixed;
+	top: 200px;
+	right: 100px;
+	font-size: .548em;
+	z-index: 1;
+}
+
+.extra1 {
+	background-image: url(treebackgroundrepeat.png);
+	background-repeat: repeat;
+	background-position: center;
+	height: 235px;
+	width: 100%;
+	position: fixed;
+	bottom: 0px;
+	z-index: 2;
+}
+
+.extra2 {
+	background-image: url(justtrees.png);
+	background-repeat: no-repeat;
+	background-position: center;
+	height: 235px;
+	width: 100%;
+	position: fixed;
+	bottom: 0px;
+	z-index: 2;
+}
+
+.extra3 {
+	background-image: url(sun.png);
+	background-repeat: no-repeat;
+	background-position: left;
+	height: 400px;
+	width: 400px;
+	position: fixed;
+	top: 0px;
+	z-index: 1;
+}
+
+.extra4 {
+	background-image: url(castle.png);
+	background-repeat: no-repeat;
+	background-position: left;
+	height: 700px;
+	width: 1000px;
+	position: fixed;
+	bottom: 114px;
+	right: -88px;
+	z-index: 0;
+}
+
+

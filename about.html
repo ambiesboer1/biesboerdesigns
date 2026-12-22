@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="images/favicon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#eef0f7;
@@ -253,23 +253,62 @@
 .wb-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
 
 .wb-idle{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#6a48e0; background:radial-gradient(circle at 50% 45%, #fff 0, #f3f0fd 45%, #e6e0fb 100%); overflow:hidden;}
-.wb-dial{position:relative; display:block; line-height:0;}
-.wb-below{position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:14px; white-space:nowrap; line-height:1.4;}
-.wb-ring{position:absolute; left:50%; top:50%; width:160px; height:160px; margin:-80px 0 0 -80px; border-radius:50%; border:2.5px solid; opacity:0; animation:wb-portal 3.6s ease-out infinite;}
-.wb-ring.r1{border-color:var(--lav);} .wb-ring.r2{border-color:var(--mint); animation-delay:1.2s;} .wb-ring.r3{border-color:var(--peach); animation-delay:2.4s;}
-@keyframes wb-portal{0%{opacity:.9; transform:scale(.5);} 100%{opacity:0; transform:scale(3.2);}}
-.wb-clock{position:relative; filter:drop-shadow(0 6px 10px rgba(106,72,224,.18)); animation:wb-wobble 2.4s ease-in-out infinite;}
-.wb-min{transform-origin:24px 24px; animation:wb-spin 1.2s linear infinite;}
-.wb-hr{transform-origin:24px 24px; animation:wb-spin 14.4s linear infinite;}
-@keyframes wb-spin{to{transform:rotate(-360deg);}}
-@keyframes wb-wobble{0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(4deg);}}
-.wb-year{position:relative; font-family:'Raleway',sans-serif; font-weight:800; font-size:2.3rem; letter-spacing:2px; color:var(--ink); background:#fff; padding:2px 18px; border-radius:6px 16px 6px 16px; box-shadow:0 4px 10px rgba(61,58,82,.08); font-variant-numeric:tabular-nums;}
-.wb-ready{position:relative; font-weight:700; font-size:1.05rem; letter-spacing:.5px;}
+/* Empty state: a time-machine dashboard in the site's soft purples. Destination spins through past dates,
+   present shows the visitor's real time, and last departed is their previous visit (or when they arrived). */
+.wb-frame{container-type:inline-size;}
+.tc{width:88%; padding:3.2cqi; border-radius:18px; background:linear-gradient(#cfc6ef,#b9addf); box-shadow:0 14px 26px rgba(61,58,82,.22), inset 0 2px 0 rgba(255,255,255,.6); display:grid; gap:2.4cqi;}
+.tc-row{display:grid; gap:.8cqi;}
+.tc-cells{display:flex; gap:1.6cqi; justify-content:center; background:linear-gradient(#3b3557,#2a253f); border-radius:8px; padding:1.4cqi 2cqi; box-shadow:inset 0 2px 6px rgba(0,0,0,.45);}
+.tc-cell{text-align:center;}
+.tc-cell small{display:block; font:700 clamp(6px,1.6cqi,9px) 'Manrope',sans-serif; letter-spacing:1px; color:#c9bbf5; margin-bottom:2px;}
+.tc-cell b{display:block; font-family:'Share Tech Mono',monospace; font-weight:400; font-size:clamp(13px,5.2cqi,30px); line-height:1.1; letter-spacing:.1em;}
+.tc-label{justify-self:center; padding:3px 1.2em; border-radius:3px; font:800 clamp(7px,1.8cqi,10px) 'Raleway',sans-serif; letter-spacing:2px; color:#fff; background:#6a48e0;}
+.tc .dest b{color:#ff9fd0; text-shadow:0 0 6px #ff6fb8,0 0 14px rgba(255,111,184,.6);}
+.tc .pres b{color:#9ff5d2; text-shadow:0 0 6px #4fe3a8,0 0 14px rgba(79,227,168,.5);}
+.tc .last b{color:#ffc9a8; text-shadow:0 0 6px #ff9a6b,0 0 14px rgba(255,154,107,.5);}
+.tc .dots i{display:inline-block; width:.22em; height:.22em; border-radius:50%; margin:0 .08em; background:currentColor; vertical-align:middle; animation:wb-blink 1s steps(2) infinite;}
+@keyframes wb-blink{50%{opacity:.15;}}
+/* Subtle portal rings ripple out from behind the dashboard */
+.wb-ring{position:absolute; left:50%; top:47%; width:30cqi; height:30cqi; margin:-15cqi 0 0 -15cqi; border-radius:50%; border:2px solid; opacity:0; animation:wb-portal 4.2s ease-out infinite;}
+.wb-ring.r1{border-color:var(--lav);} .wb-ring.r2{border-color:var(--mint); animation-delay:1.4s;} .wb-ring.r3{border-color:var(--peach); animation-delay:2.8s;}
+@keyframes wb-portal{0%{opacity:.6; transform:scale(.4);} 100%{opacity:0; transform:scale(4);}}
+.tc, .tc-joke{position:relative;}
+.tc-joke{margin:0; font-weight:700; font-style:italic; font-size:clamp(11px,2.4cqi,15px); color:#6a48e0;}
 .wb-cap{margin-top:26px; font-size:.95rem; color:var(--sub); line-height:1.5;}
+.wb-link{display:block; width:fit-content; margin-top:8px; font-weight:700; color:#5b3fc4; text-decoration:none;} .wb-link:hover{text-decoration:underline;}
 .wb-cap b{display:block; color:var(--ink); font-family:'Raleway',sans-serif; font-size:1.05rem; margin-bottom:2px;}
 .wb-cap[hidden], .wb-img[hidden], .wb-idle[hidden]{display:none;}
-@media (max-width:860px){ .wb-clock{width:76px; height:76px;} .wb-year{font-size:1.6rem;} .wb-below{margin-top:8px; gap:8px;} .wb-ready{font-size:.9rem;} .wayback{grid-template-columns:1fr; gap:30px; padding:30px 24px;} .wb-frame, .wb-screen::before{border-radius:14px 48px 14px 48px;} }
-@media (prefers-reduced-motion:reduce){ .wb-ring, .wb-clock, .wb-min, .wb-hr{animation:none;} .wb-ring{opacity:0;} }
+/* Bucky's propeller spins: a face-on propeller rotates inside a wrapper squashed to match the plane's 3/4 angle */
+.wb-overlay{position:absolute; aspect-ratio:1; transform:translate(-50%,-50%) scaleX(var(--sq,1)); pointer-events:none;}
+.wb-overlay img{display:block; width:100%; height:100%; animation:wb-prop .75s linear infinite;}
+@keyframes wb-prop{to{transform:rotate(-360deg);}}
+/* Bucky's sky: puffy clouds drift to the right behind the plane, so it looks like it's flying left */
+.wb-clouds{position:absolute; inset:0; overflow:hidden; pointer-events:none;}
+.wb-clouds span{position:absolute; left:-30%; display:block; opacity:.9; animation:wb-drift linear infinite;}
+.wb-clouds svg{display:block; width:100%; height:auto;}
+.wb-clouds .cl1{top:6%; width:24%; animation-duration:19s; animation-delay:-4s;}
+.wb-clouds .cl2{top:30%; width:15%; opacity:.75; animation-duration:26s; animation-delay:-17s;}
+.wb-clouds .cl3{top:64%; width:28%; animation-duration:16s; animation-delay:-11s;}
+.wb-clouds .cl4{top:82%; width:13%; opacity:.7; animation-duration:23s; animation-delay:-2s;}
+@keyframes wb-drift{from{left:-30%;} to{left:110%;}}
+/* Wind wisps streak past faster than the clouds, fading in and out */
+.wb-wind{position:absolute; inset:0; overflow:hidden; pointer-events:none;}
+.wb-wind span{position:absolute; left:-20%; display:block; opacity:0; animation:wb-wisp ease-in-out infinite;}
+.wb-wind svg{display:block; width:100%; height:auto; filter:drop-shadow(0 0 2px rgba(120,160,210,.35));}
+.wb-wind .w1{top:18%; width:16%; animation-duration:3.2s; animation-delay:-.4s;}
+.wb-wind .w2{top:40%; width:11%; animation-duration:2.6s; animation-delay:-1.9s;}
+.wb-wind .w3{top:76%; width:18%; animation-duration:3.6s; animation-delay:-2.7s;}
+.wb-wind .w4{top:58%; width:10%; animation-duration:2.9s; animation-delay:-1.1s;}
+.wb-wind .w5{top:88%; width:13%; animation-duration:3.3s; animation-delay:-.2s;}
+@keyframes wb-wisp{0%{left:-20%; opacity:0;} 15%{opacity:.4;} 75%{opacity:.4;} 100%{left:105%; opacity:0;}}
+.wb-wind svg{animation:wb-wiggle 1.4s ease-in-out infinite alternate;}
+.wb-wind .w2 svg, .wb-wind .w4 svg{animation-duration:1.1s; animation-direction:alternate-reverse;}
+@keyframes wb-wiggle{from{transform:translateY(-3px);} to{transform:translateY(3px);}}
+/* The scoreboard animation plays on the mockup's screen as a silent loop */
+.wb-video{position:absolute; object-fit:cover; pointer-events:none; background:#000;}
+@media (prefers-reduced-motion:reduce){ .wb-wind{display:none;} .wb-overlay img, .wb-clouds span{animation:none;} .wb-clouds .cl1{left:8%;} .wb-clouds .cl2{left:62%;} .wb-clouds .cl3{left:56%;} .wb-clouds .cl4{left:14%;} }
+@media (max-width:860px){ .wayback{grid-template-columns:1fr; gap:30px; padding:30px 24px;} .wb-frame, .wb-screen::before{border-radius:14px 48px 14px 48px;} }
+@media (prefers-reduced-motion:reduce){ .tc .dots i{animation:none;} .wb-ring{display:none;} }
 
 /* Two truths and a lie: three facts at a time, two true and one lie. Pick the lie, then ask for another round.
    Without JavaScript, the plain list of true facts shows instead. */
@@ -445,16 +484,6 @@
       </div>
       <div class="origin-more">
         <div class="clay">
-          <h2>What I live by</h2>
-          <p>Ten words that guide how I lead and how I work.</p>
-          <div class="values-wrap">
-          <ul class="chip-list values">
-            <li data-why="I stay with hard problems well past the point of comfort.">Grit</li><li data-why="I stand up for the work, for my team, and for myself, even when it’s uncomfortable.">Bravery</li><li data-why="I follow through on what I commit to, and when things don’t go to plan, I say so early and honestly.">Integrity</li><li data-why="I keep asking “why” until I truly understand the problem, then look for ways to make everything I build better.">Curiosity</li><li data-why="Every decision starts and ends with the people who’ll live with it.">Human-centricity</li><li data-why="The more I learn, the more I realize how much there is left to learn, and that’s the fun part.">Learning</li><li data-why="I own my outcomes, the wins and the misses, without passing the blame.">Accountability</li><li data-why="I co-design with teammates, partners, and the people we build for, because what I make is always better with their perspectives.">Collaboration</li><li data-why="Life’s too short to be serious all the time, so I bring a touch of fun to everything I make.">Whimsy</li><li data-why="I invest in the people around me, because a team that grows together builds better work.">Mentorship</li>
-          </ul>
-          <div class="value-meaning hint" aria-live="polite" hidden><p class="t">Pick a word to see what it means to me.</p></div>
-          </div>
-        </div>
-        <div class="clay">
           <h2>Two truths and a lie</h2>
           <p class="facts-intro">One of these three isn’t true. Pick the lie and get to know me!</p>
           <ul class="chip-list facts">
@@ -479,6 +508,16 @@
           <li data-why="I broke my finger while I was out dancing in college and didn’t even realize it was broken until a day or two later, when it swelled up like a carrot. I wore a tiny sling for a few weeks until it healed."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="rotate(-45 12 12)" d="M7.63 10.6H16.37A2.4 2.4 0 1 1 19.29 12 2.4 2.4 0 1 1 16.37 13.4H7.63A2.4 2.4 0 1 1 4.71 12 2.4 2.4 0 1 1 7.63 10.6Z"/></svg><span>I once broke a bone because I was doing a sick dance move</span></li>
           </ul>
         </div>
+        <div class="clay">
+          <h2>What I live by</h2>
+          <p>Ten words that guide how I lead and how I work.</p>
+          <div class="values-wrap">
+          <ul class="chip-list values">
+            <li data-why="I stay with hard problems well past the point of comfort.">Grit</li><li data-why="I stand up for the work, for my team, and for myself, even when it’s uncomfortable.">Bravery</li><li data-why="I follow through on what I commit to, and when things don’t go to plan, I say so early and honestly.">Integrity</li><li data-why="I keep asking “why” until I truly understand the problem, then look for ways to make everything I build better.">Curiosity</li><li data-why="Every decision starts and ends with the people who’ll live with it.">Human-centricity</li><li data-why="The more I learn, the more I realize how much there is left to learn, and that’s the fun part.">Learning</li><li data-why="I own my outcomes, the wins and the misses, without passing the blame.">Accountability</li><li data-why="I co-design with teammates, partners, and the people we build for, because what I make is always better with their perspectives.">Collaboration</li><li data-why="Life’s too short to be serious all the time, so I bring a touch of fun to everything I make.">Whimsy</li><li data-why="I invest in the people around me, because a team that grows together builds better work.">Mentorship</li>
+          </ul>
+          <div class="value-meaning hint" aria-live="polite" hidden><p class="t">Pick a word to see what it means to me.</p></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -495,7 +534,9 @@
         <figure class="wb-screen">
           <div class="wb-frame">
             <div class="wb-idle" aria-hidden="true">
-              <span class="wb-dial"><span class="wb-ring r1"></span><span class="wb-ring r2"></span><span class="wb-ring r3"></span><svg class="wb-clock" width="108" height="108" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#6a48e0" stroke-width="2.5"/><g stroke="#c9bbf5" stroke-width="2.2" stroke-linecap="round"><path d="M24 6.5v3M24 38.5v3M6.5 24h3M38.5 24h3"/></g><path class="wb-min" d="M24 24V10.5" stroke="#6a48e0" stroke-width="2.6" stroke-linecap="round"/><path class="wb-hr" d="M24 24h8" stroke="#3d3a52" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="#ff9a6b"/></svg><span class="wb-below"><span class="wb-year">2026</span><span class="wb-ready">Destination: the past</span></span></span>
+              <span class="wb-ring r1"></span><span class="wb-ring r2"></span><span class="wb-ring r3"></span>
+              <div class="tc"><div class="tc-row dest"><div class="tc-cells"><span class="tc-cell"><small>MONTH</small><b data-k="dm">---</b></span><span class="tc-cell"><small>DAY</small><b data-k="dd">--</b></span><span class="tc-cell"><small>YEAR</small><b data-k="dy">----</b></span><span class="tc-cell"><small>HOUR</small><b data-k="dh">--</b></span><span class="tc-cell dots"><small>&nbsp;</small><b><i></i><i></i></b></span><span class="tc-cell"><small>MIN</small><b data-k="dn">--</b></span></div><div class="tc-label">DESTINATION TIME</div></div><div class="tc-row pres"><div class="tc-cells"><span class="tc-cell"><small>MONTH</small><b data-k="pm">---</b></span><span class="tc-cell"><small>DAY</small><b data-k="pd">--</b></span><span class="tc-cell"><small>YEAR</small><b data-k="py">----</b></span><span class="tc-cell"><small>HOUR</small><b data-k="ph">--</b></span><span class="tc-cell dots"><small>&nbsp;</small><b><i></i><i></i></b></span><span class="tc-cell"><small>MIN</small><b data-k="pn">--</b></span></div><div class="tc-label">PRESENT TIME</div></div><div class="tc-row last"><div class="tc-cells"><span class="tc-cell"><small>MONTH</small><b data-k="lm">---</b></span><span class="tc-cell"><small>DAY</small><b data-k="ld">--</b></span><span class="tc-cell"><small>YEAR</small><b data-k="ly">----</b></span><span class="tc-cell"><small>HOUR</small><b data-k="lh">--</b></span><span class="tc-cell dots"><small>&nbsp;</small><b><i></i><i></i></b></span><span class="tc-cell"><small>MIN</small><b data-k="ln">--</b></span></div><div class="tc-label">LAST TIME DEPARTED</div></div></div>
+              <p class="tc-joke">Roads? Where we’re going, we don’t need roads.</p>
             </div>
             <img class="wb-img" alt="" hidden>
           </div>
@@ -519,14 +560,33 @@
       cap=document.querySelector('.wb-cap'), count=document.querySelector('.wb-count');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ITEMS=[
-    {src:'images/about/wayback/bucky-airplane.webp', t:'Bucky takes flight', c:'An illustration of Bucky Badger from my time with University of Wisconsin Athletics.', alt:'Illustration of Bucky Badger in aviator goggles and a striped scarf, waving from a red and white propeller plane', pos:'55% 50%'},
-    {src:'images/about/wayback/handbag-sketches.webp', t:'Handbag sketches', c:'Technical drawings of the Pouchette and Runaway bags from my fashion internship days at Liz Claiborne, Inc.', alt:'Line drawings of two handbags labeled Pouchette and Runaway, with stitching and gold hardware details', pos:'40% 50%'},
-    {src:'images/about/wayback/thesis-neurons.webp', t:'My master’s thesis', c:'A still from my thesis animation, where neurons light up as signals travel between them.', alt:'Glowing 3D neurons with blue axons firing bright sparks against a dark background'},
-    {src:'images/about/wayback/old-headshot.webp', t:'Throwback headshot', c:'My headshot from my old website. I was 25 when this photo was taken.', alt:'Black-and-white headshot of Allison smiling, with long straight hair and a houndstooth blazer', bg:'#343434'}
+    {src:'images/about/wayback/bucky-airplane.webp', t:'Bucky takes flight', c:'An illustration of Bucky Badger from my time with University of Wisconsin Athletics, used in a Flash game.', alt:'Illustration of Bucky Badger in aviator goggles and a striped scarf, waving from a red and white propeller plane', overlay:{src:'images/about/wayback/bucky-propeller.webp', x:18.84, y:53.36, w:20.99, sq:.625}, clouds:true, bg:'#d4e8fb'},
+    {src:'images/about/wayback/handbag-sketches.webp', t:'Handbag sketches', c:'Technical drawings of the Pouchette and Runaway bags from my fashion internship days at Liz Claiborne, Inc.', alt:'Line drawings of two handbags, a slouchy crossbody with a flower charm and a bucket bag with a buckled strap, with stitching and gold hardware details'},
+    {src:'images/about/wayback/thesis-neurons.webp', t:'My master’s thesis', c:'A clip from Diversa, my MFA thesis film, where neurons light up as signals travel between them.', link:'https://vimeo.com/100463756', linkText:'Watch the trailer', alt:'Glowing 3D neurons with blue axons firing bright sparks against a dark background', video:{src:'images/about/wayback/thesis-neurons-loop.mp4', x:0, y:0, w:100, h:100}},
+    {src:'images/about/wayback/old-headshot.webp', t:'Throwback headshot', c:'My headshot from my old website. I was 25 when this photo was taken.', alt:'Black-and-white headshot of Allison smiling, with long straight hair and a houndstooth blazer', bg:'#343434'},
+    {src:'images/about/wayback/hummingbird-painting.webp', t:'Bird in space', c:'A hyperrealism oil painting of a hummingbird sipping from a flower among the stars.', alt:'Oil painting of a green hummingbird with outstretched wings drinking from a pink flower against a starry outer-space background', bg:'#0c0c14'},
+    {src:'images/about/wayback/zoological-painting.webp', t:'Zoological', c:'A 5 foot abstract painting made from a series of abstractions, derived first from a clownfish and sea anemone.', alt:'Framed abstract painting hanging on a wall: blue and white rounded forms like anemone tentacles flowing across fiery red, orange, and yellow bands'},
+    {src:'images/about/wayback/accad-postcard.webp', t:'ACCAD open house postcard', c:'An invite for the annual open house at the Advanced Computing Center for the Arts and Design at The Ohio State University, 2012.', alt:'Hand-drawn 3D block letters spelling ACCAD, bursting with colorful pencil-shaded spikes'},
+    {src:'images/about/wayback/lucky-clips.webp', t:'Lucky Brand clips and extenders', c:'Part of the Illustrator libraries I built for Lucky Brand’s handbag and jewelry designers, so they could stop redrawing hardware by hand every season. 2009.', alt:'Technical drawings of handbag hardware, including dog clips, lobster claws, chains, and charms, labeled by type'},
+    {src:'images/about/wayback/moonboots-font.webp', t:'Moonboots font', c:'A sci-fi typeface with high-flying extenders that I designed in 2008.', alt:'Specimen of the Moonboots font showing its angular letters, numbers, and symbols, beside an art deco frame holding a white AB monogram on black, with the name Allison Biesboer set in Moonboots below'},
+    {src:'images/about/wayback/rock-the-foundation.webp', t:'Rock the Foundation', c:'The identity, flyer, and ticket for Woodland’s Backyard annual charity concert, 2013.', alt:'Rock-and-roll themed event flyer and tickets in blue, black, and cream with guitar graphics on a concrete background'},
+    {src:'images/about/wayback/circuitboard-city.webp', t:'Circuitboard City', c:'A first-person game I built in Unity for grad school. Players race a 60-second timer to find hidden plates in a glowing circuit-board city. Stop interacting, and the whole world collapses.', link:'https://vimeo.com/93390529', linkText:'Watch the gameplay', alt:'Screenshot from a 3D game: dark city buildings rise from a ground of glowing magenta circuit-board traces, with a giant blue capacitor in the foreground', bg:'#0a0a12'},
+    {src:'images/about/wayback/css-zen-garden.webp', t:'CSS Zen Garden', c:'My take on the CSS Zen Garden challenge, where designers restyle the same HTML using only CSS. Mine turned it into a pixel-art castle kingdom. I made it as an example for the web design class I taught at OSU in about 3 hours.', link:'wayback/css-zen-garden/index.html', linkText:'See it live', alt:'Pixel-art web page with a sunglasses-wearing sun, a gray castle with yellow flags, pixel trees, and the title CSS Zen Garden in purple pixel type', pos:'90% 50%'},
+    {src:'images/about/wayback/lets-go-buckeyes.webp', t:'ERMAHGERD! Berkeryes!', c:'A kinetic type animation I made for the Ohio State football stadium’s scoreboard to get the crowd pumped up at Buckeye games. 2013.', link:'https://vimeo.com/67318305', linkText:'See it on Vimeo', alt:'Stadium scoreboard mockup at night showing glowing red script that reads let’s go buckeyes over a dark textured wall of repeated BUCKEYES type', bg:'#1e212e', video:{src:'images/about/wayback/berkeryes-loop.mp4', x:10, y:30.22, w:80, h:39.67}}
   ];
   var deck=[], seen=0, busy=false;
-  var yearEl=document.querySelector('.wb-year'), yr=2026;
-  var yearTimer=reduce?null:setInterval(function(){ yr=yr<=2004?2026:yr-1; yearEl.textContent=yr; },260);
+  // Time-machine dashboard
+  var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  function pad(n){ return (n<10?'0':'')+n; }
+  function setRow(k,d){ var h=d.getHours()%12||12;
+    [['m',MON[d.getMonth()]],['d',pad(d.getDate())],['y',d.getFullYear()],['h',pad(h)],['n',pad(d.getMinutes())]].forEach(function(p){
+      var e=document.querySelector('.tc [data-k="'+k+p[0]+'"]'); if(e) e.textContent=p[1]; }); }
+  var now=new Date(), last=now;
+  try{ var prev=localStorage.getItem('wb-last-visit'); if(prev) last=new Date(+prev); localStorage.setItem('wb-last-visit',String(now.getTime())); }catch(e){}
+  setRow('p',now); setRow('l',last);
+  function randomPast(){ var y=2004+Math.floor(Math.random()*(now.getFullYear()-2004)); return new Date(y,Math.floor(Math.random()*12),1+Math.floor(Math.random()*28),Math.floor(Math.random()*24),Math.floor(Math.random()*60)); }
+  setRow('d',randomPast());
+  var yearTimer=setInterval(function(){ setRow('p',new Date()); if(!reduce) setRow('d',randomPast()); }, reduce?30000:260);
   function shuffle(){ deck=ITEMS.slice(); for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t;} seen=0; }
   ITEMS.forEach(function(it){ var p=new Image(); go.addEventListener('pointerenter',function once(){ p.src=it.src; go.removeEventListener('pointerenter',once); }); });
   function show(it){
@@ -535,6 +595,24 @@
     img.src=it.src; img.alt=it.alt; img.style.objectPosition=it.pos||'50% 50%'; img.style.objectFit=it.fit||'cover';
     frame.style.background=it.bg||'#fff';
     cap.querySelector('b').textContent=it.t; cap.querySelector('span').textContent=it.c;
+    [].forEach.call(frame.querySelectorAll('.wb-overlay,.wb-clouds,.wb-wind,.wb-video'),function(n){ n.remove(); });
+    if(it.clouds){ var cl=document.createElement('div'); cl.className='wb-clouds'; cl.setAttribute('aria-hidden','true');
+      var puff='<svg viewBox="0 0 140 84"><g fill="#fff"><circle cx="24" cy="52" r="15"/><circle cx="44" cy="38" r="20"/><circle cx="70" cy="30" r="25"/><circle cx="98" cy="38" r="20"/><circle cx="118" cy="52" r="14"/><circle cx="38" cy="60" r="16"/><circle cx="62" cy="62" r="18"/><circle cx="86" cy="62" r="17"/><circle cx="106" cy="60" r="14"/></g></svg>';
+      cl.innerHTML='<span class="cl1">'+puff+'</span><span class="cl2">'+puff+'</span><span class="cl3">'+puff+'</span><span class="cl4">'+puff+'</span>';
+      frame.insertBefore(cl,img);
+      var wisp='<svg viewBox="0 0 160 36" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M5.0 21.7 C6.9 22.1 12.7 24.8 16.5 23.9 C20.4 23.0 24.2 18.5 28.1 16.4 C31.9 14.3 35.8 11.4 39.6 11.5 C43.5 11.7 47.3 15.2 51.2 17.3 C55.0 19.5 58.8 23.7 62.7 24.2 C66.5 24.8 70.4 22.8 74.2 20.9 C78.1 18.9 81.9 14.0 85.8 12.8 C89.6 11.5 93.5 11.8 97.3 13.3 C101.2 14.8 105.0 19.8 108.8 21.6 C112.7 23.4 116.5 24.8 120.4 24.0 C124.2 23.1 128.1 18.6 131.9 16.5 C135.8 14.4 139.6 11.4 143.5 11.5 C147.3 11.6 153.1 16.3 155.0 17.2" stroke-width="5"><animate attributeName="d" dur=".9s" repeatCount="indefinite" values="M5.0 21.7 C6.9 22.1 12.7 24.8 16.5 23.9 C20.4 23.0 24.2 18.5 28.1 16.4 C31.9 14.3 35.8 11.4 39.6 11.5 C43.5 11.7 47.3 15.2 51.2 17.3 C55.0 19.5 58.8 23.7 62.7 24.2 C66.5 24.8 70.4 22.8 74.2 20.9 C78.1 18.9 81.9 14.0 85.8 12.8 C89.6 11.5 93.5 11.8 97.3 13.3 C101.2 14.8 105.0 19.8 108.8 21.6 C112.7 23.4 116.5 24.8 120.4 24.0 C124.2 23.1 128.1 18.6 131.9 16.5 C135.8 14.4 139.6 11.4 143.5 11.5 C147.3 11.6 153.1 16.3 155.0 17.2;M5.0 16.8 C6.9 18.0 12.7 23.3 16.5 24.1 C20.4 24.8 24.2 23.1 28.1 21.3 C31.9 19.5 35.8 14.5 39.6 13.1 C43.5 11.7 47.3 11.6 51.2 13.0 C55.0 14.3 58.8 19.3 62.7 21.2 C66.5 23.0 70.4 24.8 74.2 24.1 C78.1 23.5 81.9 19.1 85.8 17.0 C89.6 14.9 93.5 11.6 97.3 11.5 C101.2 11.5 105.0 14.6 108.8 16.7 C112.7 18.8 116.5 23.3 120.4 24.0 C124.2 24.8 128.1 23.2 131.9 21.4 C135.8 19.6 139.6 14.6 143.5 13.2 C147.3 11.7 153.1 12.9 155.0 12.9;M5.0 12.7 C6.9 14.0 12.7 18.8 16.5 20.7 C20.4 22.6 24.2 24.8 28.1 24.3 C31.9 23.8 35.8 19.6 39.6 17.5 C43.5 15.4 47.3 11.8 51.2 11.5 C55.0 11.3 58.8 14.2 62.7 16.2 C66.5 18.3 70.4 22.9 74.2 23.8 C78.1 24.8 81.9 23.6 85.8 21.8 C89.6 20.1 93.5 15.1 97.3 13.5 C101.2 12.0 105.0 11.4 108.8 12.6 C112.7 13.8 116.5 18.6 120.4 20.6 C124.2 22.5 128.1 24.8 131.9 24.3 C135.8 23.8 139.6 19.8 143.5 17.6 C147.3 15.5 153.1 12.6 155.0 11.5;M5.0 11.6 C6.9 12.3 12.7 13.7 16.5 15.7 C20.4 17.7 24.2 22.5 28.1 23.6 C31.9 24.7 35.8 23.9 39.6 22.2 C43.5 20.6 47.3 15.6 51.2 13.9 C55.0 12.2 58.8 11.3 62.7 12.3 C66.5 13.4 70.4 18.1 74.2 20.1 C78.1 22.1 81.9 24.7 85.8 24.4 C89.6 24.1 93.5 20.3 97.3 18.2 C101.2 16.0 105.0 12.1 108.8 11.6 C112.7 11.2 116.5 13.6 120.4 15.6 C124.2 17.6 128.1 22.4 131.9 23.5 C135.8 24.7 139.6 23.9 143.5 22.3 C147.3 20.7 153.1 15.4 155.0 14.0;M5.0 14.3 C6.9 13.9 12.7 11.2 16.5 12.1 C20.4 13.0 24.2 17.5 28.1 19.6 C31.9 21.7 35.8 24.6 39.6 24.5 C43.5 24.3 47.3 20.8 51.2 18.7 C55.0 16.5 58.8 12.3 62.7 11.8 C66.5 11.2 70.4 13.2 74.2 15.1 C78.1 17.1 81.9 22.0 85.8 23.2 C89.6 24.5 93.5 24.2 97.3 22.7 C101.2 21.2 105.0 16.2 108.8 14.4 C112.7 12.6 116.5 11.2 120.4 12.0 C124.2 12.9 128.1 17.4 131.9 19.5 C135.8 21.6 139.6 24.6 143.5 24.5 C147.3 24.4 153.1 19.7 155.0 18.8;M5.0 19.2 C6.9 18.0 12.7 12.7 16.5 11.9 C20.4 11.2 24.2 12.9 28.1 14.7 C31.9 16.5 35.8 21.5 39.6 22.9 C43.5 24.3 47.3 24.4 51.2 23.0 C55.0 21.7 58.8 16.7 62.7 14.8 C66.5 13.0 70.4 11.2 74.2 11.9 C78.1 12.5 81.9 16.9 85.8 19.0 C89.6 21.1 93.5 24.4 97.3 24.5 C101.2 24.5 105.0 21.4 108.8 19.3 C112.7 17.2 116.5 12.7 120.4 12.0 C124.2 11.2 128.1 12.8 131.9 14.6 C135.8 16.4 139.6 21.4 143.5 22.8 C147.3 24.3 153.1 23.1 155.0 23.1;M5.0 23.3 C6.9 22.0 12.7 17.2 16.5 15.3 C20.4 13.4 24.2 11.2 28.1 11.7 C31.9 12.2 35.8 16.4 39.6 18.5 C43.5 20.6 47.3 24.2 51.2 24.5 C55.0 24.7 58.8 21.8 62.7 19.8 C66.5 17.7 70.4 13.1 74.2 12.2 C78.1 11.2 81.9 12.4 85.8 14.2 C89.6 15.9 93.5 20.9 97.3 22.5 C101.2 24.0 105.0 24.6 108.8 23.4 C112.7 22.2 116.5 17.4 120.4 15.4 C124.2 13.5 128.1 11.2 131.9 11.7 C135.8 12.2 139.6 16.2 143.5 18.4 C147.3 20.5 153.1 23.4 155.0 24.5;M5.0 24.4 C6.9 23.7 12.7 22.3 16.5 20.3 C20.4 18.3 24.2 13.5 28.1 12.4 C31.9 11.3 35.8 12.1 39.6 13.8 C43.5 15.4 47.3 20.4 51.2 22.1 C55.0 23.8 58.8 24.7 62.7 23.7 C66.5 22.6 70.4 17.9 74.2 15.9 C78.1 13.9 81.9 11.3 85.8 11.6 C89.6 11.9 93.5 15.7 97.3 17.8 C101.2 20.0 105.0 23.9 108.8 24.4 C112.7 24.8 116.5 22.4 120.4 20.4 C124.2 18.4 128.1 13.6 131.9 12.5 C135.8 11.3 139.6 12.1 143.5 13.7 C147.3 15.3 153.1 20.6 155.0 22.0;M5.0 21.7 C6.9 22.1 12.7 24.8 16.5 23.9 C20.4 23.0 24.2 18.5 28.1 16.4 C31.9 14.3 35.8 11.4 39.6 11.5 C43.5 11.7 47.3 15.2 51.2 17.3 C55.0 19.5 58.8 23.7 62.7 24.2 C66.5 24.8 70.4 22.8 74.2 20.9 C78.1 18.9 81.9 14.0 85.8 12.8 C89.6 11.5 93.5 11.8 97.3 13.3 C101.2 14.8 105.0 19.8 108.8 21.6 C112.7 23.4 116.5 24.8 120.4 24.0 C124.2 23.1 128.1 18.6 131.9 16.5 C135.8 14.4 139.6 11.4 143.5 11.5 C147.3 11.6 153.1 16.3 155.0 17.2"/></path></svg>';
+      var wd=document.createElement('div'); wd.className='wb-wind'; wd.setAttribute('aria-hidden','true');
+      wd.innerHTML='<span class="w1">'+wisp+'</span><span class="w2">'+wisp+'</span><span class="w3">'+wisp+'</span><span class="w4">'+wisp+'</span><span class="w5">'+wisp+'</span>';
+      frame.insertBefore(wd,img); }
+    if(it.video && !reduce){ var v=it.video, vd=document.createElement('video'); vd.className='wb-video'; vd.src=v.src;
+      vd.muted=true; vd.loop=true; vd.autoplay=true; vd.playsInline=true; vd.setAttribute('aria-hidden','true');
+      vd.style.left=v.x+'%'; vd.style.top=v.y+'%'; vd.style.width=v.w+'%'; vd.style.height=v.h+'%'; frame.appendChild(vd); vd.play().catch(function(){}); }
+    if(it.overlay){ var o=it.overlay, ov=document.createElement('div'); ov.className='wb-overlay'; ov.setAttribute('aria-hidden','true');
+      ov.style.left=o.x+'%'; ov.style.top=o.y+'%'; ov.style.width=o.w+'%'; ov.style.setProperty('--sq',o.sq);
+      ov.innerHTML='<img src="'+o.src+'" alt="">'; frame.appendChild(ov); }
+    var old=cap.querySelector('a'); if(old) old.remove();
+    if(it.link){ var l=document.createElement('a'); l.href=it.link; l.target='_blank'; l.rel='noopener'; l.className='wb-link';
+      l.innerHTML=it.linkText+'<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span>'; cap.appendChild(l); }
     count.textContent='Stop '+seen+' of '+ITEMS.length;
     go.innerHTML=(seen===ITEMS.length?'Start the trip over':'Go back further')+' <span aria-hidden="true">↺</span>';
   }
