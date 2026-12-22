@@ -241,6 +241,36 @@
 @keyframes chip-pop{to{opacity:1; transform:translateY(var(--y));}}
 @media (prefers-reduced-motion:reduce){ .chip-list.pop li{opacity:1; transform:translateY(var(--y));} .chip-list.pop.in li{animation:none;} .values li, .facts li{transition:none;} }
 
+/* Wayback Machine: a button cycles through images of my earlier work with a little time-warp */
+.wayback{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:44px; align-items:center; padding:40px 44px;}
+.wb-copy p{color:var(--sub); font-size:1rem; line-height:1.6; margin:0 0 22px;}
+.wb-copy .btn{border:none; cursor:pointer; font:inherit; font-weight:700;}
+.wb-copy .wb-count{margin:14px 0 0; font-size:.85rem; font-weight:600; min-height:1.4em;}
+.wb-screen{margin:0; position:relative;}
+.wb-frame{position:relative; aspect-ratio:4/3; border-radius:16px 72px 16px 72px; background:#fff; overflow:hidden; box-shadow:0 6px 18px rgba(61,58,82,.08); transition:background .3s;}
+.wb-screen::before{content:""; position:absolute; left:0; right:0; top:0; aspect-ratio:4/3; border-radius:16px 72px 16px 72px; background:var(--mint); transform:translate(14px,14px); z-index:-1;}
+.wb-screen{isolation:isolate;}
+.wb-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+
+.wb-idle{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#6a48e0; background:radial-gradient(circle at 50% 45%, #fff 0, #f3f0fd 45%, #e6e0fb 100%); overflow:hidden;}
+.wb-dial{position:relative; display:block; line-height:0;}
+.wb-below{position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:14px; white-space:nowrap; line-height:1.4;}
+.wb-ring{position:absolute; left:50%; top:50%; width:160px; height:160px; margin:-80px 0 0 -80px; border-radius:50%; border:2.5px solid; opacity:0; animation:wb-portal 3.6s ease-out infinite;}
+.wb-ring.r1{border-color:var(--lav);} .wb-ring.r2{border-color:var(--mint); animation-delay:1.2s;} .wb-ring.r3{border-color:var(--peach); animation-delay:2.4s;}
+@keyframes wb-portal{0%{opacity:.9; transform:scale(.5);} 100%{opacity:0; transform:scale(3.2);}}
+.wb-clock{position:relative; filter:drop-shadow(0 6px 10px rgba(106,72,224,.18)); animation:wb-wobble 2.4s ease-in-out infinite;}
+.wb-min{transform-origin:24px 24px; animation:wb-spin 1.2s linear infinite;}
+.wb-hr{transform-origin:24px 24px; animation:wb-spin 14.4s linear infinite;}
+@keyframes wb-spin{to{transform:rotate(-360deg);}}
+@keyframes wb-wobble{0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(4deg);}}
+.wb-year{position:relative; font-family:'Raleway',sans-serif; font-weight:800; font-size:2.3rem; letter-spacing:2px; color:var(--ink); background:#fff; padding:2px 18px; border-radius:6px 16px 6px 16px; box-shadow:0 4px 10px rgba(61,58,82,.08); font-variant-numeric:tabular-nums;}
+.wb-ready{position:relative; font-weight:700; font-size:1.05rem; letter-spacing:.5px;}
+.wb-cap{margin-top:26px; font-size:.95rem; color:var(--sub); line-height:1.5;}
+.wb-cap b{display:block; color:var(--ink); font-family:'Raleway',sans-serif; font-size:1.05rem; margin-bottom:2px;}
+.wb-cap[hidden], .wb-img[hidden], .wb-idle[hidden]{display:none;}
+@media (max-width:860px){ .wb-clock{width:76px; height:76px;} .wb-year{font-size:1.6rem;} .wb-below{margin-top:8px; gap:8px;} .wb-ready{font-size:.9rem;} .wayback{grid-template-columns:1fr; gap:30px; padding:30px 24px;} .wb-frame, .wb-screen::before{border-radius:14px 48px 14px 48px;} }
+@media (prefers-reduced-motion:reduce){ .wb-ring, .wb-clock, .wb-min, .wb-hr{animation:none;} .wb-ring{opacity:0;} }
+
 /* Two truths and a lie: three facts at a time, two true and one lie. Pick the lie, then ask for another round.
    Without JavaScript, the plain list of true facts shows instead. */
 .fib-game{display:none; margin-top:6px;}
@@ -347,6 +377,7 @@
             <li><a href="#philosophy">Philosophy</a></li>
             <li><a href="#resume">Résumé</a></li>
             <li><a href="#origin">Get to know me</a></li>
+            <li><a href="#wayback">Wayback machine</a></li>
           </ol>
         </nav>
         </aside>
@@ -451,6 +482,28 @@
       </div>
     </div>
   </section>
+  <section id="wayback" class="toc-target">
+    <div class="wrap">
+      <span class="kicker">From the archives</span>
+      <div class="clay wayback">
+        <div class="wb-copy">
+          <h2 class="philosophy-pullout">The Wayback Machine</h2>
+          <p>Before design systems and AI, there were mascots, handbags, and neurons. Hit the button to travel back in time to some of my earlier work.</p>
+          <button type="button" class="btn btn-fill wb-go">Take me back <span aria-hidden="true">↺</span></button>
+          <p class="wb-count" aria-live="polite"></p>
+        </div>
+        <figure class="wb-screen">
+          <div class="wb-frame">
+            <div class="wb-idle" aria-hidden="true">
+              <span class="wb-dial"><span class="wb-ring r1"></span><span class="wb-ring r2"></span><span class="wb-ring r3"></span><svg class="wb-clock" width="108" height="108" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#6a48e0" stroke-width="2.5"/><g stroke="#c9bbf5" stroke-width="2.2" stroke-linecap="round"><path d="M24 6.5v3M24 38.5v3M6.5 24h3M38.5 24h3"/></g><path class="wb-min" d="M24 24V10.5" stroke="#6a48e0" stroke-width="2.6" stroke-linecap="round"/><path class="wb-hr" d="M24 24h8" stroke="#3d3a52" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="#ff9a6b"/></svg><span class="wb-below"><span class="wb-year">2026</span><span class="wb-ready">Destination: the past</span></span></span>
+            </div>
+            <img class="wb-img" alt="" hidden>
+          </div>
+          <figcaption class="wb-cap" hidden><b></b><span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 </main>
 
 
@@ -458,6 +511,46 @@
 
 <script src="site-nav.js"></script>
 <script src="doxie.js"></script>
+<script>
+// Wayback Machine: each click time-warps to another piece of earlier work, without repeats until all have been seen
+(function(){
+  var go=document.querySelector('.wb-go'); if(!go) return;
+  var frame=document.querySelector('.wb-frame'), img=document.querySelector('.wb-img'), idle=document.querySelector('.wb-idle'),
+      cap=document.querySelector('.wb-cap'), count=document.querySelector('.wb-count');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ITEMS=[
+    {src:'images/about/wayback/bucky-airplane.webp', t:'Bucky takes flight', c:'An illustration of Bucky Badger from my time with University of Wisconsin Athletics.', alt:'Illustration of Bucky Badger in aviator goggles and a striped scarf, waving from a red and white propeller plane', pos:'55% 50%'},
+    {src:'images/about/wayback/handbag-sketches.webp', t:'Handbag sketches', c:'Technical drawings of the Pouchette and Runaway bags from my fashion internship days at Liz Claiborne, Inc.', alt:'Line drawings of two handbags labeled Pouchette and Runaway, with stitching and gold hardware details', pos:'40% 50%'},
+    {src:'images/about/wayback/thesis-neurons.webp', t:'My master’s thesis', c:'A still from my thesis animation, where neurons light up as signals travel between them.', alt:'Glowing 3D neurons with blue axons firing bright sparks against a dark background'},
+    {src:'images/about/wayback/old-headshot.webp', t:'Throwback headshot', c:'My headshot from my old website. I was 25 when this photo was taken.', alt:'Black-and-white headshot of Allison smiling, with long straight hair and a houndstooth blazer', bg:'#343434'}
+  ];
+  var deck=[], seen=0, busy=false;
+  var yearEl=document.querySelector('.wb-year'), yr=2026;
+  var yearTimer=reduce?null:setInterval(function(){ yr=yr<=2004?2026:yr-1; yearEl.textContent=yr; },260);
+  function shuffle(){ deck=ITEMS.slice(); for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t;} seen=0; }
+  ITEMS.forEach(function(it){ var p=new Image(); go.addEventListener('pointerenter',function once(){ p.src=it.src; go.removeEventListener('pointerenter',once); }); });
+  function show(it){
+    if(yearTimer){ clearInterval(yearTimer); yearTimer=null; }
+    idle.hidden=true; img.hidden=false; cap.hidden=false;
+    img.src=it.src; img.alt=it.alt; img.style.objectPosition=it.pos||'50% 50%'; img.style.objectFit=it.fit||'cover';
+    frame.style.background=it.bg||'#fff';
+    cap.querySelector('b').textContent=it.t; cap.querySelector('span').textContent=it.c;
+    count.textContent='Stop '+seen+' of '+ITEMS.length;
+    go.innerHTML=(seen===ITEMS.length?'Start the trip over':'Go back further')+' <span aria-hidden="true">↺</span>';
+  }
+  go.addEventListener('click',function(){
+    if(busy) return;
+    if(!deck.length || seen>=deck.length) shuffle();
+    var it=deck[seen++];
+    if(reduce){ show(it); return; }
+    busy=true;
+    frame.animate([{filter:'none',transform:'none'},{filter:'blur(8px) hue-rotate(160deg) saturate(2.2)',transform:'scale(.9) rotate(-5deg)'},{filter:'none',transform:'none'}],
+      {duration:800,easing:'cubic-bezier(.5,0,.3,1)'});
+    setTimeout(function(){ show(it); },400);
+    setTimeout(function(){ busy=false; },800);
+  });
+})();
+</script>
 <script>
 // What I live by: leaf bursts on hover, and a click shuffles the words
 (function(){
@@ -518,7 +611,7 @@
     ['I’ve gone skydiving', S+'<path d="M3 11a9 7 0 0 1 18 0z"/><path d="M3 11l9 9 9-9M12 11v9"/></svg>', 'Not me! But I’d be open to it.'],
     ['I play the guitar', S+'<g transform="rotate(40 12 12)"><path d="M12 7.5c2.2 0 3.2 1.5 3.2 3.2 0 1.3-.9 2-.9 2.8 0 .7 2.1 1.3 2.1 3.8s-2 4.2-4.4 4.2-4.4-1.7-4.4-4.2 2.1-3.1 2.1-3.8c0-.8-.9-1.5-.9-2.8 0-1.7 1-3.2 3.2-3.2z"/><path d="M12 7.5V2.2M10.9 2.2h2.2"/><circle cx="12" cy="15.6" r="1.1" stroke-width="1.5"/><path d="M10.8 18.7h2.4" stroke-width="1.5"/></g></svg>', 'My husband plays the guitar. I play the role of enthusiastic audience.'],
     ['I have a pilot’s license', S+'<path d="M2 12l19-8-6 17-4-7z"/><path d="M11 14l10-10"/></svg>', 'You must be confusing me with Nathan Fielder.'],
-    ['I ran the Boston Marathon', S+'<path d="M7 2.5l3.4 7M17 2.5l-3.4 7M7 2.5h3.2M13.8 2.5H17"/><circle cx="12" cy="15.3" r="6"/><path d="M12 12.4l.95 1.9 2.1.3-1.5 1.5.35 2.1-1.9-1-1.9 1 .35-2.1-1.5-1.5 2.1-.3z" fill="currentColor" stroke-width=".8"/></svg>', 'I trained for one in my 20s, then got mono and had to skip the race (risk of exploding spleen resulting in sudden death). Now I stick to hiking or other forms of exercise.'],
+    ['I ran the Twin Cities Marathon', S+'<path d="M7 2.5l3.4 7M17 2.5l-3.4 7M7 2.5h3.2M13.8 2.5H17"/><circle cx="12" cy="15.3" r="6"/><path d="M12 12.4l.95 1.9 2.1.3-1.5 1.5.35 2.1-1.9-1-1.9 1 .35-2.1-1.5-1.5 2.1-.3z" fill="currentColor" stroke-width=".8"/></svg>', 'I trained for one in my 20s, then got mono and had to skip the race (risk of exploding spleen resulting in sudden death). Now I stick to hiking or other forms of exercise.'],
     ['I can solve a Rubik’s Cube in under a minute', S+'<path d="M12.00 1.80L21.20 6.90L21.20 17.10L12.00 22.20L2.80 17.10L2.80 6.90Z M2.80 6.90L12.00 12.00L21.20 6.90 M12.00 12.00L12.00 22.20" stroke-width="1.8"/><path d="M7.40 4.35L16.60 9.45M16.60 4.35L7.40 9.45M2.80 12.00L12.00 17.10M7.40 9.45L7.40 19.65M12.00 17.10L21.20 12.00M16.60 9.45L16.60 19.65" stroke-width="1.2"/></svg>', 'Are you crazy?'],
     ['I love to snowboard', S+'<path d="M12 12L12.0 2.5M12.0 6.4l-2.1 -2.1M12.0 6.4l2.1 -2.1M12 12L3.8 7.3M7.2 9.2l-2.9 0.8M7.2 9.2l-0.8 -2.9M12 12L3.8 16.8M7.2 14.8l-0.8 2.9M7.2 14.8l-2.9 -0.8M12 12L12.0 21.5M12.0 17.6l2.1 2.1M12.0 17.6l-2.1 2.1M12 12L20.2 16.8M16.8 14.8l2.9 -0.8M16.8 14.8l0.8 2.9M12 12L20.2 7.2M16.8 9.2l0.8 -2.9M16.8 9.2l2.9 0.8"/></svg>', 'I love to ski, both cross country and alpine.'],
     ['I once was owned by a French bulldog', S.replace('fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"','fill="currentColor"')+'<ellipse cx="12" cy="16.2" rx="4.6" ry="3.9"/><circle cx="5.6" cy="10.6" r="2.1"/><circle cx="9.6" cy="6.6" r="2.1"/><circle cx="14.4" cy="6.6" r="2.1"/><circle cx="18.4" cy="10.6" r="2.1"/></svg>', 'I once was owned by an English bulldog. Rest easy on the other side of the rainbow bridge, my sweet boy Dakiti.'],
