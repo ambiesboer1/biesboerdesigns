@@ -282,6 +282,12 @@
 .wb-overlay{position:absolute; aspect-ratio:1; transform:translate(-50%,-50%) scaleX(var(--sq,1)); pointer-events:none;}
 .wb-overlay img{display:block; width:100%; height:100%; animation:wb-prop .75s linear infinite;}
 @keyframes wb-prop{to{transform:rotate(-360deg);}}
+/* Bucky waves: his arm swings from the shoulder a few times, then rests */
+.wb-wave-wrap, .wb-wave-clip{position:absolute; inset:0; pointer-events:none;}
+.wb-wave-clip{-webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;}
+.wb-wave, .wb-wave-edge{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+.wb-wave{animation:wb-wave .45s ease-in-out infinite alternate;}
+@keyframes wb-wave{from{transform:rotate(-6deg);} to{transform:rotate(10deg);}}
 /* Bucky's sky: puffy clouds drift to the right behind the plane, so it looks like it's flying left */
 .wb-clouds{position:absolute; inset:0; overflow:hidden; pointer-events:none;}
 .wb-clouds span{position:absolute; left:-30%; display:block; opacity:.9; animation:wb-drift linear infinite;}
@@ -306,7 +312,7 @@
 @keyframes wb-wiggle{from{transform:translateY(-3px);} to{transform:translateY(3px);}}
 /* The scoreboard animation plays on the mockup's screen as a silent loop */
 .wb-video{position:absolute; object-fit:cover; pointer-events:none; background:#000;}
-@media (prefers-reduced-motion:reduce){ .wb-wind{display:none;} .wb-overlay img, .wb-clouds span{animation:none;} .wb-clouds .cl1{left:8%;} .wb-clouds .cl2{left:62%;} .wb-clouds .cl3{left:56%;} .wb-clouds .cl4{left:14%;} }
+@media (prefers-reduced-motion:reduce){ .wb-wind{display:none;} .wb-wave, .wb-overlay img, .wb-clouds span{animation:none;} .wb-clouds .cl1{left:8%;} .wb-clouds .cl2{left:62%;} .wb-clouds .cl3{left:56%;} .wb-clouds .cl4{left:14%;} }
 @media (max-width:860px){ .wayback{grid-template-columns:1fr; gap:30px; padding:30px 24px;} .wb-frame, .wb-screen::before{border-radius:14px 48px 14px 48px;} }
 @media (prefers-reduced-motion:reduce){ .tc .dots i{animation:none;} .wb-ring{display:none;} }
 
@@ -523,7 +529,7 @@
   </section>
   <section id="wayback" class="toc-target">
     <div class="wrap">
-      <span class="kicker">From the archives</span>
+      <span class="kicker">Wayback machine</span>
       <div class="clay wayback">
         <div class="wb-copy">
           <h2 class="philosophy-pullout">The Wayback Machine</h2>
@@ -560,7 +566,7 @@
       cap=document.querySelector('.wb-cap'), count=document.querySelector('.wb-count');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ITEMS=[
-    {src:'images/about/wayback/bucky-airplane.webp', t:'Bucky takes flight', c:'An illustration of Bucky Badger from my time with University of Wisconsin Athletics, used in a Flash game.', alt:'Illustration of Bucky Badger in aviator goggles and a striped scarf, waving from a red and white propeller plane', overlay:{src:'images/about/wayback/bucky-propeller.webp', x:18.84, y:53.36, w:20.99, sq:.625}, clouds:true, bg:'#d4e8fb'},
+    {src:'images/about/wayback/bucky-airplane.webp', t:'Bucky takes flight', c:'An illustration of Bucky Badger from my time with University of Wisconsin Athletics, used in a Flash game.', alt:'Illustration of Bucky Badger in aviator goggles and a striped scarf, waving from a red and white propeller plane', overlay:{src:'images/about/wayback/bucky-propeller.webp', x:18.84, y:53.36, w:20.99, sq:.625}, clouds:true, wave:{arm:'images/about/wayback/bucky-arm.webp', armGlass:'images/about/wayback/bucky-arm-glass.webp', maskIn:'images/about/wayback/bucky-glass-mask.webp', maskOut:'images/about/wayback/bucky-glass-mask-out.webp', edge:'images/about/wayback/bucky-glass-edge.webp', px:48.33, py:35.88}, bg:'#d4e8fb'},
     {src:'images/about/wayback/handbag-sketches.webp', t:'Handbag sketches', c:'Technical drawings of the Pouchette and Runaway bags from my fashion internship days at Liz Claiborne, Inc.', alt:'Line drawings of two handbags, a slouchy crossbody with a flower charm and a bucket bag with a buckled strap, with stitching and gold hardware details'},
     {src:'images/about/wayback/thesis-neurons.webp', t:'My master’s thesis', c:'A clip from Diversa, my MFA thesis film, where neurons light up as signals travel between them.', link:'https://vimeo.com/100463756', linkText:'Watch the trailer', alt:'Glowing 3D neurons with blue axons firing bright sparks against a dark background', video:{src:'images/about/wayback/thesis-neurons-loop.mp4', x:0, y:0, w:100, h:100}},
     {src:'images/about/wayback/old-headshot.webp', t:'Throwback headshot', c:'My headshot from my old website. I was 25 when this photo was taken.', alt:'Black-and-white headshot of Allison smiling, with long straight hair and a houndstooth blazer', bg:'#343434'},
@@ -595,7 +601,7 @@
     img.src=it.src; img.alt=it.alt; img.style.objectPosition=it.pos||'50% 50%'; img.style.objectFit=it.fit||'cover';
     frame.style.background=it.bg||'#fff';
     cap.querySelector('b').textContent=it.t; cap.querySelector('span').textContent=it.c;
-    [].forEach.call(frame.querySelectorAll('.wb-overlay,.wb-clouds,.wb-wind,.wb-video'),function(n){ n.remove(); });
+    [].forEach.call(frame.querySelectorAll('.wb-overlay,.wb-clouds,.wb-wind,.wb-video,.wb-wave-wrap'),function(n){ n.remove(); });
     if(it.clouds){ var cl=document.createElement('div'); cl.className='wb-clouds'; cl.setAttribute('aria-hidden','true');
       var puff='<svg viewBox="0 0 140 84"><g fill="#fff"><circle cx="24" cy="52" r="15"/><circle cx="44" cy="38" r="20"/><circle cx="70" cy="30" r="25"/><circle cx="98" cy="38" r="20"/><circle cx="118" cy="52" r="14"/><circle cx="38" cy="60" r="16"/><circle cx="62" cy="62" r="18"/><circle cx="86" cy="62" r="17"/><circle cx="106" cy="60" r="14"/></g></svg>';
       cl.innerHTML='<span class="cl1">'+puff+'</span><span class="cl2">'+puff+'</span><span class="cl3">'+puff+'</span><span class="cl4">'+puff+'</span>';
@@ -604,6 +610,13 @@
       var wd=document.createElement('div'); wd.className='wb-wind'; wd.setAttribute('aria-hidden','true');
       wd.innerHTML='<span class="w1">'+wisp+'</span><span class="w2">'+wisp+'</span><span class="w3">'+wisp+'</span><span class="w4">'+wisp+'</span><span class="w5">'+wisp+'</span>';
       frame.insertBefore(wd,img); }
+    if(it.wave){ var w=it.wave, wr=document.createElement('div'); wr.className='wb-wave-wrap'; wr.setAttribute('aria-hidden','true');
+      var org=w.px+'% '+w.py+'%';
+      // the whole arm swings from the shoulder: a plain copy shows outside the windshield, a glass-tinted copy shows through it
+      wr.innerHTML='<div class="wb-wave-clip" style="-webkit-mask-image:url('+w.maskOut+');mask-image:url('+w.maskOut+')"><img class="wb-wave" src="'+w.arm+'" alt="" style="transform-origin:'+org+'"></div>'+
+        '<div class="wb-wave-clip" style="-webkit-mask-image:url('+w.maskIn+');mask-image:url('+w.maskIn+')"><img class="wb-wave" src="'+w.armGlass+'" alt="" style="transform-origin:'+org+'"></div>'+
+        '<img class="wb-wave-edge" src="'+w.edge+'" alt="">';
+      img.insertAdjacentElement('afterend',wr); }
     if(it.video && !reduce){ var v=it.video, vd=document.createElement('video'); vd.className='wb-video'; vd.src=v.src;
       vd.muted=true; vd.loop=true; vd.autoplay=true; vd.playsInline=true; vd.setAttribute('aria-hidden','true');
       vd.style.left=v.x+'%'; vd.style.top=v.y+'%'; vd.style.width=v.w+'%'; vd.style.height=v.h+'%'; frame.appendChild(vd); vd.play().catch(function(){}); }
