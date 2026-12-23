@@ -581,3 +581,6 @@ a.g-media:focus-visible{outline:3px solid var(--accent); outline-offset:4px;}
 /* Animated overlay on a viewer page */
 .sv-page{position:relative;}
 .sv-overlay{position:absolute; height:auto; display:block; pointer-events:none;}
+/* Small tag on a viewer thumbnail (e.g. "Later version") */
+.sv-thumbs button{position:relative;}
+.sv-thumbs .sv-tag{position:absolute; top:6px; right:6px; font-style:normal; font-size:.62rem; font-weight:700; letter-spacing:.02em; line-height:1; color:#fff; background:var(--accent-2, #6340d9); padding:4px 7px; border-radius:999px; box-shadow:0 2px 6px rgba(45,35,90,.25);}
