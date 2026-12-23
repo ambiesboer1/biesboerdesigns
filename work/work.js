@@ -16,27 +16,43 @@
 
   // Every viewable image on the page, in page order. Images behind a closed password
   // gate are hidden, so they're skipped; two links to the same image count once.
-  function collect() {
+  // A website viewer (.site-viewer) is its own gallery: its pages, in thumbnail order.
+  var noun = 'Image';
+  function collect(link) {
+    var viewer = link.closest('.site-viewer');
+    if (viewer) {
+      noun = viewer.dataset.noun || 'Page';
+      var vtabs = Array.prototype.slice.call(viewer.querySelectorAll('[role="tab"]'));
+      if (viewer.classList.contains('sv-locked')) vtabs = vtabs.slice(0, 1);
+      return vtabs.map(function (t) {
+        return { href: t.dataset.src, alt: t.dataset.alt, tab: t };
+      });
+    }
+    noun = 'Image';
     var seen = {};
     return Array.prototype.filter.call(document.querySelectorAll('a.zoom, a.view-full'), function (a) {
       var href = a.getAttribute('href');
-      if (seen[href] || !a.getClientRects().length) return false;
+      if (seen[href] || !a.getClientRects().length || a.closest('.site-viewer')) return false;
       seen[href] = true;
       return true;
+    }).map(function (a) {
+      var img = a.closest('figure, .frame').querySelector('img');
+      return { href: a.getAttribute('href'), alt: img ? img.alt : '' };
     });
   }
   function show(i) {
     index = (i + gallery.length) % gallery.length;
-    var link = gallery[index];
-    var img = link.closest('figure, .frame').querySelector('img');
-    boxImg.src = link.getAttribute('href');
-    boxImg.alt = img ? img.alt : '';
+    var item = gallery[index];
+    boxImg.src = item.href;
+    boxImg.alt = item.alt;
     scroller.scrollTop = 0;
-    count.textContent = 'Image ' + (index + 1) + ' of ' + gallery.length;
+    count.textContent = noun + ' ' + (index + 1) + ' of ' + gallery.length;
+    // Keep the website viewer behind the lightbox on the same page.
+    if (item.tab && item.tab.getAttribute('aria-selected') !== 'true') item.tab.click();
     // Load the neighbors ahead of time so stepping through feels instant.
     [index - 1, index + 1].forEach(function (n) {
       var next = gallery[(n + gallery.length) % gallery.length];
-      if (next) new Image().src = next.getAttribute('href');
+      if (next) new Image().src = next.href;
     });
   }
 
@@ -44,9 +60,9 @@
     var link = e.target.closest('a.zoom, a.view-full');
     if (!link || typeof box.showModal !== 'function') return;
     e.preventDefault();
-    gallery = collect();
+    gallery = collect(link);
     var href = link.getAttribute('href');
-    var start = gallery.findIndex(function (a) { return a.getAttribute('href') === href; });
+    var start = gallery.findIndex(function (a) { return a.href === href; });
     box.classList.toggle('single', gallery.length < 2);
     show(start < 0 ? 0 : start);
     box.showModal();
@@ -78,23 +94,27 @@
   // it is still in the page source. One correct entry opens every gate on the page
   // and is remembered for the browser session.
   var gates = document.querySelectorAll('.cs-gate');
+  var GATE_HASH = 2088285465, GATE_KEY = 'cs-gate-open';
+  var gateHash = function (t) {
+    var h = 5381;
+    for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+    return h;
+  };
+  var gateIsOpen = function () { try { return sessionStorage.getItem(GATE_KEY) === '1'; } catch (e) { return false; } };
+  var openGates = function (focusFirst) {
+    gates.forEach(function (g) { g.classList.add('is-open'); });
+    try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) {}
+    window.csGateOpen = true;
+    document.dispatchEvent(new CustomEvent('gate:open'));
+    if (focusFirst) {
+      var c = focusFirst.querySelector('.cs-gate-content');
+      c.setAttribute('tabindex', '-1');
+      c.focus({ preventScroll: true });
+    }
+  };
+  // Shared with other scripts (the website viewers) so one password unlocks everything.
+  window.csGate = { check: function (pw) { return gateHash(String(pw).trim().toLowerCase()) === GATE_HASH; }, open: function () { openGates(); }, isOpen: function () { return window.csGateOpen === true || gateIsOpen(); } };
   if (gates.length) {
-    var GATE_HASH = 2088285465, GATE_KEY = 'cs-gate-open';
-    var gateHash = function (t) {
-      var h = 5381;
-      for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
-      return h;
-    };
-    var openGates = function (focusFirst) {
-      gates.forEach(function (g) { g.classList.add('is-open'); });
-      try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) {}
-      document.dispatchEvent(new CustomEvent('gate:open'));
-      if (focusFirst) {
-        var c = focusFirst.querySelector('.cs-gate-content');
-        c.setAttribute('tabindex', '-1');
-        c.focus({ preventScroll: true });
-      }
-    };
     gates.forEach(function (g, i) {
       var id = 'gate-pw-' + i;
       var box = document.createElement('form');

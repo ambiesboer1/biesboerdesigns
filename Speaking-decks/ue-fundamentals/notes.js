@@ -1,0 +1,26 @@
+// Presenter notes from the Universal Experiences Fundamentals deck (August 2021), one entry per visible slide.
+var SPEAKER_NOTES = [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "A person's relationship with IBM, is made up of hundreds or thousands of individual interactions, or what we refer to as touchpoints.  These touchpoints include everything from registrations, conversations with IBMers, to events, to product experiences. And in order for the relationship to thrive and last, every single interaction needs to be excellent. The quality needs to shine through to our clients.\nThe Universal Experiences help us understand user needs and business goals at these three levels of zoom; the relationship, the experience, and the individual interactions or touchpoints--things like search on google or on ibm.com, our product pages, interactions with support, conversations with sales at events. Together the 9 Universal Experiences are the most zoomed-out view of all the potential interactions a person will have with us.",
+  "",
+  "It takes focused teamwork to bring excellent experiences to market. The Universal Experiences unite IBM to create lasting relationships that drive value for clients and for IBM. It is a common language that applies to all functions at IBM, such as Offering Managers, Developers, Marketers, Sales, Design, Support etc.",
+  "The complexity of what we build means you will have to work across multiple teams, disciplines, and functions to deliver a full experience to your users. Every IBMer has an influence on our customer’s experience. We are all contributing to the delivery of user and client experiences, whether indirectly or directly. Members of a team will take turns leading with a primary role in orchestrating each experience, while others provide secondary support.",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "So how do you begin using the Universal Experiences? We have a recommended mural activity that you can use within your cross-functional team to identify where the pain points lie in your current experience. It can also help you to prioritize which experience to focus on first, and potentially spot inconsistencies in the quality we're delivering.",
+  ""
+];

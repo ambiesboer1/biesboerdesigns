@@ -528,3 +528,56 @@ a.g-media:focus-visible{outline:3px solid var(--accent); outline-offset:4px;}
 .g-page .cs-section .program-timeline p.tl-sub{font-size:0.92rem;}
 .g-page .cs-section .program-timeline .tl-list li,
 .g-page .cs-section .program-timeline .tl-text{font-size:0.92rem; line-height:1.45;}
+
+/* ---------- Site viewer: full-length website screenshots in a scrollable browser window ---------- */
+.g-page .cs-section > .site-viewer{margin:clamp(26px, 3.5vw, 48px) 0; max-width:none;}
+.sv-howto{font-size:.92rem; color:var(--muted, #6b6880); margin:0 0 12px;}
+.sv-thumbs{display:flex; gap:12px; overflow-x:auto; padding:4px 4px 12px; margin:0 -4px; scrollbar-width:thin;}
+.sv-thumbs button{all:unset; box-sizing:border-box; cursor:pointer; flex:none; width:132px; border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 6px 14px rgba(45,35,90,.14); opacity:.62; transition:opacity .2s ease, transform .2s ease;}
+.sv-thumbs button img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:top; border-bottom:1px solid #ebe9f2;}
+.sv-thumbs button span{display:block; font-size:.74rem; font-weight:600; line-height:1.25; color:var(--ink); padding:6px 9px 7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.sv-thumbs button:hover{opacity:.9;}
+.sv-thumbs button[aria-selected="true"]{opacity:1; transform:translateY(-3px); outline:2px solid var(--accent, #6a48e0);}
+.sv-thumbs button:focus-visible{opacity:1; outline:3px solid var(--accent, #6a48e0); outline-offset:2px;}
+.sv-window{margin:0;}
+.sv-window > .sv-bar, .sv-window > .sv-vpw{background:#fff;}
+.sv-bar{display:flex; align-items:center; gap:7px; height:40px; padding:0 14px; background:#f1f0f5 !important; border-bottom:1px solid #e3e1ea; border-radius:14px 14px 0 0; box-shadow:0 22px 44px rgba(45,35,90,.16);}
+.sv-bar i{flex:none; width:11px; height:11px; border-radius:50%; background:#ff5f57;}
+.sv-bar i:nth-child(2){background:#febc2e;} .sv-bar i:nth-child(3){background:#28c840;}
+.sv-url{flex:1; min-width:0; max-width:440px; margin:0 auto; height:25px; border-radius:7px; background:#fff; border:1px solid #e3e1ea; font-size:12px; line-height:23px; color:#6b6880; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 10px;}
+.sv-url b{color:var(--ink); font-weight:600;}
+.g-page .sv-bar a.sv-full{position:static; transform:none; flex:none; font-size:12px; font-weight:600; color:var(--accent, #6a48e0); background:none; padding:4px 2px; box-shadow:none; text-decoration:none; border-radius:4px;}
+.g-page .sv-bar a.sv-full:hover{text-decoration:underline; color:var(--accent, #6a48e0); transform:none;}
+.sv-vpw{position:relative; border-radius:0 0 14px 14px; overflow:hidden; box-shadow:0 22px 44px rgba(45,35,90,.16), 0 2px 6px rgba(45,35,90,.06);}
+.sv-vp{height:min(72vh, 680px); overflow-y:auto; overscroll-behavior:contain; margin-right:16px; scrollbar-width:none; background:#fff;}
+.sv-vp::-webkit-scrollbar{display:none;}
+.sv-vp:focus-visible{outline:3px solid var(--accent, #6a48e0); outline-offset:-3px;}
+.sv-vp img{display:block; width:100%; height:auto;}
+.sv-rail{position:absolute; top:0; right:0; bottom:0; width:16px; background:#f4f3f8; border-left:1px solid #ebe9f2; cursor:pointer; touch-action:none;}
+.sv-rail b{position:absolute; left:3px; right:3px; top:0; min-height:36px; border-radius:6px; background:#b9b2d8; cursor:grab; transition:background .2s ease;}
+.sv-rail:hover b, .sv-rail.drag b{background:#8f84c4;} .sv-rail.drag b{cursor:grabbing;}
+.sv-pill{position:absolute; right:30px; bottom:14px; background:rgba(46,43,69,.84); color:#fff; font-size:12px; font-weight:600; padding:7px 12px; border-radius:999px; pointer-events:none; transition:opacity .3s ease;}
+.sv-window figcaption{margin-top:12px;}
+@media (max-width:700px){
+  .sv-thumbs button{width:104px;}
+  .sv-bar{height:34px; padding:0 10px;} .sv-bar i{width:9px; height:9px;}
+  .sv-url{font-size:11px; height:21px; line-height:19px;}
+  .sv-vp{height:62vh;}
+}
+/* Presentation feature (matches the Speaking page decks) */
+.g-page .cs-section > .deck-feature{max-width:860px; margin:clamp(26px, 3.5vw, 48px) auto;}
+.deck-thumb-frame{border-radius:14px; overflow:hidden; box-shadow:6px 6px 16px var(--shadow-d), -6px -6px 16px var(--shadow-l);}
+.deck-thumb-frame img{width:100%; display:block; aspect-ratio:16/9; object-fit:cover;}
+.deck-feature .btn-row{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:24px;}
+.deck-feature .btn{padding:15px 18px; white-space:nowrap;}
+/* Password lock inside a website viewer */
+.g-page .sv-vpw .sv-lock, .sv-vpw .sv-lock{max-width:none; width:100%; box-sizing:border-box; margin:0; border:none; border-radius:0 0 14px 14px; min-height:min(72vh, 680px); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px 24px;}
+.sv-vpw .sv-lock[hidden]{display:none;}
+.sv-locked .sv-thumbs [role="tab"]:not(:first-child) span::before{content:""; display:inline-block; width:11px; height:11px; margin-right:5px; vertical-align:-1px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;}
+@media (max-width:700px){ .sv-vpw .sv-lock{min-height:62vh;} }
+/* Centered gate (used around the Fundamentals deck) */
+.g-page .cs-gate-center .cs-gate-box{margin-left:auto; margin-right:auto;}
+.g-page .cs-gate-content > .deck-feature{max-width:860px; margin:clamp(26px, 3.5vw, 48px) auto;}
+/* Animated overlay on a viewer page */
+.sv-page{position:relative;}
+.sv-overlay{position:absolute; height:auto; display:block; pointer-events:none;}

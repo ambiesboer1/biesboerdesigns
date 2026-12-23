@@ -116,3 +116,117 @@
   }, { threshold: [0, 0.5] });
   io.observe(wrap);
 })();
+
+/* Site viewer: thumbnails pick a page; the page scrolls inside a browser window
+   with an always-visible custom scrollbar (native ones hide on Macs and phones). */
+(function () {
+  document.querySelectorAll('.site-viewer').forEach(function (el) {
+    var tabs = Array.prototype.slice.call(el.querySelectorAll('[role="tab"]'));
+    var vp = el.querySelector('.sv-vp'), img = vp.querySelector('img');
+    var rail = el.querySelector('.sv-rail'), th = rail.querySelector('b'), pill = el.querySelector('.sv-pill');
+    var url = el.querySelector('.sv-url span'), host = el.querySelector('.sv-url b'), full = el.querySelector('.sv-full'), cap = el.querySelector('figcaption');
+    var thumbY = 0;
+    // Optional animated overlay for a page (data-ov on its tab): a looping video placed by percentage over the screenshot.
+    var page = document.createElement('div'), ov = null;
+    var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    page.className = 'sv-page'; img.parentNode.insertBefore(page, img); page.appendChild(img);
+    function setOverlay(d) {
+      if (ov) { ov.remove(); ov = null; }
+      if (!d.ov) return;
+      ov = document.createElement('video');
+      ov.className = 'sv-overlay'; ov.muted = true; ov.loop = true; ov.playsInline = true;
+      ov.setAttribute('playsinline', ''); ov.setAttribute('aria-hidden', 'true');
+      if (d.ovPoster) ov.poster = d.ovPoster;
+      ov.src = d.ov;
+      ov.style.left = d.ovX + '%'; ov.style.top = d.ovY + '%'; ov.style.width = d.ovW + '%';
+      page.appendChild(ov);
+      if (!reduceMotion) { var pr = ov.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    }
+    // Password lock (data-locked): only the first page shows until the shared gate password is entered.
+    var lockable = el.hasAttribute('data-locked') && window.csGate;
+    var locked = lockable && !window.csGate.isOpen();
+    var lock = null, cur = 0;
+    if (lockable) {
+      lock = document.createElement('form');
+      lock.className = 'cs-gate-box sv-lock';
+      lock.hidden = true;
+      var lid = 'svlock-' + Math.random().toString(36).slice(2, 8);
+      lock.innerHTML =
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>' +
+        '<p class="cs-gate-title">Password protected</p>' +
+        '<p class="cs-gate-note">Enter the password to see the rest of the site. Don’t have it? <a href="../contact.html?subject=password">Request the password</a>.</p>' +
+        '<div class="cs-gate-row"><label class="sr-only" for="' + lid + '">Password</label>' +
+        '<input id="' + lid + '" type="password" autocomplete="off" placeholder="Password" aria-describedby="' + lid + '-error">' +
+        '<button type="submit" class="btn btn-fill">View</button></div>' +
+        '<p class="cs-gate-error" id="' + lid + '-error" role="alert"></p>';
+      el.querySelector('.sv-vpw').appendChild(lock);
+      lock.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = lock.querySelector('input');
+        if (window.csGate.check(input.value)) window.csGate.open();
+        else {
+          lock.querySelector('.cs-gate-error').textContent = 'That password isn’t right. Try again.';
+          input.setAttribute('aria-invalid', 'true');
+          input.select();
+        }
+      });
+      document.addEventListener('gate:open', function () {
+        locked = false; el.classList.remove('sv-locked');
+        select(tabs[cur]);
+      });
+    }
+    el.classList.toggle('sv-locked', !!locked);
+    if (tabs[0]) setOverlay(tabs[0].dataset);
+    function sync() {
+      var H = rail.clientHeight, max = vp.scrollHeight - vp.clientHeight;
+      var h = Math.max(36, H * vp.clientHeight / Math.max(1, vp.scrollHeight));
+      thumbY = max > 0 ? (H - h) * vp.scrollTop / max : 0;
+      th.style.height = h + 'px';
+      th.style.transform = 'translateY(' + thumbY + 'px)';
+      rail.style.visibility = max > 0 ? '' : 'hidden';
+    }
+    vp.addEventListener('scroll', function () { sync(); if (vp.scrollTop > 4) pill.style.opacity = 0; }, { passive: true });
+    img.addEventListener('load', sync);
+    window.addEventListener('resize', sync);
+    sync();
+    rail.addEventListener('pointerdown', function (e) {
+      var R = rail.getBoundingClientRect(), h = th.offsetHeight, max = vp.scrollHeight - vp.clientHeight;
+      var off = e.target === th ? e.clientY - R.top - thumbY : h / 2;
+      function move(ev) { vp.scrollTop = max * Math.min(1, Math.max(0, (ev.clientY - R.top - off) / (R.height - h))); }
+      move(e);
+      rail.classList.add('drag');
+      rail.setPointerCapture(e.pointerId);
+      rail.onpointermove = move;
+      rail.onpointerup = rail.onpointercancel = function () { rail.onpointermove = null; rail.classList.remove('drag'); };
+    });
+    function select(t, focus) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+      if (focus) t.focus();
+      cur = tabs.indexOf(t);
+      var d = t.dataset;
+      url.textContent = d.path; if (d.host) host.textContent = d.host;
+      vp.setAttribute('aria-labelledby', t.id);
+      if (lock) {
+        var hide = locked && cur > 0;
+        lock.hidden = !hide; vp.hidden = hide; pill.hidden = hide; rail.hidden = hide; full.hidden = hide;
+        cap.hidden = hide || !d.cap;
+        if (hide) return;
+      }
+      img.src = d.src; img.alt = d.alt; img.width = d.w; img.height = d.h;
+      setOverlay(d);
+      url.textContent = d.path; if (d.host) host.textContent = d.host; full.href = d.src;
+      cap.textContent = d.cap; cap.hidden = !d.cap;
+      vp.setAttribute('aria-labelledby', t.id);
+      vp.scrollTop = 0; pill.style.opacity = 1; sync();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault();
+        select(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+})();
