@@ -230,3 +230,29 @@
     });
   });
 })();
+
+/* Laptop + phone thumbnails: work out where the phone and laptop are drawn (the images are
+   letterboxed with object-fit: contain) and set the carousel offsets in pixels. */
+(function () {
+  var stacks = document.querySelectorAll('.dev-stack');
+  if (!stacks.length) return;
+  var PHONE_TO = { x: 0.55, y: 0.57 }, LAPTOP = { x: 0.42, y: 0.45 };
+  function place(st) {
+    var img = st.querySelector('img');
+    if (!img || !img.naturalWidth) return;
+    var bw = st.clientWidth, bh = st.clientHeight, k = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+    var dw = img.naturalWidth * k, dh = img.naturalHeight * k, x0 = (bw - dw) / 2, y0 = (bh - dh) / 2;
+    var px = x0 + dw * parseFloat(st.dataset.ox), py = y0 + dh * parseFloat(st.dataset.oy);
+    st.style.setProperty('--pdx', ((PHONE_TO.x - parseFloat(st.dataset.ox)) * dw) + 'px');
+    st.style.setProperty('--pdy', ((PHONE_TO.y - parseFloat(st.dataset.oy)) * dh) + 'px');
+    st.style.setProperty('--ldx', (-0.13 * dw) + 'px');
+    st.style.setProperty('--ldy', (-0.06 * dh) + 'px');
+    st.querySelector('.dev-p .dev-y').style.transformOrigin = px + 'px ' + py + 'px';
+    st.querySelector('.dev-l .dev-y').style.transformOrigin = (x0 + dw * LAPTOP.x) + 'px ' + (y0 + dh * LAPTOP.y) + 'px';
+  }
+  stacks.forEach(function (st) {
+    var img = st.querySelector('img');
+    if (img.complete) place(st); else img.addEventListener('load', function () { place(st); });
+  });
+  window.addEventListener('resize', function () { stacks.forEach(place); });
+})();
