@@ -515,7 +515,7 @@ a.g-media:focus-visible{outline:3px solid var(--accent); outline-offset:4px;}
 .gw-stage{position:relative;}
 .gw-stage::after{
   content:""; position:absolute; inset:0; pointer-events:none; z-index:1; border-radius:inherit;
-  background:linear-gradient(43deg, rgba(255,255,255,0) 39%, rgba(255,255,255,.4) 47.5%, rgba(255,255,255,.16) 52%, rgba(255,255,255,0) 59%);
+  background:linear-gradient(43deg, rgba(255,255,255,0) 39%, rgba(255,255,255,.2) 47.5%, rgba(255,255,255,.08) 52%, rgba(255,255,255,0) 59%);
   background-size:260% 100%; background-position:130% 0; background-repeat:no-repeat; opacity:0;
 }
 .gw-card:hover .gw-stage::after{animation:gw-glint-hover 1.4s cubic-bezier(.4,.1,.2,1) 1;}
