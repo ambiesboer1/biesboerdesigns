@@ -158,9 +158,9 @@
   .photo-block figcaption b{position:absolute; top:14px; left:14px; z-index:1; padding:5px 13px; border-radius:999px; background:#fff; font-family:'Raleway',sans-serif; font-size:0.72rem; letter-spacing:1px; text-transform:uppercase; color:var(--ink);}
   @media (prefers-reduced-motion:reduce){ .photo-block{transition:none;} }
   .origin-more{display:grid; grid-template-columns:1fr; gap:26px; margin-top:26px;}
-  .origin-more .clay{padding:30px;}
-  .origin-more h2{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.2rem; margin-bottom:8px;}
-  .origin-more p{color:var(--sub); font-size:0.95rem; margin-bottom:16px;}
+  .origin-more .clay{padding:52px 56px;}
+  .origin-more h2{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.2rem; margin-bottom:12px;}
+  .origin-more p{color:var(--sub); font-size:0.95rem; margin-bottom:28px;}
   .chip-list{display:flex; flex-wrap:wrap; gap:10px; list-style:none; padding:0; margin:0;}
   .chip-list li{padding:7px 14px; border-radius:999px; font-size:0.88rem; font-weight:600; color:var(--ink);}
   .values li:nth-child(5n+1){background:var(--mint);}
@@ -181,7 +181,7 @@
 /* Playful tags: leaf-shaped values that tilt on hover; fun facts with icons that turn pastel and leaf-shaped on hover */
 /* What I live by: the five words as big pastel leaves in different sizes, staggered up and down like a word cloud */
 .chip-list li{--y:0px;}
-.values{justify-content:center; align-items:center; gap:8px 8px; padding:14px 0 6px; max-width:640px; margin:0 auto;}
+.values{justify-content:center; align-items:center; gap:12px 10px; padding:18px 0 12px; max-width:640px; margin:0 auto;}
 .values li{font-family:'Raleway',sans-serif; font-weight:800; letter-spacing:-0.5px; line-height:1; padding:.42em .8em; border-radius:.22em .9em .22em .9em;
   transform:translateY(var(--y)); transition:border-radius .5s cubic-bezier(.45,0,.2,1), transform .3s cubic-bezier(.3,1.5,.5,1);}
 .values li:nth-child(even){border-radius:.9em .22em .9em .22em;}
@@ -220,7 +220,7 @@
 .value-meaning[hidden]{display:none !important;}
 /* Desktop: the word cloud on the left, the meaning panel on the right */
 @media (min-width:861px){
-  .values-wrap{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:32px; align-items:center;}
+  .values-wrap{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:48px; align-items:center; margin-top:12px;}
   .values-wrap .values{max-width:none; margin:0;}
   .values-wrap .value-meaning{margin:0; max-width:none; min-height:190px; display:flex; flex-direction:column; justify-content:center; padding:24px 28px; border-radius:18px 64px 18px 64px;}
   .value-meaning .t{font-size:1.08rem;}
@@ -243,7 +243,7 @@
 @media (prefers-reduced-motion:reduce){ .chip-list.pop li{opacity:1; transform:translateY(var(--y));} .chip-list.pop.in li{animation:none;} .values li, .facts li{transition:none;} }
 
 /* Wayback Machine: a button cycles through images of my earlier work with a little time-warp */
-.wayback{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:44px; align-items:center; padding:40px 44px;}
+.wayback{display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.7fr); gap:52px; align-items:center; padding:40px 44px;}
 .wb-copy p{color:var(--sub); font-size:1rem; line-height:1.6; margin:0 0 22px;}
 .wb-copy .btn{border:none; cursor:pointer; font:inherit; font-weight:700;}
 .wb-copy .wb-count{margin:14px 0 0; font-size:.85rem; font-weight:600; min-height:1.4em;}
@@ -278,7 +278,25 @@
 .wb-cap{margin-top:26px; font-size:.95rem; color:var(--sub); line-height:1.5;}
 .wb-link{display:block; width:fit-content; margin-top:8px; font-weight:700; color:#5b3fc4; text-decoration:none;} .wb-link:hover{text-decoration:underline;}
 .wb-cap b{display:block; color:var(--ink); font-family:'Raleway',sans-serif; font-size:1.05rem; margin-bottom:2px;}
-.wb-cap[hidden], .wb-img[hidden], .wb-idle[hidden]{display:none;}
+.wb-cap[hidden], .wb-img[hidden], .wb-idle[hidden], .wb-zoom[hidden]{display:none;}
+/* View larger: the frame crops to 4:3, so a lightbox shows the whole piece */
+.wb-frame.has-art{cursor:zoom-in;}
+.wb-zoom{position:absolute; right:12px; bottom:12px; z-index:5; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.7); color:#3d3a52; cursor:pointer; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); opacity:.55; transition:opacity .2s, background .2s;}
+.wb-frame:hover .wb-zoom, .wb-zoom:hover, .wb-zoom:focus-visible{opacity:1; background:rgba(255,255,255,.92);}
+@media (hover:none){ .wb-zoom{opacity:.85;} }
+.wb-zoom:focus-visible{outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 6px #6a48e0;}
+.wb-zoom svg{width:14px; height:14px;}
+.wb-lb{border:0; padding:0; margin:auto; background:transparent; max-width:min(1200px,94vw); max-height:94vh; overflow:visible;}
+.wb-lb::backdrop{background:rgba(24,22,38,.93); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);}
+.wb-lb-inner{display:flex; flex-direction:column; align-items:center; gap:14px;}
+.wb-lb-media{display:block; max-width:min(1200px,94vw); max-height:calc(94vh - 110px); width:auto; height:auto; border-radius:14px; box-shadow:0 24px 60px rgba(0,0,0,.4); background:var(--lb-bg,#fff);}
+.wb-lb-cap{max-width:min(760px,90vw); text-align:center; color:#ecebf5; font-size:.95rem; line-height:1.5; margin:0;}
+.wb-lb-cap b{display:block; color:#fff; font-family:'Raleway',sans-serif; font-size:1.1rem; margin-bottom:2px;}
+.wb-lb-close{position:fixed; top:16px; right:16px; width:44px; height:44px; padding:0; display:flex; align-items:center; justify-content:center; border:0; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; cursor:pointer;}
+.wb-lb-close svg{display:block;}
+.wb-lb-close:hover{background:rgba(255,255,255,.26);} .wb-lb-close:focus-visible{outline:3px solid #fff; outline-offset:2px;}
+.wb-lb[open]{animation:wb-lb-in .25s ease-out;} @keyframes wb-lb-in{from{opacity:0; transform:scale(.97);}}
+@media (prefers-reduced-motion:reduce){ .wb-lb[open]{animation:none;} }
 /* Bucky's propeller spins: a face-on propeller rotates inside a wrapper squashed to match the plane's 3/4 angle */
 .wb-overlay{position:absolute; aspect-ratio:1; transform:translate(-50%,-50%) scaleX(var(--sq,1)); pointer-events:none;}
 .wb-overlay img{display:block; width:100%; height:100%; animation:wb-prop .75s linear infinite;}
@@ -314,7 +332,7 @@
 /* The scoreboard animation plays on the mockup's screen as a silent loop */
 .wb-video{position:absolute; object-fit:cover; pointer-events:none; background:#000;}
 @media (prefers-reduced-motion:reduce){ .wb-wind{display:none;} .wb-wave, .wb-overlay img, .wb-clouds span{animation:none;} .wb-clouds .cl1{left:8%;} .wb-clouds .cl2{left:62%;} .wb-clouds .cl3{left:56%;} .wb-clouds .cl4{left:14%;} }
-@media (max-width:860px){ .wayback{grid-template-columns:1fr; gap:30px; padding:30px 24px;} .wb-frame, .wb-screen::before{border-radius:14px 48px 14px 48px;} }
+@media (max-width:860px){ .origin-more .clay{padding:36px 24px;} .wayback{grid-template-columns:1fr; gap:30px; padding:30px 24px;} .wb-frame, .wb-screen::before{border-radius:14px 48px 14px 48px;} }
 @media (prefers-reduced-motion:reduce){ .tc .dots i{animation:none;} .wb-ring{display:none;} }
 
 /* Two truths and a lie: three facts at a time, two true and one lie. Pick the lie, then ask for another round.
@@ -322,7 +340,7 @@
 .fib-game{display:none; margin-top:6px;}
 .js-fib .fib-game{display:block;}
 .js-fib .facts{display:none;}
-.fib-cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:18px;}
+.fib-cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:30px;}
 .fib-card{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:14px; min-height:150px; padding:22px; border:none; cursor:pointer; text-align:left;
   font:700 1.05rem/1.35 'Raleway',sans-serif; color:var(--ink); background:var(--c); border-radius:12px 44px 12px 44px;
   box-shadow:6px 8px 18px var(--shadow-d); transition:transform .25s cubic-bezier(.3,1.5,.5,1), border-radius .6s cubic-bezier(.45,0,.2,1), opacity .3s;}
@@ -344,7 +362,7 @@
 .fib-cards.deal .fib-card{animation:deal .5s cubic-bezier(.3,1.4,.5,1) backwards;}
 .fib-cards.deal .fib-card:nth-child(2){animation-delay:.08s;} .fib-cards.deal .fib-card:nth-child(3){animation-delay:.16s;}
 @keyframes deal{from{opacity:0; transform:translateY(18px) scale(.9) rotate(-3deg);}}
-.fib-foot{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:22px; min-height:48px;}
+.fib-foot{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:36px; min-height:48px;}
 .fib-msg{font-weight:500; color:var(--ink) !important; margin:0 !important; max-width:640px;}
 .fib-msg b{font-weight:800;}
 .fib-score{color:var(--sub); font-size:.85rem; margin:0 !important;}
@@ -546,12 +564,17 @@
               <p class="tc-joke">Roads? Where we’re going, we don’t need roads.</p>
             </div>
             <img class="wb-img" alt="" hidden>
+            <button type="button" class="wb-zoom" title="View larger" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span class="visually-hidden">View larger</span></button>
           </div>
           <figcaption class="wb-cap" hidden><b></b><span></span></figcaption>
         </figure>
       </div>
     </div>
   </section>
+  <dialog class="wb-lb" aria-label="Artwork, larger view">
+    <button type="button" class="wb-lb-close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="wb-lb-inner"><div class="wb-lb-slot"></div><p class="wb-lb-cap"><b></b><span></span></p></div>
+  </dialog>
 </main>
 
 
@@ -581,7 +604,23 @@
     {src:'images/about/wayback/css-zen-garden.webp', t:'CSS Zen Garden', c:'My take on the CSS Zen Garden challenge, where designers restyle the same HTML using only CSS. Mine turned it into a pixel-art castle kingdom. I made it as an example for the web design class I taught at OSU in about 3 hours.', link:'wayback/css-zen-garden/index.html', linkText:'See it live', alt:'Pixel-art web page with a sunglasses-wearing sun, a gray castle with yellow flags, pixel trees, and the title CSS Zen Garden in purple pixel type', pos:'90% 50%'},
     {src:'images/about/wayback/lets-go-buckeyes.webp', t:'ERMAHGERD! Berkeryes!', c:'A kinetic type animation I made for the Ohio State football stadium’s scoreboard to get the crowd pumped up at Buckeye games. 2013.', link:'https://vimeo.com/67318305', linkText:'See it on Vimeo', alt:'Stadium scoreboard mockup at night showing glowing red script that reads let’s go buckeyes over a dark textured wall of repeated BUCKEYES type', bg:'#1e212e', video:{src:'images/about/wayback/berkeryes-loop.mp4', x:10, y:30.22, w:80, h:39.67}}
   ];
-  var deck=[], seen=0, busy=false;
+  var deck=[], seen=0, busy=false, cur=null;
+  var zoom=document.querySelector('.wb-zoom'), lb=document.querySelector('.wb-lb'), slot=lb.querySelector('.wb-lb-slot');
+  function openLB(){
+    if(!cur || typeof lb.showModal!=='function') return;
+    var full=cur.video && cur.video.w===100 && cur.video.h===100 && !reduce, m;
+    if(full){ m=document.createElement('video'); m.src=cur.video.src; m.muted=true; m.loop=true; m.autoplay=true; m.playsInline=true; m.setAttribute('aria-label',cur.alt); }
+    else { m=document.createElement('img'); m.src=cur.src; m.alt=cur.alt; }
+    m.className='wb-lb-media'; m.style.setProperty('--lb-bg',cur.bg||'#fff');
+    slot.innerHTML=''; slot.appendChild(m);
+    lb.querySelector('.wb-lb-cap b').textContent=cur.t; lb.querySelector('.wb-lb-cap span').textContent=cur.c;
+    lb.showModal(); if(full) m.play().catch(function(){});
+  }
+  zoom.addEventListener('click',function(e){ e.stopPropagation(); openLB(); });
+  frame.addEventListener('click',function(){ if(cur && !busy) openLB(); });
+  lb.querySelector('.wb-lb-close').addEventListener('click',function(){ lb.close(); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) lb.close(); });
+  lb.addEventListener('close',function(){ slot.innerHTML=''; zoom.focus(); });
   // Time-machine dashboard
   var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   function pad(n){ return (n<10?'0':'')+n; }
@@ -598,7 +637,7 @@
   ITEMS.forEach(function(it){ var p=new Image(); go.addEventListener('pointerenter',function once(){ p.src=it.src; go.removeEventListener('pointerenter',once); }); });
   function show(it){
     if(yearTimer){ clearInterval(yearTimer); yearTimer=null; }
-    idle.hidden=true; img.hidden=false; cap.hidden=false;
+    idle.hidden=true; img.hidden=false; cap.hidden=false; cur=it; zoom.hidden=false; frame.classList.add('has-art');
     img.src=it.src; img.alt=it.alt; img.style.objectPosition=it.pos||'50% 50%'; img.style.objectFit=it.fit||'cover';
     frame.style.background=it.bg||'#fff';
     cap.querySelector('b').textContent=it.t; cap.querySelector('span').textContent=it.c;
