@@ -636,3 +636,13 @@ a.g-media:focus-visible{outline:3px solid var(--accent); outline-offset:4px;}
 .now-line{display:flex; align-items:center; gap:10px; margin:18px 0 0; font-size:.9rem; font-weight:600; color:var(--sub);}
 .now-line .now-tag{margin-left:0; padding:5px 12px 5px 10px; font-size:.72rem;}
 @media (prefers-reduced-motion:reduce){ .now-tag i{animation:none;} }
+
+/* Defined terms: a dotted underline marks a term; hovering, focusing, or tapping it shows a short definition card */
+.def{position:relative; display:inline;}
+.def-term{all:unset; cursor:help; color:inherit; font-weight:600; border-bottom:2px dotted #6a48e0; padding:0 1px; line-height:1.2;}
+.def-term:hover, .def-term:focus-visible{color:#5b3fc4; background:rgba(106,72,224,.08);}
+.def-term:focus-visible{outline:2px solid #6a48e0; outline-offset:2px;}
+.def-pop{position:absolute; left:50%; bottom:calc(100% + 10px); z-index:20; width:max-content; max-width:min(280px,78vw); padding:12px 14px; border-radius:12px 32px 12px 32px; background:#2e2b45; color:#fff; font-size:.86rem; font-weight:500; line-height:1.45; box-shadow:0 12px 28px rgba(46,43,69,.25); opacity:0; visibility:hidden; transform:translate(-50%,4px); transition:opacity .18s, transform .18s, visibility .18s; pointer-events:none;}
+.def-pop::after{content:""; position:absolute; left:50%; top:100%; margin-left:-7px; border:7px solid transparent; border-top-color:#2e2b45;}
+.def:hover .def-pop, .def-term:focus-visible + .def-pop, .def.open .def-pop{opacity:1; visibility:visible; transform:translate(-50%,0);}
+@media (prefers-reduced-motion:reduce){ .def-pop{transition:none;} }

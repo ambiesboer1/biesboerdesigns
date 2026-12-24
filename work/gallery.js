@@ -256,3 +256,17 @@
   });
   window.addEventListener('resize', function () { stacks.forEach(place); });
 })();
+
+/* Defined terms: tap or click toggles the definition card (iOS doesn't focus buttons on tap); tap elsewhere or Esc closes */
+(function(){
+  if(!document.querySelector('.def')) return;
+  function closeAll(except){ document.querySelectorAll('.def.open').forEach(function(d){ if(d!==except){ d.classList.remove('open'); d.querySelector('.def-term').setAttribute('aria-expanded','false'); } }); }
+  document.querySelectorAll('.def-term').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.def-term');
+    if(!b){ closeAll(null); return; }
+    var d=b.parentNode, open=!d.classList.contains('open');
+    closeAll(d); d.classList.toggle('open',open); b.setAttribute('aria-expanded',String(open));
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeAll(null); });
+})();
