@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T43GPL7D');</script>
 <!-- End Google Tag Manager -->
@@ -26,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="work.css">
 <link rel="stylesheet" href="gallery.css?v=20261224b">
+<link rel="stylesheet" href="../theme.css?v=8">
 </head>
 <body class="g-page">
 <!-- Google Tag Manager (noscript) -->
@@ -128,10 +130,10 @@
           <li><strong>Content Review Agent:</strong> self-evaluates the content across those same areas and uses heuristics to score the work as must fix, should fix, or consider fixing.</li>
         </ul>
         <figure class="cs-figure bare">
-          <a class="zoom frame" href="../images/work/the-design-engine/content-design-agent.svg"><img src="../images/work/the-design-engine/content-design-agent.svg" alt="Illustration of a cheerful robot holding a pencil next to a content design agent window that reads “Writing content…” while it checks that the content is clear, readable, human, and on-brand" width="1200" height="530" loading="lazy" decoding="async"></a>
+          <a class="zoom frame" href="../images/work/the-design-engine/content-design-agent.svg"><img class="theme-light-img" src="../images/work/the-design-engine/content-design-agent.svg" alt="Illustration of a cheerful robot holding a pencil next to a content design agent window that reads “Writing content…” while it checks that the content is clear, readable, human, and on-brand" width="1200" height="530" loading="lazy" decoding="async"><img class="theme-dark-img" src="../images/work/the-design-engine/content-design-agent-dark.svg" alt="" width="1200" height="530" loading="lazy" decoding="async" aria-hidden="true"></a>
         </figure>
         <figure class="cs-figure bare">
-          <a class="zoom frame" href="../images/work/the-design-engine/content-review-agent.svg"><img src="../images/work/the-design-engine/content-review-agent.svg" alt="Animated illustration of a curious robot sweeping a magnifying glass over a content review agent window that scores the work as must fix 0, should fix 1, and consider fixing 2, then shows review passed" width="1200" height="530" loading="lazy" decoding="async"></a>
+          <a class="zoom frame" href="../images/work/the-design-engine/content-review-agent.svg"><img class="theme-light-img" src="../images/work/the-design-engine/content-review-agent.svg" alt="Animated illustration of a curious robot sweeping a magnifying glass over a content review agent window that scores the work as must fix 0, should fix 1, and consider fixing 2, then shows review passed" width="1200" height="530" loading="lazy" decoding="async"><img class="theme-dark-img" src="../images/work/the-design-engine/content-review-agent-dark.svg" alt="" width="1200" height="530" loading="lazy" decoding="async" aria-hidden="true"></a>
         </figure>
         <ul class="skills" aria-label="Skills applied"><li class="skills-label" aria-hidden="true">Skills applied</li><li data-p="design">agentic systems</li><li data-p="design">prompt engineering</li><li data-p="design">generative AI</li><li data-p="content">content design systems</li></ul>
         <h3>AI workflow and LLM orchestration</h3>
@@ -192,5 +194,6 @@
 <script src="work.js?v=20261223c"></script>
 <script src="gallery.js?v=20261224a"></script>
 <script src="../doxie.js"></script>
+<script src="../theme.js?v=2"></script>
 </body>
 </html>

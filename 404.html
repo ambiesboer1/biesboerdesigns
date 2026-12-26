@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T43GPL7D');</script>
 <!-- End Google Tag Manager -->
@@ -55,6 +56,7 @@
 .skip-link:focus{position:fixed; top:12px; outline:3px solid #5b3fc4; outline-offset:2px;}
 main:focus{outline:none;}
 </style>
+<link rel="stylesheet" href="theme.css?v=8">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -86,5 +88,6 @@ main:focus{outline:none;}
       '<div class="dog"><span class="huh">?</span>' + Doxie.svg('bootsy', 80, { size: 1.5, flip: true }) + '</div>';
   }
 </script>
+<script src="theme.js?v=2"></script>
 </body>
 </html>

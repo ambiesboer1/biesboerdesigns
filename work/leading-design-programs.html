@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T43GPL7D');</script>
 <!-- End Google Tag Manager -->
@@ -26,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="work.css">
 <link rel="stylesheet" href="gallery.css?v=20261224b">
+<link rel="stylesheet" href="../theme.css?v=8">
 </head>
 <body class="g-page">
 <!-- Google Tag Manager (noscript) -->
@@ -360,7 +362,7 @@
           <span class="ttl">The Design Engine</span>
           <span class="go" aria-hidden="true">→</span>
         </span>
-        <span class="g-media g-fit" style="background:#e8ebf4"><img src="../images/work/the-design-engine/thumb.svg" alt="" loading="lazy" decoding="async"></span>
+        <span class="g-media g-fit" style="background:#e8ebf4"><img class="theme-light-img" src="../images/work/the-design-engine/thumb.svg" alt="" loading="lazy" decoding="async"><img class="theme-dark-img" src="../images/work/the-design-engine/thumb-dark.svg?v=2" alt="" loading="lazy" decoding="async" aria-hidden="true"></span>
       </a>
     </div>
   </nav>
@@ -371,5 +373,6 @@
 <script src="work.js?v=20261223c"></script>
 <script src="gallery.js?v=20261224a"></script>
 <script src="../doxie.js"></script>
+<script src="../theme.js?v=2"></script>
 </body>
 </html>
