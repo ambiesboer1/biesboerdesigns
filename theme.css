@@ -172,3 +172,64 @@ html[data-theme="dark"] .tc-cells{background:linear-gradient(#17152a,#100f1e);}
 html[data-theme="dark"] .wb-zoom{background:rgba(255,255,255,.14); color:#fff;}
 html[data-theme="dark"] .wb-link{color:var(--accent-2);}
 html[data-theme="dark"] .tc-joke{color:#c9bbf5;}
+
+/* "Open to roles" pill: translucent on the dark card so the text keeps strong contrast */
+html[data-theme="dark"] .resume-copy .open-to{background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); color:#e9e6f5;}
+
+/* ---------- Home + About leaves: pastels at night with a soft neon glow ---------- */
+html[data-theme="dark"] body{
+  --g-mint:174,241,214; --g-lav:201,187,245; --g-peach:255,201,168; --g-sky:174,220,249; --g-rose:246,198,224;
+}
+/* glow recipe: thin bright rim + tight glow + wide halo */
+html[data-theme="dark"] body .stat-pill,
+html[data-theme="dark"] body .values li,
+html[data-theme="dark"] body .fib-cards .fib-card{
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.48), 0 0 9px rgba(var(--g),.65), 0 0 26px rgba(var(--g),.38) !important;
+}
+/* Home stat leaves */
+html[data-theme="dark"] body .stat-pill.stat-mint{--c:var(--mint); --g:var(--g-mint); background:var(--mint);}
+html[data-theme="dark"] body .stat-pill.stat-lav{--c:var(--lav); --g:var(--g-lav); background:var(--lav);}
+html[data-theme="dark"] body .stat-pill.stat-peach{--c:var(--peach); --g:var(--g-peach); background:var(--peach);}
+html[data-theme="dark"] body .stat-pill.stat-sky{--c:var(--sky); --g:var(--g-sky); background:var(--sky);}
+html[data-theme="dark"] body .stat-pill.stat-rose{--c:var(--rose); --g:var(--g-rose); background:var(--rose);}
+html[data-theme="dark"] body .stat-pill.stat-mint .num{color:#1f8f66;}
+html[data-theme="dark"] body .stat-pill.stat-lav .num{color:#5b3fc4;}
+html[data-theme="dark"] body .stat-pill.stat-peach .num{color:#c2651f;}
+html[data-theme="dark"] body .stat-pill.stat-sky .num{color:#435dd5;}
+html[data-theme="dark"] body .stat-pill.stat-rose .num{color:#c23a82;}
+html[data-theme="dark"] body .stat-pill .label{color:#2a2740;}
+html[data-theme="dark"] body .stat-link{background:rgba(255,255,255,.6); color:#2a2740;}
+html[data-theme="dark"] body .stat-link:hover, html[data-theme="dark"] body .stat-link:focus-visible{background:#fff; color:#2a2740;}
+/* Photo leaves: pastel block behind the photo glows */
+html[data-theme="dark"] body #philosophy-teaser .speaking-thumb-frame::before,
+html[data-theme="dark"] body .philosophy-photo-frame::before{background:var(--lav); box-shadow:0 0 13px rgba(var(--g-lav),.6), 0 0 36px rgba(var(--g-lav),.3);}
+html[data-theme="dark"] body .photo-block::before{background:var(--mint); box-shadow:0 0 13px rgba(var(--g-mint),.6), 0 0 36px rgba(var(--g-mint),.3);}
+html[data-theme="dark"] body .photo-block:nth-child(2)::before{background:var(--lav); box-shadow:0 0 13px rgba(var(--g-lav),.6), 0 0 36px rgba(var(--g-lav),.3);}
+html[data-theme="dark"] body .wb-screen::before{background:var(--mint); box-shadow:0 0 13px rgba(var(--g-mint),.6), 0 0 36px rgba(var(--g-mint),.3);}
+/* What I live by */
+html[data-theme="dark"] body .values li{color:#2a2740;}
+html[data-theme="dark"] body .values li:nth-child(5n+1){background:var(--mint); color:#2a2740; --g:var(--g-mint);}
+html[data-theme="dark"] body .values li:nth-child(5n+2){background:var(--lav); color:#2a2740; --g:var(--g-lav);}
+html[data-theme="dark"] body .values li:nth-child(5n+3){background:var(--peach); color:#2a2740; --g:var(--g-peach);}
+html[data-theme="dark"] body .values li:nth-child(5n+4){background:var(--sky); color:#2a2740; --g:var(--g-sky);}
+html[data-theme="dark"] body .values li:nth-child(5n+5){background:#f6c6e0; color:#2a2740; --g:var(--g-rose);}
+html[data-theme="dark"] body .value-meaning:not(.hint), html[data-theme="dark"] body .value-meaning:not(.hint) *{color:#2a2740;}
+html[data-theme="dark"] body .value-meaning:not(.hint) .w{color:#6a48e0;}
+/* Two truths and a lie */
+html[data-theme="dark"] body .fib-cards .fib-card{color:#2a2740;}
+html[data-theme="dark"] body .fib-cards .fib-card[style*="mint"]{background:var(--mint); --g:var(--g-mint);}
+html[data-theme="dark"] body .fib-cards .fib-card[style*="lav"]{background:var(--lav); --g:var(--g-lav);}
+html[data-theme="dark"] body .fib-cards .fib-card[style*="peach"]{background:var(--peach); --g:var(--g-peach);}
+html[data-theme="dark"] body .fib-cards .fib-card[style*="sky"]{background:var(--sky); --g:var(--g-sky);}
+html[data-theme="dark"] body .fib-cards .fib-card[style*="f6c6e0"]{background:#f6c6e0; --g:var(--g-rose);}
+html[data-theme="dark"] body .fib-cards .fib-card .ic{background:rgba(255,255,255,.7); color:#6a48e0;}
+html[data-theme="dark"] body .fib-cards .fib-card.is-fib.shown{background:#3d3a52; color:#fff; --g:var(--g-rose);}
+html[data-theme="dark"] body .fib-cards .fib-card.is-fib.shown .verdict{background:#f6c6e0; color:#2a2740;}
+html[data-theme="dark"] body .fib-result{background:linear-gradient(120deg, var(--sky), var(--lav) 55%, #f6c6e0); box-shadow:0 0 13px rgba(var(--g-lav),.6), 0 0 36px rgba(var(--g-lav),.3);}
+html[data-theme="dark"] body .fib-result p{color:#2a2740 !important;}
+/* fun facts hover */
+html[data-theme="dark"] body .facts li:nth-child(5n+1):hover{background:var(--mint); color:#2a2740; box-shadow:0 0 16px rgba(var(--g-mint),.5);}
+html[data-theme="dark"] body .facts li:nth-child(5n+2):hover{background:var(--lav); color:#2a2740; box-shadow:0 0 16px rgba(var(--g-lav),.5);}
+html[data-theme="dark"] body .facts li:nth-child(5n+3):hover{background:var(--peach); color:#2a2740; box-shadow:0 0 16px rgba(var(--g-peach),.5);}
+html[data-theme="dark"] body .facts li:nth-child(5n+4):hover{background:var(--sky); color:#2a2740; box-shadow:0 0 16px rgba(var(--g-sky),.5);}
+html[data-theme="dark"] body .facts li:nth-child(5n+5):hover{background:#f6c6e0; color:#2a2740; box-shadow:0 0 16px rgba(var(--g-rose),.5);}

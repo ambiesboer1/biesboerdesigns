@@ -1,6 +1,10 @@
 // Night mode: adds a moon/sun button to the header and remembers the choice across pages.
 // The page sets data-theme before first paint with a tiny inline script in <head>, so there is no flash.
 (function () {
+  // Footer copyright year stays current (rolls to the new year on Jan 1).
+  var yr = String(new Date().getFullYear());
+  document.querySelectorAll('.cy').forEach(function (el) { el.textContent = yr; });
+
   var root = document.documentElement, KEY = 'theme';
   var inner = document.querySelector('.header-inner');
   if (!inner) return;
