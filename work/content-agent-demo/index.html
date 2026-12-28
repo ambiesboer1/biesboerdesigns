@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../../images/favicon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demo-site.css?v=6">
+<link rel="stylesheet" href="demo-site.css?v=11">
 <style>
 :root{--ink:var(--s-ink); --sub:var(--s-sub); --line:var(--s-line); --bg:var(--s-bg); --card:var(--s-card); --p1:#8558e3; --p2:#6a48e0; --p3:#435dd5;}
 *{box-sizing:border-box;}
@@ -104,7 +104,7 @@ h2.sec{font:800 1.6rem 'Raleway', sans-serif; margin:0 0 16px;}
       <div class="thumb" style="background:linear-gradient(135deg,#dff1f0,#fde9e2)" aria-hidden="true">
         <div class="phone"><div class="scr"><div class="mb">quillo<b>●</b></div><div class="mc"><i style="width:70%"></i><i></i><u></u><u></u><u></u><em></em></div></div></div>
       </div>
-      <div class="card-body"><span class="kind">Consumer mobile wallet</span><h3>Quillo Wallet+</h3><p>Onboarding, sending money, card controls, and a stack of notifications.</p><span class="go">Start the demo →</span></div>
+      <div class="card-body"><span class="kind">Consumer mobile wallet</span><h3>Quillo Wallet+</h3><p>One app for all your wallets: onboarding, sending money from Venmo or Cash App, card controls, and notifications.</p><span class="go">Start the demo →</span></div>
     </a>
     <a class="card" href="tallyo.html">
       <div class="thumb" style="background:linear-gradient(135deg,#efe5f6,#fbe4ee)" aria-hidden="true">
@@ -116,14 +116,16 @@ h2.sec{font:800 1.6rem 'Raleway', sans-serif; margin:0 0 16px;}
 
   <section class="hiw" aria-labelledby="howTitle">
   <div class="hiw-head"><span class="hiw-eyebrow">Behind the demo</span><h2 id="howTitle">How the content agent works</h2>
-    <p>The agent turns a design system’s content guidance into rules it can check. Then it rewrites every string and shows its work.</p></div>
+    <p>This demo shows how the Design Engine’s content agent works in a simplified way. It follows rules taken from the Visa Product Design System and rewrites every piece of text to match them.</p></div>
   <div class="hiw-grid">
     <div class="hiw-card hiw-big">
-      <div class="hiw-stat"><b>56</b><span>rules</span></div>
+      <span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m8.5 10.5 1.3 1.3 2.4-2.5M8.5 15.5l1.3 1.3 2.4-2.5M14 10.5h2M14 15.5h2"/></svg></span>
+      <h3>56 content rules</h3>
       <p>Each content guideline in the public <a href="https://design.visa.com/content" target="_blank" rel="noopener">Visa Product Design System</a> became short, numbered rules, like <code>GR4</code> for sentence case or <code>MS7</code> for error messages.</p>
       <ul class="hiw-chips" aria-label="Guidelines covered"><li>Voice and tone</li><li>Readability</li><li>Grammar</li><li>Messaging</li><li>Inclusive language</li><li>Accessible text</li><li>Forms</li><li>Card input</li><li>Passcodes</li><li>Feedback</li></ul>
+      <p class="hiw-note"><b>A simplified version for this demo.</b> The real agent works from a more sophisticated heuristic checklist and cross-checks its work against the design system itself.</p>
     </div>
-    <div class="hiw-card"><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l8.3 8.3a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0l-8.3-8.3a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.3" class="f"/></svg></span><h3>Every fix cites a rule</h3><p>The agent checked every string against the library, rewrote it, and cited the rules it applied. The demos replay its output.</p></div>
+    <div class="hiw-card"><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l8.3 8.3a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0l-8.3-8.3a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.3" class="f"/></svg></span><h3>Content rewritten to align to the rules</h3><p>I originally wrote the Visa Product Design System’s content guidelines, and the agent’s rules come from them. In this simulated demo, the agent rewrites every string to follow the 56 content rules, with a citation and an explanation for each change.</p></div>
     <div class="hiw-card"><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.7 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.2" class="f"/><circle cx="10" cy="7.5" r="1.2" class="f"/><circle cx="14.5" cy="7.5" r="1.2" class="f"/></svg></span><h3>Brand integrity kept</h3><p>The improved version appears in a shadcn-style UI that keeps each company’s branding and color scheme. This simulates how the rest of the Design Engine aligns experiences to the visual side of the Visa Product Design System.</p></div>
   </div>
   <div class="hiw-real">
@@ -134,6 +136,8 @@ h2.sec{font:800 1.6rem 'Raleway', sans-serif; margin:0 0 16px;}
       <li><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.8 6.6 1.3 1.3L7.6 5.3M3.8 12.1l1.3 1.3 2.5-2.6M3.8 17.6l1.3 1.3 2.5-2.6"/></svg></span><div><b>More rules</b><span>Extra coverage for navigation, accessible text, terminal punctuation, page descriptions, and other optimizations that surfaced in testing.</span></div></li>
       <li><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.8 10.7 1.9 1.9 3.5-3.7"/></svg></span><div><b>An additional content review agent</b><span>A second agent reviews the work against a quality rubric before anyone sees it.</span></div></li>
       <li><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="17.5" r="2.3"/><circle cx="19" cy="17.5" r="2.3"/><circle cx="12" cy="12.5" r="1.6" class="f"/><path d="M12 7.3v3.6M10.7 13.6 6.8 16.3M13.3 13.6l3.9 2.7"/></svg></span><div><b>A team of other agents</b><span>Many more agents improve other parts of the design, such as accessibility, visual design, and alignment to the Visa brand.</span></div></li>
+      <li><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span><div><b>Knowledge that grows</b><span>It uses machine learning and stores what it learns, so each new feature builds on everything it has learned before.</span></div></li>
+      <li><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span><div><b>A bigger ecosystem</b><span>It’s part of the Visa Agentic Toolchain, a process greater than the sum of its parts. Developer agents, release agents, and more help teams build new products and ship features in existing ones.</span></div></li>
     </ul>
   </div>
   <div class="hiw-human"><p><strong>An agent like this will never replace human content strategists or designers.</strong> Only people know how to set up and run agents well, judge whether the work fits the product’s overall requirements and intent, and bring the final creative touches.</p></div>

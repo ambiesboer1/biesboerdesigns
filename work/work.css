@@ -825,7 +825,17 @@ main:focus{outline:none;}
 @keyframes ca-twinkle{50%{opacity:.35; transform:scale(.7);}}
 html[data-theme="dark"] .ca-thumb{background:radial-gradient(circle at 30% 30%, #1e3150, #2a2552 60%, #173a3a); border-color:rgba(255,255,255,.08);}
 html[data-theme="dark"] .ca-agent-name{color:#d9ccff;}
-@media (max-width:640px){.ca-callout span:last-child{max-width:60vw; overflow:hidden; text-overflow:ellipsis;}}
+@media (max-width:640px){
+  .ca-thumb{aspect-ratio:auto; align-items:flex-start; gap:3%; padding:42px 12px 72px;}
+  .ca-win{width:42%;}
+  .ca-c{padding:8% 8% 9%;}
+  .ca-agent-wrap{align-self:center; margin-top:-10px;}
+  .ca-agent-wrap::before, .ca-agent-wrap::after{width:8px;}
+  .ca-agent-name{font-size:7px;}
+  .ca-callout{bottom:20px; padding:5px 12px 5px 5px; font-size:11px;}
+  .ca-callout .ca-fix-detail{display:none;}
+  .ca-spark.k4, .ca-spark.k5{display:none;}
+}
 @media (prefers-reduced-motion:reduce){.proto-card:hover .ca-agent, .proto-card:hover .ca-spark{animation:none;}}
 
 .g-page .cs-figure figcaption.one-line{max-width:none;}
