@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T43GPL7D');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content agent demo — Allison Biesboer</title>
+<meta name="description" content="Click through three fictional payment products whose content hasn’t been optimized yet, then run each one through a content design agent and compare the before and after.">
+<link rel="canonical" href="https://biesboerdesigns.com/work/content-agent-demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Allison Biesboer">
+<meta property="og:title" content="Content agent demo — Allison Biesboer">
+<meta property="og:description" content="Click through three fictional payment products whose content hasn’t been optimized yet, then run each one through a content design agent.">
+<meta property="og:url" content="https://biesboerdesigns.com/work/content-agent-demo/">
+<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="../../images/favicon-180.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-site.css?v=6">
+<style>
+:root{--ink:var(--s-ink); --sub:var(--s-sub); --line:var(--s-line); --bg:var(--s-bg); --card:var(--s-card); --p1:#8558e3; --p2:#6a48e0; --p3:#435dd5;}
+*{box-sizing:border-box;}
+body{line-height:1.55;}
+a{color:var(--s-accent);}
+.wrap{padding-bottom:40px;}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:0 0 40px;}
+@media (max-width:760px){.steps{grid-template-columns:1fr;}}
+.step{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; display:flex; gap:14px; align-items:flex-start;}
+.step .n{flex:none; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:700; background:linear-gradient(145deg,var(--p1),var(--p3));}
+.step h2{font-size:1rem; margin:3px 0 4px;} .step p{margin:0; font-size:.92rem; color:var(--sub);}
+h2.sec{font:800 1.6rem 'Raleway', sans-serif; margin:0 0 16px;}
+.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+@media (max-width:900px){.cards{grid-template-columns:1fr;}}
+.card{display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; text-decoration:none; color:var(--ink);
+  transition:transform .25s ease, box-shadow .25s ease;}
+.card:hover{transform:translateY(-4px); box-shadow:0 18px 40px rgba(40,30,110,.12);}
+.card:focus-visible{outline:3px solid var(--p1); outline-offset:3px;}
+.thumb{position:relative; aspect-ratio:16/10; overflow:hidden; display:grid; place-items:center;}
+.card-body{padding:18px 20px 22px; display:flex; flex-direction:column; gap:6px; flex:1;}
+.card-body .kind{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--sub);}
+.card-body h3{font:800 1.3rem 'Raleway', sans-serif; margin:0;}
+.card-body p{margin:0 0 10px; color:var(--sub); font-size:.95rem;}
+.card-body .go{margin-top:auto; font-weight:700; color:#4c2fb8;}
+/* Mini mockups */
+.mini{width:78%; height:74%; background:#fff; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,.14); overflow:hidden; display:flex; flex-direction:column;}
+.mini .mb{height:16%; display:flex; align-items:center; padding:0 6%; font:italic 900 12px Arial, sans-serif; color:#fff; letter-spacing:.5px;}
+.mini .mc{flex:1; padding:7%; display:flex; flex-direction:column; gap:7px;}
+.mini i{display:block; height:7px; border-radius:4px; background:#e3e5ee;} .mini i.w{width:55%;} .mini i.s{width:75%;}
+.mini u{display:block; height:16px; border:1px solid #e3e5ee; border-radius:5px;}
+.mini em{display:block; width:34%; height:16px; border-radius:5px; margin-top:auto;}
+.phone{width:34%; height:88%; border-radius:18px; background:#0d1330; padding:5px; box-shadow:0 12px 30px rgba(0,0,0,.2);}
+.phone .scr{height:100%; background:#fff; border-radius:13px; overflow:hidden; display:flex; flex-direction:column;}
+.phone .mb{height:15%; background:#0f4c5c; display:flex; align-items:center; padding:0 9%; color:#fff; font:700 10px Arial, sans-serif;}
+.phone .mb b{color:#ff7a59;}
+.phone .mc{flex:1; padding:10%; display:flex; flex-direction:column; gap:6px;}
+.phone i{display:block; height:6px; border-radius:3px; background:#e3e5ee;} .phone u{display:block; height:13px; border:1px solid #e3e5ee; border-radius:5px;}
+.phone em{display:block; height:15px; border-radius:6px; background:#0f4c5c; margin-top:auto;}
+.card-body .go, .back{color:var(--s-accent);}
+.card .thumb{color-scheme:light;}
+.back{display:inline-block; margin-top:36px; font-weight:700; text-decoration:none;}
+@media (prefers-reduced-motion:reduce){.card{transition:none;} .card:hover{transform:none;}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T43GPL7D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../index.html"><img class="logo-badge" src="../../images/logo-badge.svg" alt=""> Allison Biesboer</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+    <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+    <nav>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../../speaking.html">Speaking</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="demo-hero"><div class="s-wrap">
+    <div class="breadcrumb"><a href="../../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../the-design-engine.html">The Design Engine</a><span aria-hidden="true">/</span><span class="cs-tag">Interactive demo</span></div>
+    <h1>Content agent demo</h1>
+    <p class="cs-lede">Click through three example payment products whose content hasn’t been optimized yet. It’s written the way someone without content design expertise might write it. Spot what could be clearer, then run each one through the content agent and compare the before and after.</p>
+  </div></section>
+<div class="s-wrap wrap">
+  <h2 class="sec">Pick an experience</h2>
+  <div class="cards">
+    <a class="card" href="vaxlo.html">
+      <div class="thumb" style="background:linear-gradient(135deg,#e6e9f7,#f4efe1)" aria-hidden="true">
+        <div class="mini"><div class="mb" style="background:#18245e">VAX<span style="color:#f3ad2f">LO</span></div><div class="mc"><i class="w"></i><i class="s"></i><u></u><u></u><em style="background:#18245e"></em></div></div>
+      </div>
+      <div class="card-body"><span class="kind">Business payments portal</span><h3>Vaxlo</h3><p>Sign in, a dashboard, creating a virtual card, and a confusing confirmation.</p><span class="go">Start the demo →</span></div>
+    </a>
+    <a class="card" href="quillo.html">
+      <div class="thumb" style="background:linear-gradient(135deg,#dff1f0,#fde9e2)" aria-hidden="true">
+        <div class="phone"><div class="scr"><div class="mb">quillo<b>●</b></div><div class="mc"><i style="width:70%"></i><i></i><u></u><u></u><u></u><em></em></div></div></div>
+      </div>
+      <div class="card-body"><span class="kind">Consumer mobile wallet</span><h3>Quillo Wallet+</h3><p>Onboarding, sending money, card controls, and a stack of notifications.</p><span class="go">Start the demo →</span></div>
+    </a>
+    <a class="card" href="tallyo.html">
+      <div class="thumb" style="background:linear-gradient(135deg,#efe5f6,#fbe4ee)" aria-hidden="true">
+        <div class="mini"><div class="mb" style="background:#fff; color:#2d6a4f; font:700 12.5px Arial, Helvetica, sans-serif; letter-spacing:0; gap:5px; border-bottom:1px solid #eee"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M3.5 20.5C3.5 11 10 3.5 20.5 3.5c0 10.5-7.5 17-17 17z" fill="#2d6a4f"/><path d="M20.5 3.5c0 10.5-7.5 17-17 17 3.2-1.6 13.6-6.9 17-17z" fill="#40916c"/><path d="M4.5 19.5C8.5 15 12.5 11 16.5 7.5" stroke="#d8f3dc" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>Fernwood Goods</div><div class="mc"><i class="w"></i><u></u><u></u><u></u><em style="background:#e0488b"></em></div></div>
+      </div>
+      <div class="card-body"><span class="kind">Online store checkout</span><h3>Tallyo Checkout</h3><p>Payment, verification code, a declined card, and the receipt.</p><span class="go">Start the demo →</span></div>
+    </a>
+  </div>
+
+  <section class="hiw" aria-labelledby="howTitle">
+  <div class="hiw-head"><span class="hiw-eyebrow">Behind the demo</span><h2 id="howTitle">How the content agent works</h2>
+    <p>The agent turns a design system’s content guidance into rules it can check. Then it rewrites every string and shows its work.</p></div>
+  <div class="hiw-grid">
+    <div class="hiw-card hiw-big">
+      <div class="hiw-stat"><b>56</b><span>rules</span></div>
+      <p>Each content guideline in the public <a href="https://design.visa.com/content" target="_blank" rel="noopener">Visa Product Design System</a> became short, numbered rules, like <code>GR4</code> for sentence case or <code>MS7</code> for error messages.</p>
+      <ul class="hiw-chips" aria-label="Guidelines covered"><li>Voice and tone</li><li>Readability</li><li>Grammar</li><li>Messaging</li><li>Inclusive language</li><li>Accessible text</li><li>Forms</li><li>Card input</li><li>Passcodes</li><li>Feedback</li></ul>
+    </div>
+    <div class="hiw-card"><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l8.3 8.3a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0l-8.3-8.3a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.3" class="f"/></svg></span><h3>Every fix cites a rule</h3><p>The agent checked every string against the library, rewrote it, and cited the rules it applied. The demos replay its output.</p></div>
+    <div class="hiw-card"><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.7 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.2" class="f"/><circle cx="10" cy="7.5" r="1.2" class="f"/><circle cx="14.5" cy="7.5" r="1.2" class="f"/></svg></span><h3>Brand integrity kept</h3><p>The improved version appears in a shadcn-style UI that keeps each company’s branding and color scheme. This simulates how the rest of the Design Engine aligns experiences to the visual side of the Visa Product Design System.</p></div>
+  </div>
+  <div class="hiw-real">
+    <h3>The real Design Engine goes further</h3>
+    <p class="hiw-sub">This demo simulates how the Design Engine’s content agent works. The real Design Engine also has:</p>
+    <ul>
+      <li><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/><path d="M6.5 9.5c1.3-.1 2.5.1 3.5.6M6.5 13c1.3-.1 2.5.1 3.5.6M14 10.1c1-.5 2.2-.7 3.5-.6M14 13.6c1-.5 2.2-.7 3.5-.6"/></svg></span><div><b>A plain-language check</b><span>A readability formula keeps copy at a 6th grade reading level, Visa’s standard for product content.</span></div></li>
+      <li><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.8 6.6 1.3 1.3L7.6 5.3M3.8 12.1l1.3 1.3 2.5-2.6M3.8 17.6l1.3 1.3 2.5-2.6"/></svg></span><div><b>More rules</b><span>Extra coverage for navigation and accessible text.</span></div></li>
+      <li><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.8 10.7 1.9 1.9 3.5-3.7"/></svg></span><div><b>An additional content review agent</b><span>A second agent reviews the work against a quality rubric before anyone sees it.</span></div></li>
+      <li><span class="hiw-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="17.5" r="2.3"/><circle cx="19" cy="17.5" r="2.3"/><circle cx="12" cy="12.5" r="1.6" class="f"/><path d="M12 7.3v3.6M10.7 13.6 6.8 16.3M13.3 13.6l3.9 2.7"/></svg></span><div><b>A team of other agents</b><span>Many more agents improve other parts of the design, such as accessibility, visual design, and alignment to the Visa brand.</span></div></li>
+    </ul>
+  </div>
+  <div class="hiw-human"><p><strong>An agent like this will never replace human content strategists or designers.</strong> Only people know how to set up and run agents well, judge whether the work fits the product’s overall requirements and intent, and bring the final creative touches.</p></div>
+  <p class="hiw-disc">This is a portfolio exercise and is meant to demonstrate the improvements the Visa Product Design System could make. The products are examples and not affiliated with Visa.</p>
+  </section>
+
+  <a class="back" href="../the-design-engine.html">← Back to The Design Engine</a>
+</div>
+</main>
+<footer class="site-foot">© <span class="cy">2026</span> Allison Biesboer · <a href="../../privacy.html">Privacy</a></footer>
+<script src="../../theme.js?v=3"></script>
+</body>
+</html>
