@@ -35,7 +35,7 @@
         '<button type="submit" class="askme-send" aria-label="Send question">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>' +
       '</form>' +
-      '<p class="askme-note">AI answers can be wrong. Check the sources.</p>' +
+      '<p class="askme-note">AI answers can sometimes be wrong. Check the sources.</p>' +
       '<div class="askme-sr" aria-live="polite"></div>' +
     '</div>';
   document.body.appendChild(root);
