@@ -17,9 +17,9 @@
   var root = document.createElement('div');
   root.className = 'askme';
   root.innerHTML =
-    '<button class="askme-fab" type="button" aria-label="Ask about my work" aria-expanded="false" aria-controls="askme-panel">' +
+    '<button class="askme-fab" type="button" aria-label="Ask AI about my work" aria-expanded="false" aria-controls="askme-panel">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/></svg>' +
-      '<span>Ask about my work</span></button>' +
+      '<span>Ask AI</span></button>' +
     '<div class="askme-panel" id="askme-panel" role="dialog" aria-modal="false" aria-labelledby="askme-title" hidden>' +
       '<header class="askme-head">' +
         '<div><h2 id="askme-title">Ask about my work</h2>' +
