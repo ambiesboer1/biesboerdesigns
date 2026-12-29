@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="demo-site.css?v=11">
+<link rel="stylesheet" href="/chat.css?v=1">
 <style>
 :root{--navy:#18245e; --navy2:#22327a; --amber:#f3ad2f; --ink:#1d2033; --sub:#5d6178; --line:#d9dce8; --bg:#eef0f6; --red:#c62828; --card:#fff;}
 *{box-sizing:border-box}
@@ -517,6 +518,7 @@ html[data-theme="dark"] .scrim{background:rgba(0,0,0,.5);}
     </details>
   </div>
   <p class="hiw-disc" style="margin-top:28px">This is a portfolio exercise and is meant to demonstrate the improvements the Visa Product Design System could make. The products are examples and not affiliated with Visa.</p>
+  <a class="back" href="index.html" style="display:inline-block; margin-top:28px; font-weight:700; text-decoration:none; color:var(--s-accent)">← Back to the content agent demo</a>
 </div>
 </main>
 <footer class="site-foot">© <span class="cy">2026</span> Allison Biesboer · <a href="../../privacy.html">Privacy</a></footer>
@@ -664,5 +666,6 @@ if (/^#after/.test(location.hash)) { reduce = true; document.body.classList.add(
 })();
 </script>
 <script src="../../theme.js?v=3"></script>
+<script src="/chat.js?v=3" data-endpoint="https://portfolio-chat.biesboerdesigns.workers.dev/chat" defer></script>
 </body>
 </html>

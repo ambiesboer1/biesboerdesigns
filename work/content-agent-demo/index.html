@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="demo-site.css?v=11">
+<link rel="stylesheet" href="/chat.css?v=1">
 <style>
 :root{--ink:var(--s-ink); --sub:var(--s-sub); --line:var(--s-line); --bg:var(--s-bg); --card:var(--s-card); --p1:#8558e3; --p2:#6a48e0; --p3:#435dd5;}
 *{box-sizing:border-box;}
@@ -32,7 +33,7 @@ a{color:var(--s-accent);}
 .step{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; display:flex; gap:14px; align-items:flex-start;}
 .step .n{flex:none; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:700; background:linear-gradient(145deg,var(--p1),var(--p3));}
 .step h2{font-size:1rem; margin:3px 0 4px;} .step p{margin:0; font-size:.92rem; color:var(--sub);}
-h2.sec{font:800 1.6rem 'Raleway', sans-serif; margin:0 0 16px;}
+h2.sec{font:800 1.6rem 'Raleway', sans-serif; margin:0 0 16px;} .wrap > .hiw:first-child{margin-top:0;} #experiences{margin-top:72px;} #how,#experiences{scroll-margin-top:100px;} .hero-split{display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:clamp(28px,5vw,80px); align-items:start;} .page-toc{margin-top:clamp(0px,4vw,60px);} @media (max-width:900px){.hero-split{grid-template-columns:minmax(0,1fr); gap:24px;} .page-toc{margin-top:0;}} .page-toc p{font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--s-sub); margin:0 0 12px;} .page-toc ol{list-style:none; margin:0; padding:0; border-left:2px solid var(--s-line);} .page-toc a{display:block; padding:6px 0 6px 16px; margin-left:-2px; border-left:2px solid transparent; color:var(--s-sub); text-decoration:none; font-size:.9rem; font-weight:600; line-height:1.4; width:max-content;} .page-toc a:hover{color:var(--s-ink); border-left-color:#8558e3;} .page-toc a:focus-visible{outline:3px solid #8558e3; outline-offset:2px; border-radius:4px;} .hiw-after{margin-top:48px;} .hiw-after .hiw-human{margin-top:0;} .sec-intro{margin:0 0 22px; max-width:720px; font-size:1.05rem; line-height:1.6; color:var(--s-sub);}
 .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
 @media (max-width:900px){.cards{grid-template-columns:1fr;}}
 .card{display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; text-decoration:none; color:var(--ink);
@@ -86,35 +87,22 @@ h2.sec{font:800 1.6rem 'Raleway', sans-serif; margin:0 0 16px;}
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="demo-hero"><div class="s-wrap">
+<section class="demo-hero"><div class="s-wrap"><div class="hero-split"><div>
     <div class="breadcrumb"><a href="../../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../the-design-engine.html">The Design Engine</a><span aria-hidden="true">/</span><span class="cs-tag">Interactive demo</span></div>
     <h1>Content agent demo</h1>
-    <p class="cs-lede">Click through three example payment products. Their content hasn’t been optimized yet and is written the way someone without content design expertise might write it. Spot what could be clearer, then run each one through the content agent and compare the before and after.</p>
+    <p class="cs-lede">Learn how the content agent works, and explore three products which demonstrate the agent’s content capabilities.</p>
+  </div>
+  <nav class="page-toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#experiences">Pick an experience</a></li>
+    </ol>
+  </nav>
+  </div>
   </div></section>
 <div class="s-wrap wrap">
-  <h2 class="sec">Pick an experience</h2>
-  <div class="cards">
-    <a class="card" href="vaxlo.html">
-      <div class="thumb" style="background:linear-gradient(135deg,#e6e9f7,#f4efe1)" aria-hidden="true">
-        <div class="mini"><div class="mb" style="background:#18245e">VAX<span style="color:#f3ad2f">LO</span></div><div class="mc"><i class="w"></i><i class="s"></i><u></u><u></u><em style="background:#18245e"></em></div></div>
-      </div>
-      <div class="card-body"><span class="kind">Business payments portal</span><h3>Vaxlo</h3><p>Sign in, a dashboard, creating a virtual card, and a confusing confirmation.</p><span class="go">Start the demo →</span></div>
-    </a>
-    <a class="card" href="quillo.html">
-      <div class="thumb" style="background:linear-gradient(135deg,#dff1f0,#fde9e2)" aria-hidden="true">
-        <div class="phone"><div class="scr"><div class="mb">quillo<b>●</b></div><div class="mc"><i style="width:70%"></i><i></i><u></u><u></u><u></u><em></em></div></div></div>
-      </div>
-      <div class="card-body"><span class="kind">Consumer mobile wallet</span><h3>Quillo Wallet+</h3><p>One app for all your wallets: onboarding, sending money from Venmo or Cash App, card controls, and notifications.</p><span class="go">Start the demo →</span></div>
-    </a>
-    <a class="card" href="tallyo.html">
-      <div class="thumb" style="background:linear-gradient(135deg,#efe5f6,#fbe4ee)" aria-hidden="true">
-        <div class="mini"><div class="mb" style="background:#fff; color:#2d6a4f; font:700 12.5px Arial, Helvetica, sans-serif; letter-spacing:0; gap:5px; border-bottom:1px solid #eee"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M3.5 20.5C3.5 11 10 3.5 20.5 3.5c0 10.5-7.5 17-17 17z" fill="#2d6a4f"/><path d="M20.5 3.5c0 10.5-7.5 17-17 17 3.2-1.6 13.6-6.9 17-17z" fill="#40916c"/><path d="M4.5 19.5C8.5 15 12.5 11 16.5 7.5" stroke="#d8f3dc" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>Fernwood Goods</div><div class="mc"><i class="w"></i><u></u><u></u><u></u><em style="background:#e0488b"></em></div></div>
-      </div>
-      <div class="card-body"><span class="kind">Online store checkout</span><h3>Tallyo Checkout</h3><p>Payment, verification code, a declined card, and the receipt.</p><span class="go">Start the demo →</span></div>
-    </a>
-  </div>
-
-  <section class="hiw" aria-labelledby="howTitle">
+  <section class="hiw" id="how" aria-labelledby="howTitle">
   <div class="hiw-head"><span class="hiw-eyebrow">Behind the demo</span><h2 id="howTitle">How the content agent works</h2>
     <p>This demo shows how the Design Engine’s content agent works in a simplified way. It follows rules taken from the Visa Product Design System and rewrites every piece of text to match them.</p></div>
   <div class="hiw-grid">
@@ -144,10 +132,36 @@ h2.sec{font:800 1.6rem 'Raleway', sans-serif; margin:0 0 16px;}
   <p class="hiw-disc">This is a portfolio exercise and is meant to demonstrate the improvements the Visa Product Design System could make. The products are examples and not affiliated with Visa.</p>
   </section>
 
+  <section id="experiences" aria-labelledby="pickTitle">
+  <div class="hiw-head"><span class="hiw-eyebrow">Try the demo</span><h2 id="pickTitle">Pick an experience</h2>
+    <p>Click through three example payment products. Their content hasn’t been optimized yet and is written the way someone without content design expertise might write it. Spot what could be clearer, then run each one through the content agent and compare the before and after.</p></div>
+  <div class="cards">
+    <a class="card" href="vaxlo.html">
+      <div class="thumb" style="background:linear-gradient(135deg,#e6e9f7,#f4efe1)" aria-hidden="true">
+        <div class="mini"><div class="mb" style="background:#18245e">VAX<span style="color:#f3ad2f">LO</span></div><div class="mc"><i class="w"></i><i class="s"></i><u></u><u></u><em style="background:#18245e"></em></div></div>
+      </div>
+      <div class="card-body"><span class="kind">Business payments portal</span><h3>Vaxlo</h3><p>Sign in, a dashboard, creating a virtual card, and a confusing confirmation.</p><span class="go">Start the demo →</span></div>
+    </a>
+    <a class="card" href="quillo.html">
+      <div class="thumb" style="background:linear-gradient(135deg,#dff1f0,#fde9e2)" aria-hidden="true">
+        <div class="phone"><div class="scr"><div class="mb">quillo<b>●</b></div><div class="mc"><i style="width:70%"></i><i></i><u></u><u></u><u></u><em></em></div></div></div>
+      </div>
+      <div class="card-body"><span class="kind">Consumer mobile wallet</span><h3>Quillo Wallet+</h3><p>One app for all your wallets: onboarding, sending money from Venmo or Cash App, card controls, and notifications.</p><span class="go">Start the demo →</span></div>
+    </a>
+    <a class="card" href="tallyo.html">
+      <div class="thumb" style="background:linear-gradient(135deg,#efe5f6,#fbe4ee)" aria-hidden="true">
+        <div class="mini"><div class="mb" style="background:#fff; color:#2d6a4f; font:700 12.5px Arial, Helvetica, sans-serif; letter-spacing:0; gap:5px; border-bottom:1px solid #eee"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M3.5 20.5C3.5 11 10 3.5 20.5 3.5c0 10.5-7.5 17-17 17z" fill="#2d6a4f"/><path d="M20.5 3.5c0 10.5-7.5 17-17 17 3.2-1.6 13.6-6.9 17-17z" fill="#40916c"/><path d="M4.5 19.5C8.5 15 12.5 11 16.5 7.5" stroke="#d8f3dc" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>Fernwood Goods</div><div class="mc"><i class="w"></i><u></u><u></u><u></u><em style="background:#e0488b"></em></div></div>
+      </div>
+      <div class="card-body"><span class="kind">Online store checkout</span><h3>Tallyo Checkout</h3><p>Payment, verification code, a declined card, and the receipt.</p><span class="go">Start the demo →</span></div>
+    </a>
+  </div>
+  </section>
+
   <a class="back" href="../the-design-engine.html">← Back to The Design Engine</a>
 </div>
 </main>
 <footer class="site-foot">© <span class="cy">2026</span> Allison Biesboer · <a href="../../privacy.html">Privacy</a></footer>
 <script src="../../theme.js?v=3"></script>
+<script src="/chat.js?v=3" data-endpoint="https://portfolio-chat.biesboerdesigns.workers.dev/chat" defer></script>
 </body>
 </html>
