@@ -212,6 +212,25 @@ body.panel-open .askme{right:calc(min(440px, 100vw) + 20px);} @media (min-width:
 .tagb{background:#ffe3e3; color:#9b1c1c;} .taga{background:#dcf5e6; color:#17663a;}
 .col2.after{display:none;} .stage2.ran .col2.after{display:block; animation:slidein .5s ease both;}
 .frame{position:relative;}
+/* Vaxlo mobile layout: switches on when the app's column is phone-narrow (phones, or a squeezed column) */
+.col2 .frame{container-type:inline-size;}
+/* Let the phone's soft shadow show instead of being clipped */
+.frame .app:has(.phone){overflow:visible !important; padding-bottom:36px;}
+.relink{flex:none; font:600 12px/1 Inter,system-ui,sans-serif; color:#0f4c5c; background:#e6f2f3; border:1px solid #b9dadd; border-radius:999px; padding:6px 10px; cursor:pointer;}
+.substep{display:none;} .substep.on{display:block;}
+.tlink{color:#0f4c5c; text-decoration:underline; text-underline-offset:2px; font-weight:600;}
+@container (max-width:620px){
+  .frame .bar{flex-wrap:wrap; gap:6px 12px !important; padding:12px 14px 0 !important;}
+  .frame .bar .logo{order:1;}
+  .frame .bar .user{order:2; margin-left:auto; font-size:11px !important; text-align:right; max-width:55%; line-height:1.3;}
+  .frame .bar nav{order:3; flex:1 0 100%; flex-wrap:nowrap !important; overflow-x:auto; gap:4px 14px !important; padding:8px 0 10px; margin:0 -14px; padding-left:14px; padding-right:14px; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+  .frame .bar nav::-webkit-scrollbar{display:none;}
+  .frame .bar nav span{white-space:nowrap; flex:none;}
+  .frame .sub{padding:6px 14px; font-size:10.5px; line-height:1.4;}
+  .frame .body{padding:14px !important;}
+  .frame table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .frame table th, .frame table td{white-space:nowrap;}
+}
 .col2 .app{min-height:0;}
 .col2:has(.phone) .lbl{width:360px; max-width:100%; margin-left:auto; margin-right:auto; padding-left:6px; box-sizing:border-box;}
 .col2.before{font-family:Arial, Helvetica, sans-serif;}
@@ -603,7 +622,9 @@ var SELS = ['button.btn:not(.alt)', 'button.big:not(.alt)', '.btn:not(.alt)', '.
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fixes = document.getElementById('fixTpl').content, gloss = document.getElementById('glTpl').content;
 
-function target(sec){ for (var k=0;k<SELS.length;k++){ var el = sec.querySelector(SELS[k]); if (el) return el; } return null; }
+function target(sec){ sec = (sec && sec.querySelector('.substep.on')) || sec; for (var k=0;k<SELS.length;k++){ var el = sec.querySelector(SELS[k]); if (el) return el; } return null; }
+/* A screen can hold short sub-steps (the improved Quillo onboarding is 2 steps) */
+function setSub(sec, k){ var subs = sec.querySelectorAll('.substep'); if (!subs.length) return; subs.forEach(function(x,j){ x.classList.toggle('on', j===k); }); sec.querySelectorAll('.hint').forEach(function(h){ h.classList.remove('hint'); }); var t = target(sec); if (t) t.classList.add('hint'); }
 var spotPin = null, spotEls = [];
 function clearSpot(){ spotEls.forEach(function(e){ e.classList.remove('spot'); }); spotEls = []; if (spotPin) { spotPin.remove(); spotPin = null; } document.querySelectorAll('.loc.on, .fix.on').forEach(function(b){ b.classList.remove('on'); }); }
 function findSpots(root, q){
@@ -628,6 +649,8 @@ function placePin(){ if (!spotPin || !spotEls[0]) return; var r = spotEls[0].get
 function locate(n, btn, fix){
   clearSpot();
   var root = (fix ? afterCol : beforeCol).querySelector('.frame');
+  var qs = (fix ? D.fixAnchors : D.anchors)[i][n] || [], sec = root.querySelector('.screen.on'), subs = sec ? sec.querySelectorAll('.substep') : [];
+  if (subs.length) { for (var k = 0; k < subs.length; k++) { var hay = subs[k].textContent + ' ' + [].map.call(subs[k].querySelectorAll('[placeholder]'), function(x){ return x.getAttribute('placeholder'); }).join(' '); if (qs.some(function(q){ var t = q.replace(/^(=|ph:)/,''); return q.indexOf('css:') === 0 ? subs[k].querySelector(q.slice(4).replace(/^\.substep\[data-sub="\d"\]\s*/,'')) && q.indexOf('data-sub="' + k + '"') !== -1 : hay.indexOf(t) !== -1; })) { if (!subs[k].classList.contains('on')) setSub(sec, k); break; } } }
   ((fix ? D.fixAnchors : D.anchors)[i][n] || []).forEach(function(q){ findSpots(root, q).forEach(function(el){ if (spotEls.indexOf(el) === -1) spotEls.push(el); }); });
   if (btn) btn.classList.add('on');
   if (!spotEls.length) { if (btn && !btn.querySelector('.gone')) { var g = document.createElement('div'); g.className = 'gone'; g.textContent = fix ? 'This text was removed, so there’s nothing to point to on the improved screen.' : 'This one is about the screen as a whole.'; btn.appendChild(g); } return; }
@@ -644,7 +667,7 @@ function show(n){
   if (typeof clearSpot === 'function') clearSpot();
   i = n;
   cols.forEach(function(c){
-    c.querySelectorAll('.screen').forEach(function(s,j){ s.classList.toggle('on', j===i); });
+    c.querySelectorAll('.screen').forEach(function(s,j){ s.classList.toggle('on', j===i); s.querySelectorAll('.substep').forEach(function(x,k){ x.classList.toggle('on', k===0); }); });
     c.querySelectorAll('.hint').forEach(function(h){ h.classList.remove('hint'); });
     var t = target(c.querySelector('.screen.on')); if (t) t.classList.add('hint');
   });
@@ -661,6 +684,8 @@ document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('
 cols.forEach(function(c){
   c.addEventListener('click', function(e){
     var h = e.target.closest('.hint');
+    var sub = h && h.closest('.substep');
+    if (sub && sub.nextElementSibling && sub.nextElementSibling.classList.contains('substep')) { e.preventDefault(); var sec = sub.closest('.screen'); setSub(sec, [].indexOf.call(sec.querySelectorAll('.substep'), sub) + 1); window.scrollTo({top: stage.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? 'auto' : 'smooth'}); return; }
     if (h) { e.preventDefault(); show(i < D.names.length-1 ? i+1 : 0); window.scrollTo({top: stage.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? 'auto' : 'smooth'}); return; }
     var a = e.target.closest('a, button, .notif, tr');
     if (a) {
