@@ -18,7 +18,7 @@
   root.className = 'askme';
   root.innerHTML =
     '<button class="askme-fab" type="button" aria-label="Ask AI about my work" aria-expanded="false" aria-controls="askme-panel">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/></svg>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.5Q11 12 18.5 13Q11 14 10 21.5Q9 14 1.5 13Q9 12 10 4.5Z"/><path d="M18.5 1.5Q19 4.5 22 5Q19 5.5 18.5 8.5Q18 5.5 15 5Q18 4.5 18.5 1.5Z"/><path d="M19.5 16.5Q19.8 18.2 21.5 18.5Q19.8 18.8 19.5 20.5Q19.2 18.8 17.5 18.5Q19.2 18.2 19.5 16.5Z"/></svg>' +
       '<span>Ask AI</span></button>' +
     '<div class="askme-panel" id="askme-panel" role="dialog" aria-modal="false" aria-labelledby="askme-title" hidden>' +
       '<header class="askme-head">' +
