@@ -874,3 +874,10 @@ html[data-theme="dark"] .ev-stat .to{color:#b9a4ff;}
 .ev-ba .k1{background:#fee2e2; color:#991b1b;} .ev-ba .k2{background:#dcfce7; color:#166534;}
 .ev-ba q{color:var(--s-sub,#5f5b75);}
 .ev-how{margin-top:18px; font-size:.95rem; line-height:1.6; color:var(--s-sub,#5f5b75);}
+/* Night mode: readable text on the testing summary cards */
+html[data-theme="dark"] .ev-stat{background:#232139; border-color:rgba(255,255,255,.12);}
+html[data-theme="dark"] .ev-stat .lbl{color:#d6d2ea;}
+html[data-theme="dark"] .ev-stat .from, html[data-theme="dark"] .ev-stat .arrow{color:#c4c0d8;}
+html[data-theme="dark"] .ev-stat .from b{text-decoration-color:rgba(196,192,216,.55);}
+html[data-theme="dark"] .ev-stat .nums small{color:#b4afcc;}
+html[data-theme="dark"] .ev-stat .to{color:#c4b2ff;}
