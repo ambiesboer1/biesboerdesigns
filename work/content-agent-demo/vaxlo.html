@@ -217,6 +217,17 @@ body.panel-open .askme{right:calc(min(440px, 100vw) + 20px);} @media (min-width:
 /* Let the phone's soft shadow show instead of being clipped */
 .frame .app:has(.phone){overflow:visible !important; padding-bottom:36px;}
 .relink{flex:none; font:600 12px/1 Inter,system-ui,sans-serif; color:#0f4c5c; background:#e6f2f3; border:1px solid #b9dadd; border-radius:999px; padding:6px 10px; cursor:pointer;}
+/* Tallyo improved header: brand stacked over "Checkout by Tallyo", compact progress on the right */
+body.shad .after .shop{flex-wrap:nowrap; justify-content:space-between; gap:12px; padding:12px 18px;}
+.brandblk{display:flex; flex-direction:column; gap:2px; min-width:0;}
+.brandblk .by{font-size:12px; padding-left:32px;} /* 24px leaf + 8px gap, so it lines up with "Fernwood Goods" */
+.prog{margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex:none;}
+.plbl{display:none; font:600 12px/1.2 Inter,system-ui,sans-serif; color:#3d1a5b; white-space:nowrap;}
+.plbl.s3{display:inline;} .frame:has(.screen.on[data-i="3"]) .plbl.s3{display:none;} .frame:has(.screen.on[data-i="3"]) .plbl.s5{display:inline;}
+.pbar{display:flex; gap:3px;} .pbar i{width:16px; height:4px; border-radius:2px; background:#e6dff0;}
+.pbar i:nth-child(-n+3){background:#3d1a5b;}
+.frame:has(.screen.on[data-i="3"]) .pbar i{background:#3d1a5b;}
+.btnrow{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;}
 .substep{display:none;} .substep.on{display:block;}
 .tlink{color:#0f4c5c; text-decoration:underline; text-underline-offset:2px; font-weight:600;}
 @container (max-width:620px){
