@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T43GPL7D');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content rules: content agent demo — Allison Biesboer</title>
+<meta name="description" content="The 56 content rules the demo content agent follows, summarized from the Visa Product Design System content guidelines.">
+<link rel="canonical" href="https://biesboerdesigns.com/work/content-agent-demo/rules.html">
+<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="../../images/favicon-180.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-site.css?v=12">
+<link rel="stylesheet" href="/chat.css?v=1">
+<style>
+body{margin:0; background:var(--s-bg); color:var(--s-ink); font-family:'Manrope', ui-sans-serif, system-ui, sans-serif;}
+.rules-wrap{padding-bottom:72px;}
+.rules-toc{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0 0 36px; padding:0;}
+.rules-toc a{display:inline-block; padding:6px 12px; border-radius:999px; border:1px solid var(--s-line); color:var(--s-ink); text-decoration:none; font-size:.88rem; font-weight:600; background:var(--s-card);}
+.rules-toc a:hover{border-color:#8558e3;}
+.rg{background:var(--s-card); border:1px solid var(--s-line); border-radius:18px; padding:22px 26px 10px; margin:0 0 18px; scroll-margin-top:100px;}
+.rg-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; margin-bottom:10px;}
+.rg h2{font:700 1.3rem/1.2 'Raleway', sans-serif; margin:0; color:var(--s-ink);}
+.rg-id{font:700 .8rem 'Manrope', sans-serif; color:var(--s-sub); margin-left:4px;}
+.rg-src{font-size:.88rem; font-weight:700; color:#5b3fc4;}
+html[data-theme="dark"] .rg-src{color:#b9a4ff;}
+.rl-list{list-style:none; margin:0; padding:0;}
+.rl{display:grid; grid-template-columns:56px 1fr; gap:12px; padding:12px 8px; border-top:1px solid var(--s-line); scroll-margin-top:110px; border-radius:10px;}
+.rl:first-child{border-top:0;}
+.rl:target{background:color-mix(in srgb, var(--s-card) 85%, #8558e3); box-shadow:inset 3px 0 0 #8558e3;}
+.rid{font:800 .82rem/1.6 'Manrope', sans-serif; color:#22327a; background:#e5ecff; border-radius:6px; padding:1px 8px; justify-self:start; height:fit-content;}
+html[data-theme="dark"] .rid{background:#24365a; color:#c9d3ff;}
+.rl p{margin:0; line-height:1.55;}
+.rl ul{margin:6px 0 0; padding-left:18px; color:var(--s-sub); line-height:1.5;}
+.judg-note{background:var(--s-card); border:1px dashed var(--s-line); border-radius:18px; padding:18px 26px; margin:0 0 18px; scroll-margin-top:100px;}
+.judg-note p{margin:0; line-height:1.55;}
+.back{display:inline-block; margin-top:20px; font-weight:700; text-decoration:none; color:var(--s-accent);}
+@media (max-width:640px){.rg{padding:18px 16px 6px;} .rl{grid-template-columns:48px 1fr; gap:8px;}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T43GPL7D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../index.html"><img class="logo-badge" src="../../images/logo-badge.svg" alt=""> Allison Biesboer</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+    <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+    <nav>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../../speaking.html">Speaking</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="demo-hero"><div class="s-wrap">
+    <div class="breadcrumb"><a href="../../index.html#work">Work</a><span aria-hidden="true">/</span><a href="../the-design-engine.html">The Design Engine</a><span aria-hidden="true">/</span><a href="index.html">Content agent demo</a><span aria-hidden="true">/</span><span class="cs-tag">Content rules</span></div>
+    <h1>Content rules</h1>
+    <p class="cs-lede">The 56 rules the content agent follows, summarized from the content guidelines in the Visa Product Design System. Every improvement in the demo cites one or more of them by ID.</p>
+  </div></section>
+<div class="s-wrap rules-wrap">
+  <ul class="rules-toc" aria-label="Guidelines"><li><a href="#g-VT">Voice and tone</a></li><li><a href="#g-RD">Readability</a></li><li><a href="#g-GR">Grammar and punctuation</a></li><li><a href="#g-MS">Messaging</a></li><li><a href="#g-FS">Feedback and status</a></li><li><a href="#g-FM">Forms</a></li><li><a href="#g-CI">Card input</a></li><li><a href="#g-OTP">One-time passcode</a></li><li><a href="#g-IL">Inclusive and universal language</a></li><li><a href="#g-AT">Accessible text</a></li><li><a href="#judgment">Judgment</a></li></ul>
+  <section class="rg" aria-labelledby="g-VT">
+      <div class="rg-head"><h2 id="g-VT">Voice and tone <span class="rg-id">VT</span></h2>
+      <a class="rg-src" href="https://design.visa.com/content/voice-and-tone" target="_blank" rel="noopener">Read the full guideline on design.visa.com <span aria-hidden="true">↗</span></a></div>
+      <ol class="rl-list"><li class="rl" id="VT1"><span class="rid">VT1</span><div><p><b>Voice:</b> active (actionable, global), readable (clear, concise, thoughtful), human (personable, not too formal, not too casual, never robotic).</p></div></li><li class="rl" id="VT2"><span class="rid">VT2</span><div><p><b>Default tone:</b> neutral, straightforward and direct.</p></div></li><li class="rl" id="VT3"><span class="rid">VT3</span><div><p><b>Tones to use:</b> </p><ul><li>Celebratory for success. Example: &quot;Success! Your account has been created.&quot;</li><li>Supportive for help.</li><li>Professional for errors. Example: &quot;Something went wrong while processing your transaction. Try again in a few moments.&quot;</li><li>Welcoming for onboarding. Example: &quot;Welcome to your dashboard! Ready to get started?&quot;</li></ul></div></li><li class="rl" id="VT4"><span class="rid">VT4</span><div><p><b>Tones to avoid:</b> accusatory, complex, patronizing, robotic, vague.</p></div></li></ol>
+    </section><section class="rg" aria-labelledby="g-RD">
+      <div class="rg-head"><h2 id="g-RD">Readability <span class="rg-id">RD</span></h2>
+      <a class="rg-src" href="https://design.visa.com/content/readability" target="_blank" rel="noopener">Read the full guideline on design.visa.com <span aria-hidden="true">↗</span></a></div>
+      <ol class="rl-list"><li class="rl" id="RD1"><span class="rid">RD1</span><div><p>Write at a 6th grade reading level.</p></div></li><li class="rl" id="RD2"><span class="rid">RD2</span><div><p>Choose short, simple words: about, not approximately; buy, not purchase; go, not proceed; help, not assist.</p></div></li><li class="rl" id="RD3"><span class="rid">RD3</span><div><p>Keep sentences short. 14 words or fewer is fairly easy to read; 21 or more is difficult.</p></div></li><li class="rl" id="RD4"><span class="rid">RD4</span><div><p>Write descriptive headings so people can scan.</p></div></li><li class="rl" id="RD5"><span class="rid">RD5</span><div><p>Don&#x27;t change letter case to show importance. Use hierarchy instead.</p></div></li></ol>
+    </section><section class="rg" aria-labelledby="g-GR">
+      <div class="rg-head"><h2 id="g-GR">Grammar and punctuation <span class="rg-id">GR</span></h2>
+      <a class="rg-src" href="https://design.visa.com/content/grammar" target="_blank" rel="noopener">Read the full guideline on design.visa.com <span aria-hidden="true">↗</span></a></div>
+      <ol class="rl-list"><li class="rl" id="GR1"><span class="rid">GR1</span><div><p>Use active voice for instructions, success and neutral updates.</p></div></li><li class="rl" id="GR2"><span class="rid">GR2</span><div><p>Use passive voice to soften errors so they don&#x27;t blame the user. Example: &quot;Your card was declined.&quot; Not: &quot;We declined your card.&quot;</p></div></li><li class="rl" id="GR3"><span class="rid">GR3</span><div><p>Buttons start with a command verb (Save, Apply, Send). Navigation labels Next, Back and Continue are the only exceptions. Each button has one action, and its text predicts what will happen.</p></div></li><li class="rl" id="GR4"><span class="rid">GR4</span><div><p>Use sentence case everywhere, including titles, headings, tabs and labels. Title case is for proper nouns only. All caps is for acronyms only.</p></div></li><li class="rl" id="GR5"><span class="rid">GR5</span><div><p>Define an acronym the first time it appears, unless it&#x27;s widely known (like PDF).</p></div></li><li class="rl" id="GR6"><span class="rid">GR6</span><div><p>Don&#x27;t end headings, titles, labels or buttons with punctuation. Punctuate full sentences. Use at most one exclamation mark per page.</p></div></li><li class="rl" id="GR7"><span class="rid">GR7</span><div><p>Use contractions (don&#x27;t, isn&#x27;t) to sound human.</p></div></li><li class="rl" id="GR8"><span class="rid">GR8</span><div><p>Use the Oxford comma. Split sentences that have many commas. Avoid semicolons.</p></div></li><li class="rl" id="GR9"><span class="rid">GR9</span><div><p>Don&#x27;t put a colon at the end of a form label.</p></div></li><li class="rl" id="GR10"><span class="rid">GR10</span><div><p>Don&#x27;t use symbols in place of words: &amp; for and, # for number, / for or, @ for at.</p></div></li><li class="rl" id="GR11"><span class="rid">GR11</span><div><p>Avoid uncommon abbreviations and Latin abbreviations (e.g., i.e.). Spell out units of time.</p></div></li><li class="rl" id="GR12"><span class="rid">GR12</span><div><p>Format dates for the region. US format: January 2, 2026. Time: 5:00 PM (ET). Avoid ambiguous numeric dates.</p></div></li><li class="rl" id="GR13"><span class="rid">GR13</span><div><p>Numbers:</p><ul><li>Use commas in numbers with 4 or more digits.</li><li>Show currency in a consistent format, for example $15.50.</li><li>When showing more than one currency, add the code, for example €3,400.00 EUR.</li></ul></div></li><li class="rl" id="GR14"><span class="rid">GR14</span><div><p>Avoid &quot;we&quot; and &quot;us&quot; in product UI. Address the user as &quot;you&quot;.</p></div></li><li class="rl" id="GR15"><span class="rid">GR15</span><div><p>Keep list items parallel and consistently punctuated. Label navigation tabs with nouns.</p></div></li></ol>
+    </section><section class="rg" aria-labelledby="g-MS">
+      <div class="rg-head"><h2 id="g-MS">Messaging <span class="rg-id">MS</span></h2>
+      <a class="rg-src" href="https://design.visa.com/content/messaging" target="_blank" rel="noopener">Read the full guideline on design.visa.com <span aria-hidden="true">↗</span></a></div>
+      <ol class="rl-list"><li class="rl" id="MS1"><span class="rid">MS1</span><div><p><b>Structure:</b> an optional title, a required message and a required call to action.</p></div></li><li class="rl" id="MS2"><span class="rid">MS2</span><div><p><b>Titles:</b> </p><ul><li>3 to 5 descriptive words.</li><li>No punctuation and no unnecessary articles.</li><li>Don&#x27;t use &quot;Warning&quot; or &quot;Error&quot; as the title.</li></ul></div></li><li class="rl" id="MS3"><span class="rid">MS3</span><div><p><b>Messages:</b> </p><ul><li>Give the reason without being technical.</li><li>Give the simplest fix in place, without sending the user elsewhere for answers.</li></ul></div></li><li class="rl" id="MS4"><span class="rid">MS4</span><div><p><b>Calls to action:</b> </p><ul><li>Use clear verbs (Save, Remove, Create), not &quot;OK&quot; or vague &quot;Continue&quot;.</li><li>No punctuation.</li><li>Offer edit, view or undo after important changes.</li><li>Include dismiss, cancel or close.</li></ul></div></li><li class="rl" id="MS5"><span class="rid">MS5</span><div><p><b>Tone:</b> </p><ul><li>Neutral, clear and helpful.</li><li>Inform without alarm.</li><li>No jargon, codes or acronyms.</li><li>No playful language.</li><li>Never accuse or patronize.</li></ul></div></li><li class="rl" id="MS6"><span class="rid">MS6</span><div><p><b>Sorry and please:</b> </p><ul><li>Use &quot;sorry&quot; or &quot;please&quot; only for serious errors that need a major action.</li><li>Skip them for minor errors.</li></ul></div></li><li class="rl" id="MS7"><span class="rid">MS7</span><div><p><b>Errors:</b> </p><ul><li>Say what happened, the consequence and how to move forward.</li><li>Don&#x27;t use &quot;Error&quot; alone.</li><li>For sign-in errors, don&#x27;t reveal which credential was wrong.</li></ul></div></li><li class="rl" id="MS8"><span class="rid">MS8</span><div><p><b>Badges:</b> </p><ul><li>Use one to three words, such as Authorized, Pending, Paid, Overdue, Canceled.</li><li>Don&#x27;t use verbs that look like actions.</li></ul></div></li><li class="rl" id="MS9"><span class="rid">MS9</span><div><p><b>Avoid enthusiasm:</b> </p><ul><li>Don&#x27;t be overly enthusiastic or congratulatory.</li><li>Avoid sensory verbs (use Play video, not Watch video).</li></ul></div></li></ol>
+    </section><section class="rg" aria-labelledby="g-FS">
+      <div class="rg-head"><h2 id="g-FS">Feedback and status <span class="rg-id">FS</span></h2>
+      <a class="rg-src" href="https://design.visa.com/patterns/feedback-and-status" target="_blank" rel="noopener">Read the full guideline on design.visa.com <span aria-hidden="true">↗</span></a></div>
+      <ol class="rl-list"><li class="rl" id="FS1"><span class="rid">FS1</span><div><p>Show only one alert at a time. Don&#x27;t stack alerts.</p></div></li><li class="rl" id="FS2"><span class="rid">FS2</span><div><p>Use alerts sparingly. Always confirm destructive actions that can&#x27;t be undone.</p></div></li><li class="rl" id="FS3"><span class="rid">FS3</span><div><p>Empty states explain why there&#x27;s no data and how to move forward. Never show a bare &quot;No data&quot;.</p></div></li></ol>
+    </section><section class="rg" aria-labelledby="g-FM">
+      <div class="rg-head"><h2 id="g-FM">Forms <span class="rg-id">FM</span></h2>
+      <a class="rg-src" href="https://design.visa.com/patterns/forms" target="_blank" rel="noopener">Read the full guideline on design.visa.com <span aria-hidden="true">↗</span></a></div>
+      <ol class="rl-list"><li class="rl" id="FM1"><span class="rid">FM1</span><div><p><b>Form title:</b> </p><ul><li>3 to 5 words, no punctuation, sentence case.</li><li>The optional subtitle is 1 to 2 sentences that say why the information is needed.</li></ul></div></li><li class="rl" id="FM2"><span class="rid">FM2</span><div><p><b>Labels:</b> </p><ul><li>Every field gets a visible label.</li><li>Never use placeholder text in place of a label.</li><li>At most 3 words, no punctuation, parallel structure, no jargon.</li></ul></div></li><li class="rl" id="FM3"><span class="rid">FM3</span><div><p><b>Required fields:</b> </p><ul><li>Mark them by adding &quot; (required)&quot; to the label (preferred).</li><li>Or use an asterisk with a legend.</li><li>Required can be implied for sign-in fields.</li></ul></div></li><li class="rl" id="FM4"><span class="rid">FM4</span><div><p><b>Inline messages:</b> </p><ul><li>1 to 2 short sentences that give format or guidance.</li><li>Inline errors say exactly how to fix the field.</li></ul></div></li><li class="rl" id="FM5"><span class="rid">FM5</span><div><p><b>Buttons:</b> the primary button goes first (leftmost), then secondary.</p></div></li><li class="rl" id="FM6"><span class="rid">FM6</span><div><p><b>Validation:</b> </p><ul><li>Pair a section message with inline errors on each field.</li><li>Don&#x27;t rely on a page-level message alone.</li></ul></div></li></ol>
+    </section><section class="rg" aria-labelledby="g-CI">
+      <div class="rg-head"><h2 id="g-CI">Card input <span class="rg-id">CI</span></h2>
+      <a class="rg-src" href="https://design.visa.com/patterns/card-input" target="_blank" rel="noopener">Read the full guideline on design.visa.com <span aria-hidden="true">↗</span></a></div>
+      <ol class="rl-list"><li class="rl" id="CI1"><span class="rid">CI1</span><div><p><b>Field labels:</b> Card number, Expires (MM/YY) and Security code.</p></div></li><li class="rl" id="CI2"><span class="rid">CI2</span><div><p>Explain where the security code is. Avoid jargon like CVV2/CVC2/CID.</p></div></li><li class="rl" id="CI3"><span class="rid">CI3</span><div><p>Show only the last four digits of saved cards.</p></div></li><li class="rl" id="CI4"><span class="rid">CI4</span><div><p>Card errors ask the user to check the number. Example: &quot;Please check the Visa card number you entered.&quot;</p></div></li></ol>
+    </section><section class="rg" aria-labelledby="g-OTP">
+      <div class="rg-head"><h2 id="g-OTP">One-time passcode <span class="rg-id">OTP</span></h2>
+      <a class="rg-src" href="https://design.visa.com/patterns/one-time-passcode" target="_blank" rel="noopener">Read the full guideline on design.visa.com <span aria-hidden="true">↗</span></a></div>
+      <ol class="rl-list"><li class="rl" id="OTP1"><span class="rid">OTP1</span><div><p>The screen has a label, an input, an optional inline message, a primary button and a resend option.</p></div></li><li class="rl" id="OTP2"><span class="rid">OTP2</span><div><p>Mask personal data (phone ending in 12). Don&#x27;t call the code a PIN.</p></div></li><li class="rl" id="OTP3"><span class="rid">OTP3</span><div><p>Resend uses a 30-second timer and allows 3 attempts. If the code is wrong, give a clear next step.</p></div></li><li class="rl" id="OTP4"><span class="rid">OTP4</span><div><p>Use plain words. &quot;Enter the 6-digit code sent to your phone ending in 12&quot; rather than &quot;OTP dispatched&quot;.</p></div></li></ol>
+    </section><section class="rg" aria-labelledby="g-IL">
+      <div class="rg-head"><h2 id="g-IL">Inclusive and universal language <span class="rg-id">IL</span></h2>
+      <a class="rg-src" href="https://design.visa.com/content/inclusive-language" target="_blank" rel="noopener">Read the full guideline on design.visa.com <span aria-hidden="true">↗</span></a></div>
+      <ol class="rl-list"><li class="rl" id="IL1"><span class="rid">IL1</span><div><p>Avoid sensory instructions (&quot;see&quot;, &quot;view&quot;, &quot;watch&quot;, &quot;click here&quot;, &quot;the green button&quot;). Describe the action instead.</p></div></li><li class="rl" id="IL2"><span class="rid">IL2</span><div><p>Universal language:</p><ul><li>No slang, idioms or metaphors.</li><li>Assume the user is new to the product.</li><li>Define technical terms.</li></ul></div></li><li class="rl" id="IL3"><span class="rid">IL3</span><div><p>Collect personal data only when it&#x27;s essential, and say why it&#x27;s needed.</p></div></li><li class="rl" id="IL4"><span class="rid">IL4</span><div><p>Refer to people neutrally (&quot;customer&quot;, &quot;you&quot;).</p></div></li></ol>
+    </section><section class="rg" aria-labelledby="g-AT">
+      <div class="rg-head"><h2 id="g-AT">Accessible text <span class="rg-id">AT</span></h2>
+      <a class="rg-src" href="https://design.visa.com/content/accessible-text" target="_blank" rel="noopener">Read the full guideline on design.visa.com <span aria-hidden="true">↗</span></a></div>
+      <ol class="rl-list"><li class="rl" id="AT1"><span class="rid">AT1</span><div><p>Links and buttons make sense out of context. Use &quot;Learn more about X&quot;, not &quot;Read more&quot; or &quot;Click here&quot;.</p></div></li><li class="rl" id="AT2"><span class="rid">AT2</span><div><p>Write alt text and ARIA labels as clear, punctuated sentences. Don&#x27;t start alt text with &quot;image of&quot;.</p></div></li></ol>
+    </section>
+  <div class="judg-note" id="judgment"><p><span class="rid">Judgment</span> A change no rule covers. The agent explains its reasoning in the improvement instead of citing a rule.</p></div>
+  <p class="hiw-disc">These are condensed summaries for this demo. When a summary and the source guideline differ, the guideline on design.visa.com wins.</p>
+  <a class="back" id="rulesBack" href="index.html">← Back to the content agent demo</a>
+  <script>
+  (function(){
+    // Return to the product demo that opened this page, if there is one.
+    var names = {vaxlo:'Vaxlo', quillo:'Quillo Wallet+', tallyo:'Tallyo Checkout'};
+    try {
+      var r = document.referrer ? new URL(document.referrer) : null;
+      var m = r && r.origin === location.origin && r.pathname.match(/content-agent-demo\/(vaxlo|quillo|tallyo)\.html$/);
+      if (m) { var a = document.getElementById('rulesBack'); a.href = m[1] + '.html'; a.textContent = '← Back to the ' + names[m[1]] + ' demo'; }
+    } catch (e) {}
+  })();
+  </script>
+</div>
+</main>
+<footer class="site-foot">© <span class="cy">2026</span> Allison Biesboer · <a href="../../privacy.html">Privacy</a></footer>
+<script src="../../theme.js?v=3"></script>
+<script src="/chat.js?v=5" data-endpoint="https://portfolio-chat.biesboerdesigns.workers.dev/chat" defer></script>
+</body>
+</html>
