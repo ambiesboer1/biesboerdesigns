@@ -840,3 +840,8 @@ html[data-theme="dark"] .ca-agent-name{color:#d9ccff;}
 
 .g-page .cs-figure figcaption.one-line{max-width:none;}
 @media (min-width:700px){.g-page .cs-figure figcaption.one-line{white-space:nowrap;}}
+
+/* Night mode: the demo card's text area stays light, so its text needs dark colors */
+html[data-theme="dark"] .proto-body .proto-tag{color:#5b3fc4;}
+html[data-theme="dark"] .proto-body h4{color:#26233a;}
+html[data-theme="dark"] .proto-body p{color:#3d3a52;}
