@@ -304,6 +304,17 @@ tr.hint td:first-child::after{content:"Next  →"; white-space:pre; position:abs
 .agentcard .prog{height:6px; border-radius:999px; background:#eeeaf9; overflow:hidden;}
 .agentcard .prog b{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#8558e3,#435dd5); transition:width .35s ease;}
 .agentcard .meta{display:flex; justify-content:space-between; margin-top:8px; font-size:12px; color:var(--pg-sub);}
+/* Night mode: the working card and skeleton follow the theme so the checklist stays readable */
+html[data-theme="dark"] .sk{background:#232139; border-color:rgba(255,255,255,.1);}
+html[data-theme="dark"] .sk i{background:linear-gradient(90deg,#2d2a47 0%,#3d3566 40%,#2d2a47 80%); background-size:300% 100%;}
+html[data-theme="dark"] .agentcard{background:#2b2944; color:#ece9f7; box-shadow:0 18px 40px rgba(0,0,0,.45);}
+html[data-theme="dark"] .agentcard .orb::after{background:#2b2944; color:#c4b2ff;}
+html[data-theme="dark"] .agentcard li{color:#8f8aa8;}
+html[data-theme="dark"] .agentcard li::before{border-color:#4a4566;}
+html[data-theme="dark"] .agentcard li.act, html[data-theme="dark"] .agentcard li.ok{color:#ece9f7;}
+html[data-theme="dark"] .agentcard li.act::before{border-color:#4a4566; border-top-color:#b9a4ff;}
+html[data-theme="dark"] .agentcard .prog{background:#3a3657;}
+html[data-theme="dark"] .agentcard .meta{color:#b4afcc;}
 @keyframes spin{to{transform:rotate(360deg)}}
 .col2.before.dim .frame{opacity:.55; transition:opacity .4s;}
 .col2.before .frame{transition:opacity .4s;}
