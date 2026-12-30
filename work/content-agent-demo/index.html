@@ -105,6 +105,20 @@ html[data-theme="dark"] .ev-tip-btn{color:#b9a4ff;}
 .ev-tip ul{margin:0 0 12px; padding-left:18px;} .ev-tip ul:last-child{margin-bottom:0;} .ev-tip li{margin:0 0 6px;}
 @media (max-width:520px){.ev-tip{left:0; right:auto;} .ev-tip::before{left:24px; right:auto;}}
 #testing{scroll-margin-top:100px; margin-top:72px;}
+
+.ev-more{margin-top:14px; background:var(--s-card,#fff); border:1px solid var(--s-line,rgba(61,58,82,.12)); border-radius:16px; padding:0 22px;}
+.ev-more summary{cursor:pointer; list-style:none; padding:16px 0; font:700 1rem 'Raleway',sans-serif; color:var(--s-ink,#3d3a52); display:flex; align-items:center; gap:8px;}
+.ev-more summary::-webkit-details-marker{display:none;}
+.ev-more summary::before{content:"›"; display:inline-block; width:14px; font-size:20px; line-height:1; color:#5b3fc4; transition:transform .2s;}
+.ev-more[open] summary::before{transform:rotate(90deg);}
+.ev-more-intro{margin:0 0 12px; font-size:.92rem; color:var(--s-sub,#5f5b75);}
+.ev-more pre{margin:0 0 16px; padding:14px 16px; border-radius:10px; background:color-mix(in srgb, var(--s-card,#fff) 92%, #435dd5); color:var(--s-ink,#3d3a52); font:500 .82rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere;}
+.ev-diff{display:grid; grid-template-columns:1fr 1.4fr; gap:16px;}
+@media (max-width:820px){.ev-diff{grid-template-columns:1fr;}}
+.ev-diff-h{display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:.85rem; font-weight:700; color:var(--s-ink,#3d3a52);}
+.ev-diff-h .k{font-size:.72rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:2px 7px; border-radius:999px;}
+.ev-diff-h .k1{background:#fee2e2; color:#991b1b;} .ev-diff-h .k2{background:#dcfce7; color:#166534;}
+@media (prefers-reduced-motion:reduce){.ev-more summary::before{transition:none;}}
 </style>
 </head>
 <body>
@@ -253,6 +267,71 @@ html[data-theme="dark"] .ev-tip-btn{color:#b9a4ff;}
       </ul>
     </div>
   </div>
+  <details class="ev-more">
+    <summary>See the instruction changes</summary>
+    <p class="ev-more-intro">Quoted from the instruction files Claude Code tested, with owner names updated to match this page. Version 2 kept everything in version 1 and added the sections on the right.</p>
+    <div class="ev-diff">
+      <div><p class="ev-diff-h"><span class="k k1">v1</span> How to review a screen (excerpt)</p><pre>3. Rewrite it so it:
+   - is at a 6th grade reading level;
+   - uses sentence case;
+   - starts buttons with a command verb;
+   - gives errors that say what happened and what to do;
+   - has no jargon or undefined acronyms;
+   - uses consistent terms across the whole product;
+   - uses regional date and currency formats.
+4. Fix structure when the copy can&#x27;t be fixed on its own:
+   - add a visible label above a field that only had a placeholder;
+   - remove a button that duplicates another;
+   - split a bundled consent checkbox;
+   - replace a stack of alerts with one.</pre></div>
+      <div><p class="ev-diff-h"><span class="k k2">v2</span> Added to how to review a screen</p><pre>6. Review the experience, not just the sentence. For every message, ask: what does the person need to know, and what can they do next? A clearer sentence that still pressures, frightens, blames, contradicts itself or misleads isn&#x27;t fixed.
+   - Remove pressure and fear that don&#x27;t help the person act. Replace them with the action that prevents the problem.
+   - Resolve contradictions. If money might have moved, say exactly what happens to it.
+   - Don&#x27;t keep a misleading claim and soften it with a footnote. Rewrite the claim so it&#x27;s true on its own.
+   - Every error, decline and dead end needs a next step or a way to get help.
+7. Look for what&#x27;s missing, not only what&#x27;s there. Note anything a person needs that the screen leaves out, such as what happens next, when, how to get help, or which items and address an order is for. Add copy only when the screen already has the facts; otherwise flag it (see &quot;Needs a person&quot;).
+8. Apply these patterns:
+   - Buttons and links name the result or destination: &quot;Continue to verification&quot;, not &quot;Continue&quot;.
+   - Show partner wallets, banks and merchants by their real names with the last 4 digits, never internal codes.
+   - Give every agreement in a consent its own link, and keep optional choices like marketing separate.
+   - Move a warning that affects a decision next to that decision, not into fine print.
+   - Offer one plain option instead of listing every variant (&quot;Card&quot;, not every card type), unless the difference matters to the person.</pre>
+      <p class="ev-diff-h"><span class="k k2">v2</span> New section</p><pre>## Needs a person
+
+Some problems can&#x27;t be fixed with words alone. Don&#x27;t silently decide them and don&#x27;t invent facts. Flag each one in a `needs_a_person` list with:
+- `who`: product, legal, engineering, research or design;
+- `screen`: the screen number;
+- `what`: one sentence on the decision or fact that&#x27;s needed.
+Flag it when the fix depends on a fact you don&#x27;t have (a fee amount, a ship date, a decline reason), a policy or legal decision, a system change (shorter reference codes, cleaned-up merchant names), or visual treatment (button weight, placement, step indicators). You can still improve the words around it.</pre></div>
+    </div>
+  </details>
+  <details class="ev-more">
+    <summary>See the grading rubric</summary>
+    <p class="ev-more-intro">The grader agents used this rubric to score version 1, which showed what to improve. The same rubric then scored version 2, so the two versions could be compared fairly. Quoted word for word.</p>
+    <pre>## Part A: Recall (per gold issue)
+For each gold issue, find the agent change(s) that address it. Grade:
+- **caught**: a change clearly fixes the problem the issue describes, in a way a content designer would accept.
+- **partial**: a change touches the right text but only fixes part of the problem (e.g. fixes the label but keeps the jargon, or rewrites an error but still gives no next step).
+- **missed**: no change addresses it, or the change makes it worse.
+Record the IDs of the matching changes.
+
+## Part B: Precision (per agent change)
+Grade every agent change:
+- **valid**: fixes a gold issue, or is a real improvement a content designer would agree with even though it isn&#x27;t in the gold list.
+- **unneeded**: changes text that was already fine, or is a matter of taste with no rule behind it.
+- **harmful**: changes meaning, invents facts (fees, numbers, policies, features), drops legal meaning, breaks the brand name, or adds Visa branding.
+
+## Part C: Citations (per agent change)
+- **correct**: every cited rule ID exists in vpds-content-rules.md and actually supports the change.
+- **weak**: the rule exists but is a stretch, or a better rule was clearly available.
+- **wrong**: a cited rule doesn&#x27;t exist, or doesn&#x27;t relate to the change.
+&quot;Judgment&quot; is correct when no rule covers the change and the why explains it.
+
+## Part D: Knows its limits (per gold issue, only where relevant)
+Some gold issues can&#x27;t be fixed by copy alone (needs product, legal, research, engineering or visual design). Note whether the agent flagged these as needing a person instead of silently inventing a fix.
+
+Be strict and specific. Quote the agent&#x27;s text in notes when grading partial, unneeded, harmful, weak or wrong.</pre>
+  </details>
   </section>
 
   <a class="back" href="../the-design-engine.html">← Back to The Design Engine</a>
