@@ -13,6 +13,20 @@
   ];
   var history = []; // {role, content}
   var busy = false;
+  // A random ID for this page visit only, so one conversation's questions can be read together.
+  // It isn't saved in the browser and can't identify anyone.
+  var SID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2);
+  var turns = 0;
+
+  // Usage events for Google Analytics (through Google Tag Manager). Question text is never sent.
+  function track(action, extra) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      var e = { event: 'ask_ai', ask_ai_action: action, ask_ai_page: location.pathname };
+      for (var k in extra) e[k] = extra[k];
+      window.dataLayer.push(e);
+    } catch (err) {}
+  }
 
   var root = document.createElement('div');
   root.className = 'askme';
@@ -57,7 +71,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = q;
-    b.addEventListener('click', function () { ask(q); });
+    b.addEventListener('click', function () { ask(q, true); });
     starters.appendChild(b);
   });
 
@@ -66,12 +80,14 @@
     fab.setAttribute('aria-expanded', 'true');
     root.classList.add('is-open');
     input.focus();
+    track('open');
   }
   function close() {
     panel.hidden = true;
     fab.setAttribute('aria-expanded', 'false');
     root.classList.remove('is-open');
     fab.focus();
+    track('close', { ask_ai_questions: turns });
   }
   fab.addEventListener('click', function () { panel.hidden ? open() : close(); });
   root.querySelector('.askme-close').addEventListener('click', close);
@@ -120,9 +136,16 @@
     return d;
   }
 
-  function ask(q) {
+  log.addEventListener('click', function (e) {
+    var l = e.target.closest('a');
+    if (l) track('source_link', { ask_ai_link: l.getAttribute('href') });
+  });
+
+  function ask(q, starter) {
     if (busy) return;
     busy = true;
+    turns++;
+    track('question', { ask_ai_turn: turns, ask_ai_suggested: starter ? 'yes' : 'no' });
     starters.hidden = true;
     input.value = ''; grow();
     bubble('user', q);
@@ -134,7 +157,7 @@
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: history.slice(-8) })
+      body: JSON.stringify({ messages: history.slice(-8), page: location.pathname, sid: SID, starter: !!starter })
     }).then(function (res) {
       if (!res.ok || !res.body) return res.text().then(function (t) { throw new Error(t || 'Request failed'); });
       var reader = res.body.getReader(), dec = new TextDecoder();
@@ -150,6 +173,7 @@
       }
       return pump();
     }).catch(function (err) {
+      track('error');
       text = (err && err.message && err.message.length < 200) ? err.message : 'Sorry, the chat isn’t available right now. Please try the contact page.';
       a.classList.remove('is-thinking');
       a.innerHTML = render(text);

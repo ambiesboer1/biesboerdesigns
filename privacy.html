@@ -100,7 +100,7 @@
   .jar-card{padding:28px 30px;}
   .jar-card h3{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.15rem; margin-bottom:4px; display:flex; align-items:center; gap:10px;}
   .jar-card h3 .ico{display:flex; align-items:center; justify-content:center; flex:none; width:36px; height:36px; border-radius:10px; color:var(--ink);}
-  .jar-card:nth-child(1) .ico{background:var(--peach);} .jar-card:nth-child(2) .ico{background:var(--sky);} .jar-card:nth-child(3) .ico{background:var(--mint);} .jar-card:nth-child(4) .ico{background:var(--lav);}
+  .jar-card:nth-child(1) .ico{background:var(--peach);} .jar-card:nth-child(2) .ico{background:var(--sky);} .jar-card:nth-child(3) .ico{background:var(--mint);} .jar-card:nth-child(4) .ico{background:var(--lav);} .jar-card:nth-child(5) .ico{background:var(--sky);}
   .jar-card .tag{display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:var(--sub); margin-bottom:12px;}
   .jar-card p{color:var(--sub); margin-bottom:10px;}
   .jar-card p:last-child{margin-bottom:0;}
@@ -196,7 +196,7 @@
       <div class="clay tldr">
         <h2>The short version</h2>
         <ul>
-          <li><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21v-7"/><path d="M11 21V5"/><path d="M16 21v-10"/><path d="M21 21v-4"/></svg></span>I count visits so I know which work people read.</li>
+          <li><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21v-7"/><path d="M11 21V5"/><path d="M16 21v-10"/><path d="M21 21v-4"/></svg></span>I count visits and keep an anonymous log of Ask AI questions, so I know what people want to read.</li>
           <li><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>I don’t sell or share your information. Ever.</li>
           <li><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="4.6" ry="3.9"/><circle cx="5.6" cy="10.6" r="2.1"/><circle cx="9.6" cy="6.6" r="2.1"/><circle cx="14.4" cy="6.6" r="2.1"/><circle cx="18.4" cy="10.6" r="2.1"/></svg></span>No ads, no pop-ups, no account to create. Just dachshunds.</li>
         </ul>
@@ -231,6 +231,13 @@
           <span class="tag">Behind the scenes</span>
           <p>The typefaces on this site come from Google Fonts, so your browser asks Google for them when a page loads. Google doesn’t set cookies for this.</p>
         </div>
+        <div class="clay jar-card">
+          <h3><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5Q11 12 18.5 13Q11 14 10 21.5Q9 14 1.5 13Q9 12 10 4.5Z"/><path d="M18.5 2.5v5M16 5h5"/></svg></span>Ask AI chat</h3>
+          <span class="tag">Only if you ask a question</span>
+          <p>When you ask the Ask AI chat a question, it goes to Anthropic, the company that makes the Claude AI model, so it can write an answer from the pages on this site. Under Anthropic’s commercial terms, questions sent this way aren’t used to train its models. Read <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic’s privacy policy</a>.</p>
+          <p>I keep a log of the questions and answers, with the page and the time, so I can see what people want to know and make the site better. It doesn’t include your IP address, your name, or anything else that identifies you, and I delete entries after 12 months. Please don’t type personal details into the chat.</p>
+          <p>Google Analytics also counts when the chat is opened and how many questions are asked, but never what you type.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -258,7 +265,7 @@
           <li>Clear or block cookies in your browser’s settings.</li>
         </ol>
         <p>No hard feelings. The site works the same either way, and the dachshunds will still say hi.</p>
-        <p class="updated">Last updated December 17, 2026</p>
+        <p class="updated">Last updated December 29, 2026</p>
       </div>
     </div>
   </section>
@@ -283,6 +290,6 @@
   }
 </script>
 <script src="theme.js?v=3"></script>
-<script src="/chat.js?v=4" data-endpoint="https://portfolio-chat.biesboerdesigns.workers.dev/chat" defer></script>
+<script src="/chat.js?v=5" data-endpoint="https://portfolio-chat.biesboerdesigns.workers.dev/chat" defer></script>
 </body>
 </html>
