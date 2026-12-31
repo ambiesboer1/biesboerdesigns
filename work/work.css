@@ -1254,3 +1254,133 @@ html[data-theme="dark"] .cs-body .hlp-sky .hlp-icon, html[data-theme="dark"] .cs
 @media (max-width:600px){ .cs-body .hl-stats .eng-stats{grid-template-columns:1fr 1fr;} }
 html[data-theme="dark"] .cs-body .eng-name{color:#2a2740;}
 .g-next-card .g-media.program-collage{height:auto; width:100%; aspect-ratio:16/8.4; align-self:center;}
+
+/* How I lead hero: sticky notes on a purple board */
+.hlh{position:relative; aspect-ratio:16/6.2; border-radius:22px; overflow:hidden; background:linear-gradient(125deg,#4a32b8 0%,#6a45d8 45%,#b0469a 100%); box-shadow:8px 8px 22px var(--shadow-d), -8px -8px 22px var(--shadow-l);}
+.hlh::before{content:""; position:absolute; right:-6%; top:-30%; width:46%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.22), transparent 70%);}
+.hlh::after{content:""; position:absolute; left:-8%; bottom:-40%; width:40%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.12), transparent 70%);}
+.hlh-note{position:absolute; z-index:1; display:flex; align-items:center; justify-content:center; width:clamp(92px,15%,190px); aspect-ratio:1/.93; box-sizing:border-box; padding:4%; text-align:center; font-family:'Permanent Marker',cursive; font-size:clamp(.85rem,1.9vw,1.7rem); line-height:1.1; color:#26233a; background:linear-gradient(315deg,transparent 14%,var(--c) 14%); filter:drop-shadow(0 12px 12px rgba(20,10,60,.38)); transition:transform .3s;}
+.hlh-note::after{content:""; position:absolute; right:0; bottom:0; width:20%; height:21.5%; background:linear-gradient(315deg,transparent 50%,var(--f) 50%);}
+.hlh-note.n1{--c:#fff1a6; --f:#e6d27a; left:8%;  top:16%; transform:rotate(-5deg);}
+.hlh-note.n2{--c:#d8cdfb; --f:#b7a7ea; left:26%; top:44%; transform:rotate(3deg);}
+.hlh-note.n3{--c:#c3f3df; --f:#97dcc0; left:42%; top:12%; transform:rotate(-2deg);}
+.hlh-note.n4{--c:#ffd9bd; --f:#ecb88f; left:57%; top:46%; transform:rotate(4deg);}
+.hlh-note.n5{--c:#ffc8dd; --f:#eca2bf; left:72%; top:14%; transform:rotate(-3.5deg);}
+.hlh-note.n6{--c:#bfe3fb; --f:#8fc6eb; left:84%; top:50%; transform:rotate(2.5deg);}
+.hlh:hover .hlh-note.n1{transform:rotate(-8deg) translateY(-6px);}
+.hlh:hover .hlh-note.n2{transform:rotate(6deg) translateY(4px);}
+.hlh:hover .hlh-note.n3{transform:rotate(-5deg) translateY(-5px);}
+.hlh:hover .hlh-note.n4{transform:rotate(7deg) translateY(4px);}
+.hlh:hover .hlh-note.n5{transform:rotate(-6deg) translateY(-6px);}
+.hlh:hover .hlh-note.n6{transform:rotate(5deg) translateY(3px);}
+@media (max-width:700px){
+  .hlh{aspect-ratio:4/3.4;}
+  .hlh-note{width:30%;}
+  .hlh-note.n1{left:5%;  top:6%;}
+  .hlh-note.n2{left:36%; top:12%;}
+  .hlh-note.n3{left:66%; top:5%;}
+  .hlh-note.n4{left:6%;  top:52%;}
+  .hlh-note.n5{left:36%; top:58%;}
+  .hlh-note.n6{left:65%; top:50%;}
+}
+@media (prefers-reduced-motion:reduce){ .hlh-note{transition:none;} }
+html[data-theme="dark"] .hlh{background:linear-gradient(125deg,#3b2a96 0%,#5a3cc0 45%,#8f3a80 100%); box-shadow:0 12px 30px rgba(0,0,0,.4);}
+@media (min-width:701px){
+  .hlh-note.n1{left:6%;} .hlh-note.n2{left:21%;} .hlh-note.n3{left:37%;}
+  .hlh-note.n4{left:52%;} .hlh-note.n5{left:66%;} .hlh-note.n6{left:80%;}
+}
+/* Hero notes: fold and cut use the same size, so the corner lines up */
+.hlh-note{--fold:28px; background:linear-gradient(315deg, transparent calc(var(--fold) * .7071), var(--c) calc(var(--fold) * .7071));}
+.hlh-note::after{width:var(--fold); height:var(--fold);}
+@media (max-width:1000px){ .hlh-note{--fold:22px;} }
+@media (max-width:700px){ .hlh-note{--fold:18px;} }
+
+/* Hero notes move one at a time on hover */
+.hlh:hover .hlh-note.n1{transform:rotate(-5deg);}
+.hlh:hover .hlh-note.n2{transform:rotate(3deg);}
+.hlh:hover .hlh-note.n3{transform:rotate(-2deg);}
+.hlh:hover .hlh-note.n4{transform:rotate(4deg);}
+.hlh:hover .hlh-note.n5{transform:rotate(-3.5deg);}
+.hlh:hover .hlh-note.n6{transform:rotate(2.5deg);}
+.hlh .hlh-note.n1:hover{transform:rotate(-10deg) translateY(-8px) scale(1.05); z-index:2;}
+.hlh .hlh-note.n2:hover{transform:rotate(6deg) translateY(-8px) scale(1.05); z-index:2;}
+.hlh .hlh-note.n3:hover{transform:rotate(-4deg) translateY(-8px) scale(1.05); z-index:2;}
+.hlh .hlh-note.n4:hover{transform:rotate(8deg) translateY(-8px) scale(1.05); z-index:2;}
+.hlh .hlh-note.n5:hover{transform:rotate(-7.0deg) translateY(-8px) scale(1.05); z-index:2;}
+.hlh .hlh-note.n6:hover{transform:rotate(5.0deg) translateY(-8px) scale(1.05); z-index:2;}
+/* Hero finer details: dot grid, a dashed path linking the notes, sparkles */
+.hlh{background-image:radial-gradient(circle, rgba(255,255,255,.13) 1.2px, transparent 1.6px), linear-gradient(125deg,#4a32b8 0%,#6a45d8 45%,#b0469a 100%); background-size:22px 22px, auto;}
+html[data-theme="dark"] .hlh{background-image:radial-gradient(circle, rgba(255,255,255,.09) 1.2px, transparent 1.6px), linear-gradient(125deg,#3b2a96 0%,#5a3cc0 45%,#8f3a80 100%); background-size:22px 22px, auto;}
+.hlh-path{position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;}
+.hlh-path path{fill:none; stroke:rgba(255,255,255,.45); stroke-width:2.5; stroke-dasharray:2 9; stroke-linecap:round;}
+.hlh-spark{position:absolute; z-index:0; width:clamp(12px,1.6vw,22px); aspect-ratio:1; background:#fff; opacity:.75; clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); animation:hlhTwinkle 3.2s ease-in-out infinite;}
+.hlh-spark.s1{left:31%; top:14%;}
+.hlh-spark.s2{left:50%; top:80%; width:clamp(9px,1.1vw,15px); animation-delay:.8s;}
+.hlh-spark.s3{left:93%; top:16%; animation-delay:1.6s;}
+.hlh-spark.s4{left:3%; top:78%; width:clamp(9px,1.1vw,15px); animation-delay:2.2s;}
+.hlh-dot{position:absolute; z-index:0; width:clamp(5px,.6vw,8px); aspect-ratio:1; border-radius:50%; background:#fff; opacity:.5;}
+.hlh-dot.d1{left:19%; top:30%;} .hlh-dot.d2{left:65%; top:84%;} .hlh-dot.d3{left:78%; top:9%;}
+@keyframes hlhTwinkle{0%,100%{transform:scale(1); opacity:.75;} 50%{transform:scale(.6) rotate(20deg); opacity:.35;}}
+@media (prefers-reduced-motion:reduce){ .hlh-spark{animation:none;} }
+@media (max-width:700px){ .hlh-path{display:none;} .hlh-spark.s1{left:30%; top:47%;} .hlh-spark.s3{left:90%; top:44%;} }
+.hlh-dot{width:clamp(8px,.9vw,12px); border-radius:0; opacity:.6; clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); animation:hlhTwinkle 3.6s ease-in-out infinite;} .hlh-dot.d2{animation-delay:1.2s;} .hlh-dot.d3{animation-delay:2.6s;} @media (prefers-reduced-motion:reduce){ .hlh-dot{animation:none;} }
+/* Hero stars in the sticky-note colors */
+.hlh-spark, .hlh-dot{opacity:.9;}
+.hlh-spark.s1{background:#fff1a6;} .hlh-spark.s2{background:#c3f3df;} .hlh-spark.s3{background:#ffc8dd;} .hlh-spark.s4{background:#bfe3fb;}
+.hlh-dot.d1{background:#ffd9bd;} .hlh-dot.d2{background:#d8cdfb;} .hlh-dot.d3{background:#fff;}
+/* Hero stars in a range of sizes */
+.hlh-spark.s1{width:clamp(16px,2.2vw,30px);}
+.hlh-spark.s2{width:clamp(10px,1.2vw,16px);}
+.hlh-spark.s3{width:clamp(20px,2.8vw,38px);}
+.hlh-spark.s4{width:clamp(12px,1.6vw,22px);}
+.hlh-dot.d1{width:clamp(7px,.8vw,11px);}
+.hlh-dot.d2{width:clamp(12px,1.5vw,20px);}
+.hlh-dot.d3{width:clamp(6px,.6vw,9px);}
+/* Leading design programs "How I lead" card: dot grid and colored stars like the hero */
+.cs-body a.hlc{background-image:radial-gradient(circle, rgba(255,255,255,.13) 1.2px, transparent 1.6px), linear-gradient(125deg,#4a32b8 0%,#6a45d8 45%,#b0469a 100%); background-size:22px 22px, auto;}
+html[data-theme="dark"] .cs-body a.hlc{background-image:radial-gradient(circle, rgba(255,255,255,.09) 1.2px, transparent 1.6px), linear-gradient(125deg,#3b2a96 0%,#5a3cc0 45%,#8f3a80 100%); background-size:22px 22px, auto;}
+.cs-body a.hlc > *:not(.tw-star){position:relative; z-index:1;}
+.cs-body .hlc .tw-star{position:absolute; z-index:0; aspect-ratio:1; opacity:.9; clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); animation:hlhTwinkle 3.4s ease-in-out infinite;}
+.cs-body .hlc .t1{left:44%; top:12%; width:clamp(14px,1.8vw,24px); background:#fff1a6;}
+.cs-body .hlc .t2{left:50%; top:78%; width:clamp(9px,1vw,13px); background:#c3f3df; animation-delay:.9s;}
+.cs-body .hlc .t3{right:3%; top:8%; width:clamp(16px,2.2vw,30px); background:#ffc8dd; animation-delay:1.7s;}
+.cs-body .hlc .t4{left:3%; bottom:8%; width:clamp(10px,1.3vw,17px); background:#bfe3fb; animation-delay:2.4s;}
+.cs-body .hlc .t5{right:6%; bottom:9%; width:clamp(7px,.8vw,10px); background:#fff; animation-delay:.4s;}
+@media (prefers-reduced-motion:reduce){ .cs-body .hlc .tw-star{animation:none;} }
+
+/* Pastel style (matches the About card) for the How I lead hero and the Leading design programs card */
+.hlh, html[data-theme="dark"] .hlh{background-image:radial-gradient(circle, rgba(255,255,255,.6) 1.2px, transparent 1.6px), linear-gradient(120deg,#aedcf9 0%,#c9bbf5 50%,#f6c3dc 100%); background-size:22px 22px, auto; box-shadow:8px 8px 22px var(--shadow-d), -8px -8px 22px var(--shadow-l);}
+.hlh::before{background:radial-gradient(circle, rgba(255,255,255,.45), transparent 70%);}
+.hlh::after{background:radial-gradient(circle, rgba(255,255,255,.35), transparent 70%);}
+.hlh-note{filter:drop-shadow(0 12px 12px rgba(60,40,120,.22));}
+.hlh-spark.s1{background:#fff;} .hlh-spark.s2{background:#6a45d8;} .hlh-spark.s3{background:#fff;} .hlh-spark.s4{background:#b0469a;}
+.hlh-dot.d1{background:#6a45d8;} .hlh-dot.d2{background:#fff;} .hlh-dot.d3{background:#b0469a;}
+
+.cs-body a.hlc, html[data-theme="dark"] .cs-body a.hlc{color:#2a2740; background-image:radial-gradient(circle, rgba(255,255,255,.6) 1.2px, transparent 1.6px), linear-gradient(120deg,#aedcf9 0%,#c9bbf5 50%,#f6c3dc 100%); background-size:22px 22px, auto; box-shadow:0 10px 24px rgba(91,63,196,.16);}
+.cs-body a.hlc:hover{box-shadow:0 16px 32px rgba(91,63,196,.22);}
+.cs-body a.hlc::before{background:radial-gradient(circle, rgba(255,255,255,.45), transparent 70%);}
+.cs-body .hlc-kick{color:#5b3fc4;}
+.cs-body .hlc-title{color:#2a2740;}
+.cs-body .hlc-desc{color:#3d3a52;}
+.cs-body .hlc-cta{background:#5b3fc4; color:#fff;}
+.cs-body .hlc .t1{background:#fff;} .cs-body .hlc .t2{background:#6a45d8;} .cs-body .hlc .t3{background:#fff;} .cs-body .hlc .t4{background:#b0469a;} .cs-body .hlc .t5{background:#6a45d8;}
+.cs-body .hlc-chip{filter:drop-shadow(0 8px 8px rgba(60,40,120,.22));}
+/* "Explore how I lead" button matches the main page's filled buttons */
+.cs-body .hlc-cta{border-radius:12px; padding:14px 26px; font-weight:600; font-size:0.95rem; background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff; box-shadow:4px 4px 10px rgba(61,58,82,.18);}
+/* Design systems icon: the blocks spin into place one after another on hover */
+.cs-body .hlp-icon .ds{transform-box:fill-box; transform-origin:center; transition:transform .45s cubic-bezier(.34,1.56,.64,1);}
+.cs-body .hlp > li:hover .ds1{transform:rotate(90deg); transition-delay:0s;}
+.cs-body .hlp > li:hover .ds2{transform:rotate(90deg) scale(.8); transition-delay:.08s;}
+.cs-body .hlp > li:hover .ds3{transform:rotate(90deg) scale(.8); transition-delay:.16s;}
+.cs-body .hlp > li:hover .ds4{transform:rotate(180deg) scale(1.15); transition-delay:.24s;}
+.cs-body .hlp-lav:hover .hlp-icon{transform:none;}
+@media (prefers-reduced-motion:reduce){ .cs-body .hlp-icon .ds{transition:none;} }
+/* Simpler: only the circle grows on hover */
+.cs-body .hlp > li:hover .ds1, .cs-body .hlp > li:hover .ds2, .cs-body .hlp > li:hover .ds3{transform:none;}
+.cs-body .hlp > li:hover .ds4{transform:scale(1.35); transition-delay:0s;}
+/* Principles: on hover, the circle around each icon grows (no spinning shapes) */
+.cs-body .hlp > li:hover .ds1, .cs-body .hlp > li:hover .ds2, .cs-body .hlp > li:hover .ds3, .cs-body .hlp > li:hover .ds4{transform:none;}
+.cs-body .hlp-icon, .cs-body .hlp-sky .hlp-icon, .cs-body .hlp-lav .hlp-icon, .cs-body .hlp-mint .hlp-icon, .cs-body .hlp-peach .hlp-icon{transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s;}
+.cs-body .hlp > li:hover .hlp-icon, .cs-body .hlp-lav:hover .hlp-icon{transform:scale(1.14); box-shadow:0 0 0 11px rgba(255,255,255,.4);}
+html[data-theme="dark"] .cs-body .hlp > li:hover .hlp-icon{box-shadow:0 0 0 11px rgba(255,255,255,.1);}
+@media (prefers-reduced-motion:reduce){ .cs-body .hlp-icon{transition:none;} }

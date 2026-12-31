@@ -439,6 +439,21 @@ html[data-theme="dark"] .hil-card{background:linear-gradient(120deg,#aedcf9 0%,#
 html[data-theme="dark"] .hil-title{color:#2a2740;}
 html[data-theme="dark"] .hil-desc{color:#3d3a52;}
 html[data-theme="dark"] .hil-kick{color:#5b3fc4;}
+
+/* About How I lead card: dot grid and stars like the How I lead hero */
+.hil-card{position:relative; background-image:radial-gradient(circle, rgba(255,255,255,.55) 1.2px, transparent 1.6px), linear-gradient(120deg,#aedcf9 0%,#c9bbf5 50%,#f6c3dc 100%); background-size:20px 20px, auto;}
+html[data-theme="dark"] .hil-card{background-image:radial-gradient(circle, rgba(255,255,255,.55) 1.2px, transparent 1.6px), linear-gradient(120deg,#aedcf9 0%,#c9bbf5 50%,#f6c3dc 100%); background-size:20px 20px, auto;}
+.hil-card > *{position:relative; z-index:1;}
+.hil-card .tw-star{position:absolute; z-index:0; aspect-ratio:1; clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); animation:twStar 3.4s ease-in-out infinite;}
+.hil-card .t1{left:44%; top:14%; width:20px; background:#fff;}
+.hil-card .t2{left:56%; top:66%; width:12px; background:#6a45d8; animation-delay:.9s;}
+.hil-card .t3{right:3%; top:10%; width:16px; background:#fff; animation-delay:1.7s;}
+.hil-card .t4{left:66%; top:24%; width:9px; background:#b0469a; animation-delay:2.4s;}
+.hil-card .t5{right:30%; bottom:10%; width:14px; background:#fff; animation-delay:.4s;}
+@keyframes twStar{0%,100%{transform:scale(1); opacity:.9;} 50%{transform:scale(.6) rotate(20deg); opacity:.45;}}
+@media (prefers-reduced-motion:reduce){ .hil-card .tw-star{animation:none;} }
+
+.hil-cta{border-radius:12px; padding:12px 22px; font-weight:600; font-size:.92rem; background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff; box-shadow:4px 4px 10px rgba(61,58,82,.18);}
 </style>
 <link rel="stylesheet" href="site-nav.css">
 <link rel="stylesheet" href="theme.css?v=14">
@@ -583,7 +598,7 @@ html[data-theme="dark"] .hil-kick{color:#5b3fc4;}
           </ul>
           <div class="value-meaning hint" aria-live="polite" hidden><p class="t">Pick a word to see what it means to me.</p></div>
           </div>
-          <a class="hil-card" href="work/how-i-lead.html">
+          <a class="hil-card" href="work/how-i-lead.html"><span class="tw-star t1" aria-hidden="true"></span><span class="tw-star t2" aria-hidden="true"></span><span class="tw-star t3" aria-hidden="true"></span><span class="tw-star t4" aria-hidden="true"></span><span class="tw-star t5" aria-hidden="true"></span>
             <span class="hil-text"><span class="hil-kick">Operating model</span><span class="hil-title">How I lead</span><span class="hil-desc">My principles, rituals, hiring, and more</span><span class="hil-cta">Explore <span aria-hidden="true">→</span></span></span>
             <span class="hil-notes" aria-hidden="true"><span>Principles</span><span>Rituals</span><span>Hiring</span></span>
           </a>
