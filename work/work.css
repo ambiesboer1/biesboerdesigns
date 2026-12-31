@@ -1253,3 +1253,4 @@ html[data-theme="dark"] .cs-body .hlp-sky .hlp-icon, html[data-theme="dark"] .cs
 .cs-body .hl-stats .eng-stats{grid-template-columns:repeat(4,1fr);}
 @media (max-width:600px){ .cs-body .hl-stats .eng-stats{grid-template-columns:1fr 1fr;} }
 html[data-theme="dark"] .cs-body .eng-name{color:#2a2740;}
+.g-next-card .g-media.program-collage{height:auto; width:100%; aspect-ratio:16/8.4; align-self:center;}
