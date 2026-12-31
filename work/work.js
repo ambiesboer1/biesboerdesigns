@@ -217,7 +217,7 @@
 // Program timeline: click it (or its Expand button) to open a larger, easier-to-read copy.
 // Links inside the timeline still work as links.
 (function () {
-  var tl = document.querySelector('.program-timeline');
+  var tl = document.querySelector('.program-timeline:not(.hl-timeline)');
   if (!tl || typeof HTMLDialogElement !== 'function') return;
   var copy = tl.cloneNode(true);
   copy.removeAttribute('role');

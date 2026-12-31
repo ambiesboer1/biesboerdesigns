@@ -305,7 +305,7 @@ a.g-media:focus-visible{outline:3px solid var(--accent); outline-offset:4px;}
 .g-page .cs-video{max-width:none; margin-left:0;}
 /* Text-ish wide pieces stay comfortable to read */
 .g-page .cs-statement{margin-left:clamp(0px, 12%, 200px) !important; max-width:26em !important; font-size:clamp(1.5rem, 3vw, 2.4rem);}
-.g-page .cs-quote{max-width:1000px !important; margin-left:auto !important; margin-right:auto;}
+.g-page .cs-quote{max-width:none !important; margin-left:0 !important; margin-right:0;}
 .g-page .cs-gate-box{max-width:720px; margin-left:clamp(0px, 25%, 400px);}
 
 /* Next / previous: big clay cards */
@@ -329,7 +329,7 @@ a.g-media:focus-visible{outline:3px solid var(--accent); outline-offset:4px;}
 
 /* A standout testimonial: aurora gradient card, big type, highlighter marks on the key phrases */
 .g-page .cs-quote.cs-quote-pop{
-  position:relative; overflow:hidden; display:block; max-width:1180px !important;
+  position:relative; overflow:hidden; display:block; max-width:none !important;
   padding:clamp(40px, 6vw, 96px) clamp(26px, 6vw, 100px) clamp(34px, 5vw, 80px);
   border-radius:calc(var(--rad) + 6px);
   background:linear-gradient(115deg, #e2eefb 0%, #e6e1f8 45%, #f2e3ee 80%, #f6e9e3 100%);
