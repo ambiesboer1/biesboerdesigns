@@ -1409,3 +1409,4 @@ html[data-theme="dark"] .g-page .cs-body p.hl-sk-note .hl-sk-gift{background:rgb
 .g-page .cs-body p.hl-sk-note span.hl-sk-note-text{flex:1 1 auto; min-width:0; font-size:inherit; line-height:1.5;}
 .g-page .cs-body p.hl-sk-note:not(.rq-line):not(.cs-statement){font-size:0.92rem;}
 .g-page .cs-body .hl-bp p.hl-pipe-note, .g-page .cs-body .hl-pipe-wrap p.hl-pipe-note{max-width:84ch;}
+.cs-body .eng-name.hl-chip-wrap{border-radius:12px; line-height:1.25;}
