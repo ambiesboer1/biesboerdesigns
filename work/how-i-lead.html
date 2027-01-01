@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../images/favicon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="work.css?v=66">
+<link rel="stylesheet" href="work.css?v=67">
 <link rel="stylesheet" href="gallery.css?v=20261231b">
 <link rel="stylesheet" href="../theme.css?v=14">
 <link rel="stylesheet" href="/chat.css?v=1">
@@ -213,12 +213,13 @@
 
       <section class="cs-section" id="quality">
         <h2>Measuring content quality</h2>
-        <p>We created a content quality checklist that caught about 75% of most issues. Before AI agents, we ran through it by hand. Then critique took the work the rest of the way.</p>
-        <div class="hl-split" role="img" aria-label="The checklist catches about 75% of issues. Critique and collaboration handle the last 25%.">
-          <div class="hl-split-bar"><span class="hl-split-a" style="width:75%">75%</span><span class="hl-split-b" style="width:25%">25%</span></div>
-          <div class="hl-split-key"><span><i class="hl-split-a"></i><span><b>The checklist:</b> sentence case, acronyms, plain language, and other rules from the design system</span></span><span><i class="hl-split-b"></i><span><b>Critique and collaboration:</b> data, architecture, and cross-team problems</span></span></div>
+        <p>We created a content quality checklist that caught about half of the issues. Before AI agents, we ran through it by hand. Critique and collaboration handled the other half.</p>
+        <div class="hl-split" role="img" aria-label="The checklist catches about half of issues. Critique and collaboration handle the other half.">
+          <div class="hl-split-bar"><span class="hl-split-a" style="width:50%">50%</span><span class="hl-split-b" style="width:50%">50%</span></div>
+          <div class="hl-split-key"><span><i class="hl-split-a"></i><span><b>The checklist:</b> sentence case, acronyms, plain language, and other rules from the design system</span></span><span><i class="hl-split-b"></i><span><b>Critique and collaboration:</b> data, architecture, complex feature merges, new features, and alignment to business unit content strategy</span></span></div>
         </div>
-        <p>That last 25% is rarely superficial. It often means longer conversations about complex data or architecture. Solving it takes collaboration across product and technology teams, and sometimes rework or multiple workshops. For more complex workshops, where we needed to merge features or find gaps, we used service design skills in Claude.</p>
+        <p>That other half is rarely superficial. It often means longer conversations about complex data or architecture. Solving it takes collaboration across product and technology teams, and sometimes rework or multiple workshops. For more complex workshops, where we needed to merge features or find gaps, we used service design skills in Claude.</p>
+        <p>Projects also typically aligned to content strategy guidelines we created for each business unit. I created extensive content strategy for CMS, especially around navigation and terminology.</p>
         <div class="eng-model hl-bp" role="group" aria-labelledby="bp-title">
           <p class="hl-pipe-title" id="bp-title">Example service blueprint: a declined card</p>
           <p class="hl-pipe-sub">For <a href="content-agent-demo/quillo.html">Quillo Wallet+</a>, a fictional wallet app from my content agent demo</p>
@@ -232,7 +233,7 @@
           <div class="bp-backlog">
             <p class="bl-title">Follow-up actions for the backlog</p>
             <p class="bl-sub">Each gap becomes a to-do with an owner and a priority, so the team knows what to do next.</p>
-            <ul class="bl-list"><li><span class="bl-box" aria-hidden="true"></span><span class="bl-text">Link the declined-purchase text straight to Card controls.</span><span class="bl-tags"><span class="bl-owner">Engineering</span><span class="bl-prio bl-must">Must fix</span></span></li><li><span class="bl-box" aria-hidden="true"></span><span class="bl-text">Add a way to get help from Card controls, so people don’t have to start over.</span><span class="bl-tags"><span class="bl-owner">Design</span><span class="bl-prio bl-must">Must fix</span></span></li><li><span class="bl-box" aria-hidden="true"></span><span class="bl-text">Combine card lock and unusual activity alerts into one card status.</span><span class="bl-tags"><span class="bl-owner">Product</span><span class="bl-prio bl-should">Should fix</span></span></li><li><span class="bl-box" aria-hidden="true"></span><span class="bl-text">Test whether people can find Card controls from the home screen.</span><span class="bl-tags"><span class="bl-owner">Research</span><span class="bl-prio bl-should">Should fix</span></span></li><li><span class="bl-box" aria-hidden="true"></span><span class="bl-text">Confirm which decline details are safe to include in a text.</span><span class="bl-tags"><span class="bl-owner">Legal</span><span class="bl-prio bl-consider">Consider fixing</span></span></li></ul>
+            <ul class="bl-list"><li><button type="button" class="bl-box" aria-pressed="false" aria-label="Done: Link the declined-purchase text straight to Card controls"></button><span class="bl-text">Link the declined-purchase text straight to Card controls.</span><span class="bl-tags"><span class="bl-owner">Engineering</span><span class="bl-prio bl-must">Must fix</span></span></li><li><button type="button" class="bl-box" aria-pressed="false" aria-label="Done: Add a way to get help from Card controls, so people don’t have to start over"></button><span class="bl-text">Add a way to get help from Card controls, so people don’t have to start over.</span><span class="bl-tags"><span class="bl-owner">Design</span><span class="bl-prio bl-must">Must fix</span></span></li><li><button type="button" class="bl-box" aria-pressed="false" aria-label="Done: Combine card lock and unusual activity alerts into one card status"></button><span class="bl-text">Combine card lock and unusual activity alerts into one card status.</span><span class="bl-tags"><span class="bl-owner">Product</span><span class="bl-prio bl-should">Should fix</span></span></li><li><button type="button" class="bl-box" aria-pressed="false" aria-label="Done: Test whether people can find Card controls from the home screen"></button><span class="bl-text">Test whether people can find Card controls from the home screen.</span><span class="bl-tags"><span class="bl-owner">Research</span><span class="bl-prio bl-should">Should fix</span></span></li><li><button type="button" class="bl-box" aria-pressed="false" aria-label="Done: Confirm which decline details are safe to include in a text"></button><span class="bl-text">Confirm which decline details are safe to include in a text.</span><span class="bl-tags"><span class="bl-owner">Legal</span><span class="bl-prio bl-consider">Consider fixing</span></span></li></ul>
           </div>
           <p class="hl-pipe-note">I asked Claude Code to make this example with a standard service blueprint method. It shows how a blueprint surfaces gaps, features to merge, and follow-up actions. The service design skill we used at Visa was more sophisticated. One of our directors built it, and it worked very well for gap analysis.</p>
         </div>
@@ -320,6 +321,9 @@ document.querySelectorAll('.hl-sk-check').forEach(function(b,i,all){b.addEventLi
   b.setAttribute('aria-pressed',on?'true':'false');
   // Easter egg: checking Day 90 again brings stars and the dogs
   if(on&&i===all.length-1&&window.Doxie){ if(Doxie.stars) Doxie.stars(); Doxie.run(['selena','bootsy','ruby','dakiti'],['You did it!','Fully onboarded!']); }
+});});
+document.querySelectorAll('.bl-box').forEach(function(b){b.addEventListener('click',function(){
+  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
 });});
 </script>
 </body>
