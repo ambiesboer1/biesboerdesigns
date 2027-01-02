@@ -1410,3 +1410,15 @@ html[data-theme="dark"] .g-page .cs-body p.hl-sk-note .hl-sk-gift{background:rgb
 .g-page .cs-body p.hl-sk-note:not(.rq-line):not(.cs-statement){font-size:0.92rem;}
 .g-page .cs-body .hl-bp p.hl-pipe-note, .g-page .cs-body .hl-pipe-wrap p.hl-pipe-note{max-width:84ch;}
 .cs-body .eng-name.hl-chip-wrap{border-radius:12px; line-height:1.25;}
+/* How I lead: blog article card */
+.cs-body .hl-read{margin-top:28px; padding:24px 26px; border-radius:18px; background:linear-gradient(135deg,#eaf2ff,#f1ebff 55%,#fdeef5); box-shadow:4px 4px 12px var(--shadow-d), -4px -4px 12px var(--shadow-l);}
+.g-page .cs-body p.hl-read-kicker:not(.rq-line):not(.cs-statement){font-size:0.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#5b3fc4; margin:0 0 6px;}
+.g-page .cs-body p.hl-read-title:not(.rq-line):not(.cs-statement){font-family:'Raleway',sans-serif; font-size:1.25rem; font-weight:800; line-height:1.3; color:#2a2740; margin:0 0 6px;}
+.g-page .cs-body p.hl-read-text:not(.rq-line):not(.cs-statement){font-size:0.95rem; color:#3d3a52; margin:0 0 16px;}
+.cs-body .hl-read .btn-ghost{background:#fff; display:inline-flex; align-items:center; gap:8px; text-decoration:none;}
+.cs-body .hl-read-btn svg{flex:none;}
+html[data-theme="dark"] .cs-body .hl-read{background:linear-gradient(135deg,#25304a,#2d2748 55%,#3a2838);}
+html[data-theme="dark"] .g-page .cs-body p.hl-read-title:not(.rq-line):not(.cs-statement){color:var(--ink);}
+html[data-theme="dark"] .g-page .cs-body p.hl-read-text:not(.rq-line):not(.cs-statement){color:var(--sub);}
+html[data-theme="dark"] .g-page .cs-body p.hl-read-kicker:not(.rq-line):not(.cs-statement){color:#b9a4ff;}
+html[data-theme="dark"] .cs-body .hl-read .btn-ghost{background:var(--card);}
