@@ -245,9 +245,10 @@ html[data-theme="dark"] body .facts li:nth-child(5n+4):hover{background:var(--sk
 html[data-theme="dark"] body .facts li:nth-child(5n+5):hover{background:#f6c6e0; color:#2a2740; box-shadow:none;}
 
 /* =====================================================================
-   FLAT SURFACES (trial, 2027-01-02): replaces the soft clay shadows sitewide.
-   White surfaces with a hairline edge, one flat purple, and the leaf corners
-   as the hover signature. Delete this whole block to go back to clay.
+   SURFACES (flat, since 2027-01-02): the site's surface style.
+   Cards keep their pastel or white backgrounds with a hairline edge and a soft
+   underside shadow; one flat purple; leaf corners are the hover signature.
+   The old clay shadow variables stay defined but are switched off here.
    ===================================================================== */
 :root{
   --shadow-d:transparent; --shadow-l:transparent;          /* turns off every clay shadow built from these */
