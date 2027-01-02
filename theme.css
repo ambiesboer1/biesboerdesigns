@@ -253,14 +253,14 @@ html[data-theme="dark"] body .facts li:nth-child(5n+5):hover{background:#f6c6e0;
 :root{
   --shadow-d:transparent; --shadow-l:transparent;          /* turns off every clay shadow built from these */
   --flat-line:rgba(61,58,82,.1); --flat-tint:#e7e0fb; --flat-block:#e4ddfb;
-  --flat-under:0 10px 18px -10px rgba(61,58,82,.22);       /* soft shadow on the underside of cards */
+  --flat-under:0 10px 20px -12px rgba(61,58,82,.13);       /* soft shadow on the underside of cards */
   --clay-sh:inset 0 0 0 1px var(--flat-line), var(--flat-under);  /* gallery frames and cards: hairline plus underside shadow */
   --leaf-sm:8px 18px 8px 18px; --leaf-morph:.5s cubic-bezier(.45,0,.2,1);
 }
 html[data-theme="dark"]{
   --shadow-d:transparent; --shadow-l:transparent;
   --flat-line:rgba(255,255,255,.12); --flat-tint:#2d2a4a; --flat-block:#3a2f72;
-  --flat-under:0 12px 20px -10px rgba(0,0,0,.55);
+  --flat-under:0 12px 22px -12px rgba(0,0,0,.4);
   --clay-sh:inset 0 0 0 1px var(--flat-line), var(--flat-under);
 }
 /* The header sits on a hairline instead of a soft shadow */
