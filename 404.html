@@ -47,8 +47,8 @@
   .dog + .dog .huh{animation-delay:.4s;}
   @keyframes huh{0%,100%{transform:translateY(0); opacity:.55}50%{transform:translateY(-6px); opacity:1}}
   .names{font-size:0.8rem; color:var(--sub); margin-bottom:26px;}
-  .btn{display:inline-block; font-weight:600; font-size:0.95rem; padding:14px 28px; border-radius:12px; text-decoration:none; color:#fff; background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); box-shadow:4px 4px 10px var(--shadow-d), -2px -2px 7px var(--shadow-l); transition:transform .15s;}
-  .btn:hover{transform:translateY(-3px);}
+  .btn{display:inline-block; font-weight:600; font-size:0.95rem; padding:14px 28px; border-radius:12px; text-decoration:none;}
+  /* Button colors and hover: shared, in theme.css */
   .hint{font-size:0.8rem; margin-top:22px;}
   @media (prefers-reduced-motion:reduce){ .huh{animation:none;} .btn{transition:none;} }
   /* Skip link: appears on keyboard focus */
@@ -56,8 +56,8 @@
 .skip-link:focus{position:fixed; top:12px; outline:3px solid #5b3fc4; outline-offset:2px;}
 main:focus{outline:none;}
 </style>
-<link rel="stylesheet" href="theme.css?v=14">
-<link rel="stylesheet" href="/chat.css?v=1">
+<link rel="stylesheet" href="theme.css?v=26">
+<link rel="stylesheet" href="/chat.css?v=3">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -74,7 +74,7 @@ main:focus{outline:none;}
     <p>Selena and Bootsy sniffed everywhere, but they couldn’t find this page.</p>
     <div class="dogs" id="dogs" aria-hidden="true"></div>
     <p class="names" aria-hidden="true">Selena &amp; Bootsy, head of search</p>
-    <a class="btn" href="index.html">Back to home</a>
+    <a class="btn btn-fill" href="index.html">Back to home</a>
     <p class="hint">Psst: type “doxie” on any page.</p>
   </div>
 </main>

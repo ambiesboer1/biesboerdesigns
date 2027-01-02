@@ -114,8 +114,8 @@
   .optout{padding:30px 34px;}
   .optout ol{padding-left:22px; color:var(--sub); display:flex; flex-direction:column; gap:8px;}
   .optout p{color:var(--sub); margin-top:16px;}
-  .btn{font-family:'Manrope',sans-serif; font-weight:600; font-size:0.95rem; padding:13px 24px; border-radius:12px; border:none; cursor:pointer; background:var(--bg); color:var(--ink); box-shadow:4px 4px 10px var(--shadow-d), -4px -4px 10px var(--shadow-l); transition:transform .15s;}
-  .btn:hover{transform:translateY(-3px);}
+  .btn{font-family:'Manrope',sans-serif; font-weight:600; font-size:0.95rem; padding:13px 24px; border-radius:12px; border:none; cursor:pointer;}
+  /* Button colors and hover: shared, in theme.css */
   .btn:focus-visible{outline:3px solid #5b3fc4; outline-offset:2px;}
   .updated{color:var(--sub); font-size:0.88rem; margin-top:26px;}
   .priv-section{padding:26px 0;}
@@ -137,8 +137,8 @@
   }
 </style>
 <link rel="stylesheet" href="site-nav.css">
-<link rel="stylesheet" href="theme.css?v=14">
-<link rel="stylesheet" href="/chat.css?v=1">
+<link rel="stylesheet" href="theme.css?v=26">
+<link rel="stylesheet" href="/chat.css?v=3">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -185,7 +185,7 @@
               <text x="48" y="51.2" text-anchor="middle" font-family="Raleway, sans-serif" font-size="9" font-weight="800" fill="#3d3a52">COOKIES</text>
             </svg>
           </div>
-          <button class="btn" type="button" id="inspect">Send in the cookie inspectors</button>
+          <button class="btn btn-ghost" type="button" id="inspect">Send in the cookie inspectors</button>
         </div>
       </div>
     </div>

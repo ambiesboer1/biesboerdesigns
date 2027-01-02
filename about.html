@@ -111,9 +111,7 @@
     padding:15px 28px; border-radius:12px; text-decoration:none; display:inline-block;
     transition:transform .15s, box-shadow .15s; border:none; cursor:pointer;
   }
-  .btn-fill{background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff; box-shadow:4px 4px 10px var(--shadow-d), -2px -2px 7px var(--shadow-l);}
-  .btn-ghost{background:var(--bg); color:var(--ink); box-shadow:4px 4px 10px var(--shadow-d), -4px -4px 10px var(--shadow-l);}
-  .btn:hover{transform:translateY(-3px);}
+  /* Button colors and hover: shared, in theme.css */
 
 
   footer{text-align:center; padding:30px; color:var(--sub); font-size:0.85rem;}
@@ -145,19 +143,22 @@
   .origin-card{padding:40px;}
   .origin-intro{color:var(--sub); font-size:1.05rem; max-width:680px;}
   .origin-photos{display:grid; grid-template-columns:1fr 1fr; gap:36px; max-width:760px; margin:28px auto 0;}
-  /* Each photo sits on a pastel block peeking out from behind it: mint down-left for Then, lavender down-right for Now */
-  .photo-block{margin:0; position:relative; transition:transform .25s ease;}
-  .photo-block:hover{transform:translateY(-4px);}
-  .photo-block::before{content:""; position:absolute; top:0; left:0; width:100%; aspect-ratio:1/1; background:var(--mint); transform:translate(-16px,16px);}
-  .photo-block:nth-child(2)::before{background:var(--lav); transform:translate(16px,16px);}
+  /* Each photo sits on a pastel block peeking out from behind it: lavender down-left for Then, mint down-right for Now (stacked leaf rules in theme.css) */
+  .photo-block{margin:0; position:relative;}
+  .photo-block::before{content:""; position:absolute; top:0; left:0; width:100%; aspect-ratio:1/1; background:var(--lav); transform:translate(-16px,16px);}
+  .photo-block:nth-child(2)::before{background:var(--mint); transform:translate(16px,16px);}
   .photo-block img{position:relative; display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover;}
   /* Then and Now are mirror-image leaves facing each other; the blocks behind them match */
   .photo-block img, .photo-block::before{border-radius:16px clamp(60px,9vw,130px) 16px clamp(60px,9vw,130px);}
   .photo-block:nth-child(2) img, .photo-block:nth-child(2)::before{border-radius:clamp(60px,9vw,130px) 16px clamp(60px,9vw,130px) 16px;}
+  /* Hover: the photo and its block swap corners together */
+  .photo-block img, .photo-block::before{transition:border-radius .8s cubic-bezier(.45,0,.2,1);}
+  .photo-block:hover img, .photo-block:hover::before{border-radius:clamp(60px,9vw,130px) 16px clamp(60px,9vw,130px) 16px;}
+  .photo-block:nth-child(2):hover img, .photo-block:nth-child(2):hover::before{border-radius:16px clamp(60px,9vw,130px) 16px clamp(60px,9vw,130px);}
   .photo-block:nth-child(2) figcaption b{left:auto; right:14px;}
   .photo-block figcaption{margin-top:30px; text-align:center; font-size:1rem; color:var(--ink);}
   .photo-block figcaption b{position:absolute; top:14px; left:14px; z-index:1; padding:5px 13px; border-radius:999px; background:#fff; font-family:'Raleway',sans-serif; font-size:0.72rem; letter-spacing:1px; text-transform:uppercase; color:var(--ink);}
-  @media (prefers-reduced-motion:reduce){ .photo-block{transition:none;} }
+  @media (prefers-reduced-motion:reduce){ .photo-block img, .photo-block::before{transition:none;} }
   .origin-more{display:grid; grid-template-columns:1fr; gap:26px; margin-top:26px;}
   .origin-more .clay{padding:52px 56px;}
   .origin-more h2{font-family:'Raleway',sans-serif; font-weight:700; font-size:1.2rem; margin-bottom:12px;}
@@ -249,8 +250,10 @@
 .wb-copy .btn{border:none; cursor:pointer; font:inherit; font-weight:700;}
 .wb-copy .wb-count{margin:14px 0 0; font-size:.85rem; font-weight:600; min-height:1.4em;}
 .wb-screen{margin:0; position:relative;}
-.wb-frame{position:relative; aspect-ratio:4/3; border-radius:16px 72px 16px 72px; background:#fff; overflow:hidden; box-shadow:0 6px 18px rgba(61,58,82,.08); transition:background .3s;}
-.wb-screen::before{content:""; position:absolute; left:0; right:0; top:0; aspect-ratio:4/3; border-radius:16px 72px 16px 72px; background:var(--mint); transform:translate(14px,14px); z-index:-1;}
+.wb-frame{position:relative; aspect-ratio:4/3; border-radius:16px 72px 16px 72px; background:#fff; overflow:hidden; box-shadow:0 6px 18px rgba(61,58,82,.08); transition:background .3s, border-radius .8s cubic-bezier(.45,0,.2,1);}
+.wb-screen::before{content:""; position:absolute; left:0; right:0; top:0; aspect-ratio:4/3; border-radius:16px 72px 16px 72px; background:var(--lav); transform:translate(-16px,16px); z-index:-1; transition:border-radius .8s cubic-bezier(.45,0,.2,1);}
+.wb-screen:hover .wb-frame, .wb-screen:hover::before{border-radius:72px 16px 72px 16px;}
+@media (prefers-reduced-motion:reduce){ .wb-frame, .wb-screen::before{transition:none;} }
 .wb-screen{isolation:isolate;}
 .wb-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
 
@@ -333,7 +336,7 @@
 /* The scoreboard animation plays on the mockup's screen as a silent loop */
 .wb-video{position:absolute; object-fit:cover; pointer-events:none; background:#000;}
 @media (prefers-reduced-motion:reduce){ .wb-wind{display:none;} .wb-wave, .wb-overlay img, .wb-clouds span{animation:none;} .wb-clouds .cl1{left:8%;} .wb-clouds .cl2{left:62%;} .wb-clouds .cl3{left:56%;} .wb-clouds .cl4{left:14%;} }
-@media (max-width:860px){ .origin-more .clay{padding:36px 24px;} .wayback{grid-template-columns:1fr; gap:30px; padding:30px 24px;} .wb-frame, .wb-screen::before{border-radius:14px 48px 14px 48px;} }
+@media (max-width:860px){ .origin-more .clay{padding:36px 24px;} .wayback{grid-template-columns:1fr; gap:30px; padding:30px 24px;} .wb-frame, .wb-screen::before{border-radius:14px 48px 14px 48px;} .wb-screen:hover .wb-frame, .wb-screen:hover::before{border-radius:48px 14px 48px 14px;} }
 @media (prefers-reduced-motion:reduce){ .tc .dots i{animation:none;} .wb-ring{display:none;} }
 
 /* Two truths and a lie: three facts at a time, two true and one lie. Pick the lie, then ask for another round.
@@ -367,8 +370,9 @@
 .fib-msg{font-weight:500; color:var(--ink) !important; margin:0 !important; max-width:640px;}
 .fib-msg b{font-weight:800;}
 .fib-score{color:var(--sub); font-size:.85rem; margin:0 !important;}
-.fib-btn{font:700 .95rem 'Manrope',sans-serif; padding:13px 22px; border:none; border-radius:12px; cursor:pointer; color:#fff; background:linear-gradient(145deg,#8558e3,#6a48e0 60%,#435dd5); box-shadow:4px 4px 10px var(--shadow-d); transition:transform .15s;}
-.fib-btn:hover{transform:translateY(-2px);}
+.fib-btn{font:700 .95rem 'Manrope',sans-serif; padding:13px 22px; border:none; border-radius:12px; cursor:pointer; color:#fff; background:#5b3fc4; transition:background .15s, border-radius .5s cubic-bezier(.45,0,.2,1);}
+.fib-btn:hover{background:#4a32a8; border-radius:8px 18px 8px 18px;}
+@media (prefers-reduced-motion:reduce){ .fib-btn{transition:none;} }
 .fib-btn[hidden]{display:none;}
 .fib-result{grid-column:1/-1; text-align:center; padding:34px 24px; border-radius:16px 60px 16px 60px; background:linear-gradient(120deg, var(--sky), var(--lav) 55%, #f6c6e0); animation:deal .6s cubic-bezier(.3,1.4,.5,1);}
 .fib-result p{margin:0 !important; color:var(--ink) !important;}
@@ -426,7 +430,7 @@ html[data-theme="dark"] .hil-card, html[data-theme="dark"] .hil-title{color:#fff
 html[data-theme="dark"] .hil-notes span{color:#26233a;}
 
 /* How I lead card: pastel gradient like the value leaves */
-.hil-card{background:linear-gradient(120deg,#aedcf9 0%,#c9bbf5 50%,#f6c3dc 100%); color:#2a2740; box-shadow:0 10px 24px rgba(91,63,196,.16);}
+.hil-card{background:linear-gradient(120deg,#ebf6fe 0%,#f1eefc 50%,#fdf0f6 100%); color:#2a2740; box-shadow:0 10px 24px rgba(91,63,196,.16);}
 .hil-card:hover{box-shadow:0 16px 32px rgba(91,63,196,.22);}
 .hil-kick{color:#5b3fc4;}
 .hil-title{color:#2a2740;}
@@ -435,14 +439,19 @@ html[data-theme="dark"] .hil-notes span{color:#26233a;}
 .hil-notes span:nth-child(1){--c:#fff6c2; --f:#e9d98a;}
 .hil-notes span:nth-child(2){--c:#ffffff; --f:#d9d2f3;}
 .hil-notes span:nth-child(3){--c:#d6f7e9; --f:#a3e0c6;}
-html[data-theme="dark"] .hil-card{background:linear-gradient(120deg,#aedcf9 0%,#c9bbf5 50%,#f6c3dc 100%); color:#2a2740;}
+html[data-theme="dark"] .hil-card{background:linear-gradient(120deg,#ebf6fe 0%,#f1eefc 50%,#fdf0f6 100%); color:#2a2740;}
 html[data-theme="dark"] .hil-title{color:#2a2740;}
 html[data-theme="dark"] .hil-desc{color:#3d3a52;}
 html[data-theme="dark"] .hil-kick{color:#5b3fc4;}
 
 /* About How I lead card: dot grid and stars like the How I lead hero */
-.hil-card{position:relative; background-image:radial-gradient(circle, rgba(255,255,255,.55) 1.2px, transparent 1.6px), linear-gradient(120deg,#aedcf9 0%,#c9bbf5 50%,#f6c3dc 100%); background-size:20px 20px, auto;}
-html[data-theme="dark"] .hil-card{background-image:radial-gradient(circle, rgba(255,255,255,.55) 1.2px, transparent 1.6px), linear-gradient(120deg,#aedcf9 0%,#c9bbf5 50%,#f6c3dc 100%); background-size:20px 20px, auto;}
+.hil-card{position:relative; background-image:radial-gradient(circle, rgba(255,255,255,.9) 1.2px, transparent 1.6px), linear-gradient(120deg,#ebf6fe 0%,#f1eefc 50%,#fdf0f6 100%); background-size:20px 20px, auto;}
+/* Night: a barely-there deep gradient close to the night card color, faint dots, light text */
+html[data-theme="dark"] .hil-card{background-image:radial-gradient(circle, rgba(255,255,255,.06) 1.2px, transparent 1.6px), linear-gradient(120deg,#22253f 0%,#25223f 50%,#2a2239 100%); background-size:20px 20px, auto; color:var(--ink); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 12px 20px -10px rgba(0,0,0,.55);}
+html[data-theme="dark"] .hil-card:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 14px 24px -10px rgba(0,0,0,.6);}
+html[data-theme="dark"] .hil-card .hil-title{color:#fff;}
+html[data-theme="dark"] .hil-card .hil-desc{color:var(--sub);}
+html[data-theme="dark"] .hil-card .hil-kick{color:#b9a4ff;}
 .hil-card > *{position:relative; z-index:1;}
 .hil-card .tw-star{position:absolute; z-index:0; aspect-ratio:1; clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); animation:twStar 3.4s ease-in-out infinite;}
 .hil-card .t1{left:44%; top:14%; width:20px; background:#fff;}
@@ -453,11 +462,13 @@ html[data-theme="dark"] .hil-card{background-image:radial-gradient(circle, rgba(
 @keyframes twStar{0%,100%{transform:scale(1); opacity:.9;} 50%{transform:scale(.6) rotate(20deg); opacity:.45;}}
 @media (prefers-reduced-motion:reduce){ .hil-card .tw-star{animation:none;} }
 
-.hil-cta{border-radius:12px; padding:12px 22px; font-weight:600; font-size:.92rem; background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff; box-shadow:4px 4px 10px rgba(61,58,82,.18);}
+.hil-cta{border-radius:12px; padding:12px 22px; font-weight:600; font-size:.92rem; background:#5b3fc4; color:#fff; box-shadow:none; transition:gap .2s, background .15s, border-radius .5s cubic-bezier(.45,0,.2,1);}
+.hil-card:hover .hil-cta{background:#4a32a8; border-radius:8px 18px 8px 18px;}
+@media (prefers-reduced-motion:reduce){ .hil-cta{transition:none;} }
 </style>
 <link rel="stylesheet" href="site-nav.css">
-<link rel="stylesheet" href="theme.css?v=14">
-<link rel="stylesheet" href="/chat.css?v=1">
+<link rel="stylesheet" href="theme.css?v=26">
+<link rel="stylesheet" href="/chat.css?v=3">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->

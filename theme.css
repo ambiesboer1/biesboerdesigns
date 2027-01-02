@@ -18,6 +18,16 @@
 .theme-anim, .theme-anim *{transition:background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease !important;}
 @media (prefers-reduced-motion:reduce){ .theme-anim, .theme-anim *{transition:none !important;} }
 
+/* ---------- Buttons (both themes): one flat brand color; on hover the corners morph into the site's leaf shape ---------- */
+.btn{transition:background .15s, color .15s, border-radius .5s cubic-bezier(.45,0,.2,1);}
+.btn:hover{transform:none; border-radius:8px 18px 8px 18px;}
+.btn:focus-visible{outline:3px solid #5b3fc4; outline-offset:3px;}
+.btn-fill{background:#5b3fc4; color:#fff; box-shadow:none;}
+.btn-fill:hover{background:#4a32a8; color:#fff;}
+.btn-ghost{background:#fff; color:var(--ink); box-shadow:inset 0 0 0 1px rgba(61,58,82,.1);}
+.btn-ghost:hover{background:#e7e0fb; color:var(--ink);}
+@media (prefers-reduced-motion:reduce){ .btn{transition:none;} }
+
 /* ---------- Tokens ---------- */
 html[data-theme="dark"]{
   color-scheme:dark;
@@ -45,7 +55,7 @@ html[data-theme="dark"] .hero::before, html[data-theme="dark"] .hero::after{cont
 html[data-theme="dark"] .hero::before{width:60%; height:110%; right:-8%; top:-24%; background:radial-gradient(circle, rgba(106,72,224,.75), transparent 65%); opacity:.7;}
 html[data-theme="dark"] .hero::after{width:40%; height:70%; right:24%; top:24%; background:radial-gradient(circle, rgba(47,159,216,.7), transparent 65%); opacity:.4;}
 html[data-theme="dark"] .hero h1{font-weight:800; letter-spacing:-.02em; color:#fff;}
-html[data-theme="dark"] .hero h1 .hl{background:linear-gradient(100deg, var(--sky), var(--lav) 50%, var(--rose)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+html[data-theme="dark"] .hero h1 .hl{color:#9aa8ff;}
 html[data-theme="dark"] .hero p{color:rgba(255,255,255,.78);}
 html[data-theme="dark"] .hero .btn-ghost{background:rgba(255,255,255,.08); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);}
 html[data-theme="dark"] .hero-art{box-shadow:0 0 0 1px rgba(255,255,255,.15), 0 0 80px rgba(169,141,240,.55);}
@@ -60,7 +70,8 @@ html[data-theme="dark"] .gw-stage.peach{background:#3a2442;}
 html[data-theme="dark"] .gw-stage.sky{background:#1e2b46;}
 html[data-theme="dark"] .gw-stage img{filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));}
 html[data-theme="dark"] .g-media[style*="#e8ebf4"]{background:#26253d !important;}
-html[data-theme="dark"] .btn-ghost{background:var(--card); color:var(--ink);}
+html[data-theme="dark"] .btn-ghost{background:var(--card); color:var(--ink); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);}
+html[data-theme="dark"] .btn-ghost:hover{background:#2d2a4a; color:var(--ink);}
 
 /* ---------- Pastel chips and cards: keep dark text ---------- */
 html[data-theme="dark"] .talk-tag,
@@ -143,7 +154,7 @@ html[data-theme="dark"] .cs-body .prog-card.stage-mint .theme-dark-img{backgroun
 html[data-theme="dark"] .cs-body .prog-card.stage-peach .theme-dark-img{background:#3a2442;}
 html[data-theme="dark"] .cs-body .prog-card.stage-sky .theme-dark-img{background:#1e2b46;}
 /* Leading design programs collage: deep night rainbow instead of the pastel gradient */
-html[data-theme="dark"] .program-collage{background:linear-gradient(120deg, #1e2b46 0%, #29244a 50%, #3a2442 100%);}
+html[data-theme="dark"] .program-collage{background:#1e2b46;}
 html[data-theme="dark"] .program-collage .cl-card{box-shadow:0 18px 36px rgba(0,0,0,.45);}
 /* Home work cards: soften the inner white highlight, and give the Design Engine card the same inset */
 html[data-theme="dark"] .gw-stage,
@@ -151,13 +162,11 @@ html[data-theme="dark"] .gw-card .g-media[style*="#e8ebf4"]{box-shadow:inset 4px
 /* Design Engine robots: frames melt into the page */
 html[data-theme="dark"] .frame:has(.theme-dark-img){background:transparent; box-shadow:none; filter:none;}
 
-/* Pull-quote cards: inverted for night. Deep rainbow tint (like the work-card stages) with white text */
+/* Pull-quote cards: inverted for night. One deep lavender with white text */
 html[data-theme="dark"] .g-page .cs-quote.cs-quote-pop,
-html[data-theme="dark"] .quote-section .quote-pop{background:linear-gradient(115deg, #1e2b46 0%, #29244a 40%, #3a2742 75%, #3a2442 100%);}
+html[data-theme="dark"] .quote-section .quote-pop{background:#29244a;}
 html[data-theme="dark"] .g-page .cs-quote-pop::before,
 html[data-theme="dark"] .quote-section .quote-pop::before{color:rgba(255,255,255,.07);}
-html[data-theme="dark"] .g-page .cs-quote-pop::after,
-html[data-theme="dark"] .quote-section .quote-pop::after{background:radial-gradient(circle, rgba(120,200,230,.18), rgba(120,200,230,0) 70%);}
 html[data-theme="dark"] .g-page .cs-quote-pop p,
 html[data-theme="dark"] .quote-section .quote-pop p,
 html[data-theme="dark"] .g-page .cs-quote-pop .q-by cite strong{color:#fff;}
@@ -180,13 +189,13 @@ html[data-theme="dark"] .resume-copy .open-to{background:rgba(255,255,255,.07); 
 html[data-theme="dark"] body{
   --g-mint:174,241,214; --g-lav:201,187,245; --g-peach:255,201,168; --g-sky:174,220,249; --g-rose:246,198,224;
 }
-/* glow recipe: thin bright rim + tight glow + wide halo */
-html[data-theme="dark"] body .stat-pill,
+/* night leaves: plain pastels with a soft neutral shadow */
 html[data-theme="dark"] body .values li,
 html[data-theme="dark"] body .fib-cards .fib-card{
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.48), 0 0 9px rgba(var(--g),.65), 0 0 26px rgba(var(--g),.38) !important;
+  box-shadow:0 8px 18px rgba(0,0,0,.32) !important; /* soft neutral shadow, no glow */
 }
-/* Home stat leaves */
+/* Home stat leaves: plain pastels at night with a soft neutral shadow, no glow */
+html[data-theme="dark"] body .stat-pill{box-shadow:0 10px 22px rgba(0,0,0,.35) !important;}
 html[data-theme="dark"] body .stat-pill.stat-mint{--c:var(--mint); --g:var(--g-mint); background:var(--mint);}
 html[data-theme="dark"] body .stat-pill.stat-lav{--c:var(--lav); --g:var(--g-lav); background:var(--lav);}
 html[data-theme="dark"] body .stat-pill.stat-peach{--c:var(--peach); --g:var(--g-peach); background:var(--peach);}
@@ -201,11 +210,12 @@ html[data-theme="dark"] body .stat-pill .label{color:#2a2740;}
 html[data-theme="dark"] body .stat-link{background:rgba(255,255,255,.6); color:#2a2740;}
 html[data-theme="dark"] body .stat-link:hover, html[data-theme="dark"] body .stat-link:focus-visible{background:#fff; color:#2a2740;}
 /* Photo leaves: pastel block behind the photo glows */
+/* (stacked leaf rules: blocks keep their plain pastel at night, no glow) */
 html[data-theme="dark"] body #philosophy-teaser .speaking-thumb-frame::before,
-html[data-theme="dark"] body .philosophy-photo-frame::before{background:var(--lav); box-shadow:0 0 13px rgba(var(--g-lav),.6), 0 0 36px rgba(var(--g-lav),.3);}
-html[data-theme="dark"] body .photo-block::before{background:var(--mint); box-shadow:0 0 13px rgba(var(--g-mint),.6), 0 0 36px rgba(var(--g-mint),.3);}
-html[data-theme="dark"] body .photo-block:nth-child(2)::before{background:var(--lav); box-shadow:0 0 13px rgba(var(--g-lav),.6), 0 0 36px rgba(var(--g-lav),.3);}
-html[data-theme="dark"] body .wb-screen::before{background:var(--mint); box-shadow:0 0 13px rgba(var(--g-mint),.6), 0 0 36px rgba(var(--g-mint),.3);}
+html[data-theme="dark"] body .philosophy-photo-frame::before{background:var(--lav); box-shadow:none;}
+html[data-theme="dark"] body .photo-block::before{background:var(--lav); box-shadow:none;}
+html[data-theme="dark"] body .photo-block:nth-child(2)::before{background:var(--mint); box-shadow:none;}
+html[data-theme="dark"] body .wb-screen::before{background:var(--lav); box-shadow:none;}
 /* What I live by */
 html[data-theme="dark"] body .values li{color:#2a2740;}
 html[data-theme="dark"] body .values li:nth-child(5n+1){background:var(--mint); color:#2a2740; --g:var(--g-mint);}
@@ -225,11 +235,85 @@ html[data-theme="dark"] body .fib-cards .fib-card[style*="f6c6e0"]{background:#f
 html[data-theme="dark"] body .fib-cards .fib-card .ic{background:rgba(255,255,255,.7); color:#6a48e0;}
 html[data-theme="dark"] body .fib-cards .fib-card.is-fib.shown{background:#3d3a52; color:#fff; --g:var(--g-rose);}
 html[data-theme="dark"] body .fib-cards .fib-card.is-fib.shown .verdict{background:#f6c6e0; color:#2a2740;}
-html[data-theme="dark"] body .fib-result{background:linear-gradient(120deg, var(--sky), var(--lav) 55%, #f6c6e0); box-shadow:0 0 13px rgba(var(--g-lav),.6), 0 0 36px rgba(var(--g-lav),.3);}
+html[data-theme="dark"] body .fib-result{background:linear-gradient(120deg, var(--sky), var(--lav) 55%, #f6c6e0); box-shadow:0 10px 22px rgba(0,0,0,.35);}
 html[data-theme="dark"] body .fib-result p{color:#2a2740 !important;}
 /* fun facts hover */
-html[data-theme="dark"] body .facts li:nth-child(5n+1):hover{background:var(--mint); color:#2a2740; box-shadow:0 0 16px rgba(var(--g-mint),.5);}
-html[data-theme="dark"] body .facts li:nth-child(5n+2):hover{background:var(--lav); color:#2a2740; box-shadow:0 0 16px rgba(var(--g-lav),.5);}
-html[data-theme="dark"] body .facts li:nth-child(5n+3):hover{background:var(--peach); color:#2a2740; box-shadow:0 0 16px rgba(var(--g-peach),.5);}
-html[data-theme="dark"] body .facts li:nth-child(5n+4):hover{background:var(--sky); color:#2a2740; box-shadow:0 0 16px rgba(var(--g-sky),.5);}
-html[data-theme="dark"] body .facts li:nth-child(5n+5):hover{background:#f6c6e0; color:#2a2740; box-shadow:0 0 16px rgba(var(--g-rose),.5);}
+html[data-theme="dark"] body .facts li:nth-child(5n+1):hover{background:var(--mint); color:#2a2740; box-shadow:none;}
+html[data-theme="dark"] body .facts li:nth-child(5n+2):hover{background:var(--lav); color:#2a2740; box-shadow:none;}
+html[data-theme="dark"] body .facts li:nth-child(5n+3):hover{background:var(--peach); color:#2a2740; box-shadow:none;}
+html[data-theme="dark"] body .facts li:nth-child(5n+4):hover{background:var(--sky); color:#2a2740; box-shadow:none;}
+html[data-theme="dark"] body .facts li:nth-child(5n+5):hover{background:#f6c6e0; color:#2a2740; box-shadow:none;}
+
+/* =====================================================================
+   FLAT SURFACES (trial, 2027-01-02): replaces the soft clay shadows sitewide.
+   White surfaces with a hairline edge, one flat purple, and the leaf corners
+   as the hover signature. Delete this whole block to go back to clay.
+   ===================================================================== */
+:root{
+  --shadow-d:transparent; --shadow-l:transparent;          /* turns off every clay shadow built from these */
+  --flat-line:rgba(61,58,82,.1); --flat-tint:#e7e0fb; --flat-block:#e4ddfb;
+  --flat-under:0 10px 18px -10px rgba(61,58,82,.22);       /* soft shadow on the underside of cards */
+  --clay-sh:inset 0 0 0 1px var(--flat-line), var(--flat-under);  /* gallery frames and cards: hairline plus underside shadow */
+  --leaf-sm:8px 18px 8px 18px; --leaf-morph:.5s cubic-bezier(.45,0,.2,1);
+}
+html[data-theme="dark"]{
+  --shadow-d:transparent; --shadow-l:transparent;
+  --flat-line:rgba(255,255,255,.12); --flat-tint:#2d2a4a; --flat-block:#3a2f72;
+  --flat-under:0 12px 20px -10px rgba(0,0,0,.55);
+  --clay-sh:inset 0 0 0 1px var(--flat-line), var(--flat-under);
+}
+/* The header sits on a hairline instead of a soft shadow */
+header{box-shadow:0 1px 0 var(--flat-line) !important;}
+
+/* Cards and panels keep their original background, with a hairline edge and a soft shadow underneath */
+.clay:not(.quote-pop):not(.cs-quote-pop),
+.cs-glance, .g-page .cs-glance,
+.card, .contact-side, .p-card, .stats li, .b-icon,
+.cs-body .eng-stats li, .cs-body .hl-pipe > li, .cs-body .prog-card, .cs-body .term-panel,
+.cs-body ul.pill-list li, .g-page .cs-next a{box-shadow:inset 0 0 0 1px var(--flat-line), var(--flat-under);}
+.clay.quote-pop, .cs-quote-pop{box-shadow:none !important;}
+/* On hover, content cards morph into the leaf shape. Big cards get big leaf corners, small items small ones. */
+.clay:not(.quote-pop):not(.cs-quote-pop), .cs-glance, .g-page .cs-glance, .card, .contact-side, .p-card,
+.cs-body .prog-card, .cs-body .term-panel, .g-page .cs-next a{transition:border-radius .8s cubic-bezier(.45,0,.2,1);}
+.clay:not(.quote-pop):not(.cs-quote-pop):hover, .cs-glance:hover, .g-page .cs-glance:hover, .card:hover, .contact-side:hover, .p-card:hover,
+.cs-body .prog-card:hover, .cs-body .term-panel:hover, .g-page .cs-next a:hover{border-radius:16px 64px 16px 64px;}
+.stats li, .b-icon, .cs-body .eng-stats li, .cs-body .hl-pipe > li, .cs-body ul.pill-list li{transition:border-radius .6s cubic-bezier(.45,0,.2,1);}
+.stats li:hover, .b-icon:hover, .cs-body .eng-stats li:hover, .cs-body .hl-pipe > li:hover, .cs-body ul.pill-list li:hover{border-radius:8px 22px 8px 22px;}
+.contact-section .clay:hover{border-radius:56px 12px 56px 12px;}
+/* Quote carousel and quote callouts: the same leaf morph, pointing the other way */
+.quote-section .quote-pop, .g-page .cs-quote.cs-quote-pop{transition:border-radius .8s cubic-bezier(.45,0,.2,1);}
+.quote-section .quote-pop:hover, .g-page .cs-quote.cs-quote-pop:hover{border-radius:64px 16px 64px 16px;}
+@media (prefers-reduced-motion:reduce){ .quote-section .quote-pop, .g-page .cs-quote.cs-quote-pop{transition:none !important;} }
+@media (prefers-reduced-motion:reduce){
+  .clay, .cs-glance, .card, .contact-side, .p-card, .cs-body .prog-card, .cs-body .term-panel, .g-page .cs-next a,
+  .stats li, .b-icon, .cs-body .eng-stats li, .cs-body .hl-pipe > li, .cs-body ul.pill-list li{transition:none !important;}
+}
+
+/* STACKED LEAF RULES (a pastel leaf block offset behind a leaf shape)
+   1. What gets it: photos of me, my Wayback screen, and the one invitation card per page (Let's talk). Nothing else:
+      no content cards, quotes, work thumbnails, buttons or icons.
+   2. How many: one per section. A pair side by side (like Then/Now) counts as one, and the two mirror each other.
+   3. Direction: the block peeks out down-left. Only the second item of a pair mirrors it to down-right.
+   4. Offset: 12px on small items (under about 300px wide), 16px on large ones.
+   5. Color: lavender by default, mint for the second item of a pair. Never peach, rose or sky.
+   6. Shape: the block uses the same leaf corners as the item, and swaps with it on hover.
+   7. Night: the block keeps its plain pastel (no glow) on photos; on the Let's talk card it turns deep purple.
+   In use: home About teaser headshot; About philosophy photo, Then/Now pair, Wayback screen; home Let's talk card. */
+/* Let's talk: the one decorative depth move, a pastel leaf block offset behind the card */
+.contact-section .clay{position:relative; isolation:isolate; border-radius:12px 56px 12px 56px;}
+.contact-section .clay::before{content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:var(--flat-block); transform:translate(-16px,16px);}
+
+/* Round icons grow into a leaf */
+.social-icon{box-shadow:inset 0 0 0 1px var(--flat-line) !important; transition:background .15s, color .15s, border-radius var(--leaf-morph) !important;}
+.social-icon:hover{transform:none !important; border-radius:10px 22px 10px 22px; background:var(--flat-tint) !important; color:#5b3fc4 !important;}
+html[data-theme="dark"] .social-icon:hover{color:#b9a4ff !important;}
+
+/* Pills, nav links and the night mode toggle: hairline, tint and leaf on hover */
+.tone-btn, .quote-pause, .side-topics button{box-shadow:inset 0 0 0 1px var(--flat-line); transition:background .15s, color .15s, border-radius var(--leaf-morph);}
+.tone-btn:hover, .quote-pause:hover, .side-topics button:hover{transform:none; background:var(--flat-tint); border-radius:var(--leaf-sm);}
+.tone-btn.active{background:#5b3fc4; color:#fff; box-shadow:none;}
+header nav a{transition:background .15s, border-radius var(--leaf-morph);}
+header nav a:hover, header nav a[aria-current="page"]{box-shadow:none !important; background:var(--flat-tint); border-radius:var(--leaf-sm);}
+.theme-toggle{box-shadow:inset 0 0 0 1px var(--flat-line);}
+.theme-toggle:hover{transform:none; background:var(--flat-tint);}
+@media (prefers-reduced-motion:reduce){ .social-icon, .tone-btn, .quote-pause, .side-topics button, header nav a{transition:none !important;} }

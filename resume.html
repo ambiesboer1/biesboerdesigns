@@ -46,9 +46,7 @@
   h2.sec-title{font-family:'Raleway',sans-serif; font-weight:700; font-size:clamp(1.4rem,2.5vw,1.8rem); line-height:1.3; margin-bottom:22px;}
   .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
   .btn{font-family:'Manrope', sans-serif; font-weight:600; font-size:0.95rem; padding:15px 28px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition:transform .15s, box-shadow .15s; border:none; cursor:pointer;}
-  .btn-fill{background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5); color:#fff; box-shadow:4px 4px 10px var(--shadow-d), -2px -2px 7px var(--shadow-l);}
-  .btn-ghost{background:var(--bg); color:var(--ink); box-shadow:4px 4px 10px var(--shadow-d), -4px -4px 10px var(--shadow-l);}
-  .btn:hover{transform:translateY(-3px);}
+  /* Button colors and hover: shared, in theme.css */
   .btn svg{width:18px; height:18px;}
 
   /* Leadspace: the PDF's header band, edge to edge */
@@ -259,8 +257,9 @@
   }
   /* back to top: appears once the leadspace is out of view */
   .to-top{position:fixed; right:clamp(16px,2.5vw,32px); bottom:clamp(16px,2.5vw,32px); z-index:40; width:52px; height:52px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center; color:#fff; background:linear-gradient(145deg, #8558e3, #6a48e0 60%, #435dd5);
-    box-shadow:4px 4px 12px rgba(61,58,82,0.22); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s, transform .25s;}
+    display:flex; align-items:center; justify-content:center; color:#fff; background:#5b3fc4;
+    box-shadow:0 8px 20px rgba(42,39,64,.22); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s, transform .25s, background .15s, border-radius .5s cubic-bezier(.45,0,.2,1);}
+  .to-top:hover{background:#4a32a8; border-radius:14px 26px 14px 26px;}
   .to-top.show{opacity:1; transform:none; pointer-events:auto;}
   .to-top.show:hover{transform:translateY(-3px);}
   .to-top:focus-visible{outline:3px solid #5b3fc4; outline-offset:3px;}
@@ -379,8 +378,8 @@
   .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
 </style>
 <link rel="stylesheet" href="site-nav.css">
-<link rel="stylesheet" href="theme.css?v=14">
-<link rel="stylesheet" href="/chat.css?v=1">
+<link rel="stylesheet" href="theme.css?v=26">
+<link rel="stylesheet" href="/chat.css?v=3">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
